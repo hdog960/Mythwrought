@@ -1,0 +1,3145 @@
+{
+  "authority": false,
+  "head": "f193c38fcea1a9802c68433fdfb774930fb107e4",
+  "revision": 1885,
+  "pins": [
+    "2e5d0dc1907fdbb5203694f88a8f59c758120439ddec2b24435c94ad72a164c4",
+    "edcf2ece3d75ee34f3511ec1ae82b6b00422093a34e7dbdef29f7c61da2f7dc7",
+    "1e98e814cc9641b21cdabb5ceba2305094590b4b15908cc9c05fe4cb752bfd79",
+    "2a91a10d7f8485b8d109f8941b30a9e172d47cc2816475ee83eed5d063352799",
+    "90d872adc61408d2085dc1beccd31203a7d2195ed00e0dcf7b9c52770a295ebc",
+    "a8224d28d429239640e5912077b214b07aa554d29a3fe939284cb8f1d94e94db"
+  ],
+  "officialBefore": 790,
+  "officialCandidate": 791,
+  "source": "r2:tailor:enchanted-forest:medium:01",
+  "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+  "contractSha256": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+  "output": "D:/MW-CIV-Moonthread-Pixel-Private-q1884/practical-791-writer-output",
+  "archive": "D:/MW-CIV-Moonthread-Pixel-Private-q1884/practical-791-official-evidence",
+  "archiveDir": "D:/MW-CIV-Moonthread-Pixel-Private-q1884/practical-791-original-artifacts",
+  "evidencePrefix": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/",
+  "reviewPin": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc",
+  "ownerPin": "0991817c6236e41cc4ffcbab55e1fbbbe2350d34396cea6bd4d5b0ab22ff014a",
+  "review": {
+    "schema": "mythwrought.two-site-current-finite-tailor-practical-root-candidate.v1",
+    "source": "r2:tailor:enchanted-forest:medium:01",
+    "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+    "contractSha256": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+    "authority": false,
+    "policySha256": "14f8f894fb159bcad05228d1a36145601b0769bc37a2579667c9225d4cedde66",
+    "sourceHash": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+    "contractHash": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+    "ownerPin": "0991817c6236e41cc4ffcbab55e1fbbbe2350d34396cea6bd4d5b0ab22ff014a",
+    "sites": [
+      {
+        "site": "civ:surface-v1:483343:19:166",
+        "seed": 483343,
+        "report": "6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd",
+        "pair": "a359b1ebb0f2c04d31bea0dd499a683bb0c726ad778c01527dd502f6e99badb9",
+        "native": "bb2f5370e55a193aed4737fdd320f259760991dd7ae7c8beb5e43a80bde574ce",
+        "audit": "5fe5b96e9cfcdc8806fda0ce15af2886e60157b36e7f769c5e87e696b821fa66",
+        "directVisual": "510604a664b21b3941507138785def8043a3a31087bc5dc68dc73018de302ca0",
+        "rawVerified": true,
+        "rawExitCode": 0
+      },
+      {
+        "site": "civ:surface-v1:449173:65:61",
+        "seed": 449173,
+        "report": "af16490c49b702ef17c77553f03581672188deb0d23a1f017487178a33ac81a1",
+        "pair": "c9ccd651d0d81ee115eb31308ac000f59281e0d7d80776e78465f119f072c887",
+        "native": "d2a4ee20b0cabcf13cac1875add6b3f7d73c3a03f5d092d53b53a84b9450562c",
+        "audit": "55f291826aaa7bc0a329363b97a287b1c678b90cc808589ad287ebc56bd254a0",
+        "directVisual": "2178dada04db6b71060c70339fef99c09d703d3180b2cc2ac049bff571801a17",
+        "rawVerified": true,
+        "rawExitCode": 0
+      }
+    ],
+    "earliestAuthenticatedRoleProofUtc": "2026-12-31T06:47:27.682Z",
+    "historicalSourceReleaseUtc": "2026-12-31T06:48:14.000Z",
+    "earliestTimestampBasis": "Historical authenticated intrinsic role proof, original assignment unknown; no excluded time or fresh streak",
+    "firstExactReservationUtc": "2026-12-31T21:00:15.833Z",
+    "firstActualDispatchUtc": "2026-12-31T21:11:59.248Z",
+    "firstActualCompleteUtc": "2026-12-31T21:17:20.775Z",
+    "secondActualDispatchUtc": "2027-01-01T01:35:21.742Z",
+    "secondActualCompleteUtc": "2027-01-01T01:40:30.061Z",
+    "successfulActualInstalledSeconds": 663.9765579,
+    "nativeReplays": 0,
+    "failedActualA": {
+      "reportSha256": "1085e957da7cce29875f071bddc04174a5a0b1760b2579923f699d891177831e",
+      "elapsedSeconds": 185.8197046,
+      "reason": "Warm actor observer moved away before trade; stock Trade UI timed out just before second completed-cycle worker return; exact stock served() readiness ordering correction; prior warm proof retained."
+    },
+    "strictDenseCertified": false,
+    "originalStrictRefusalPreserved": true,
+    "fixExcludedSeconds": 0,
+    "usageExcludedSeconds": 0,
+    "promptExactUnknown": true,
+    "noIndependentModelCredit": true
+  },
+  "entry": {
+    "canonicalId": "r2:tailor:enchanted-forest:medium:01",
+    "sourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+    "source": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-31/scout4-mill-tailor-source-only/r2_tailor_enchanted-forest_medium_01/successor-source.json",
+      "blob": "cc5460cdcec22ac70874af1a3b87f0cf78818f32"
+    },
+    "placement": {
+      "canonicalId": "r2:tailor:enchanted-forest:medium:01",
+      "sourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+      "dimensions": [
+        23,
+        12,
+        23
+      ],
+      "foundations": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          17,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          21,
+          2
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          19,
+          3
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          21,
+          3
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          20,
+          4
+        ],
+        [
+          21,
+          4
+        ],
+        [
+          22,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          22,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          18,
+          6
+        ],
+        [
+          19,
+          6
+        ],
+        [
+          20,
+          6
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          22,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          18,
+          7
+        ],
+        [
+          19,
+          7
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          22,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          18,
+          8
+        ],
+        [
+          19,
+          8
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          22,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          19,
+          9
+        ],
+        [
+          20,
+          9
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          19,
+          10
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          22,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          19,
+          11
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          19,
+          12
+        ],
+        [
+          20,
+          12
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          19,
+          13
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          22,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          20,
+          14
+        ],
+        [
+          21,
+          14
+        ],
+        [
+          22,
+          14
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          22,
+          15
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          21,
+          16
+        ],
+        [
+          22,
+          16
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          5,
+          17
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          19,
+          17
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          21,
+          17
+        ],
+        [
+          22,
+          17
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          4,
+          18
+        ],
+        [
+          5,
+          18
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          18
+        ],
+        [
+          20,
+          18
+        ],
+        [
+          21,
+          18
+        ],
+        [
+          22,
+          18
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          3,
+          19
+        ],
+        [
+          4,
+          19
+        ],
+        [
+          5,
+          19
+        ],
+        [
+          6,
+          19
+        ],
+        [
+          7,
+          19
+        ],
+        [
+          8,
+          19
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          10,
+          19
+        ],
+        [
+          11,
+          19
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          21,
+          19
+        ],
+        [
+          22,
+          19
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          5,
+          20
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          7,
+          20
+        ],
+        [
+          8,
+          20
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          10,
+          20
+        ],
+        [
+          11,
+          20
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          13,
+          20
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          21,
+          20
+        ],
+        [
+          22,
+          20
+        ],
+        [
+          0,
+          21
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          3,
+          21
+        ],
+        [
+          4,
+          21
+        ],
+        [
+          5,
+          21
+        ],
+        [
+          6,
+          21
+        ],
+        [
+          7,
+          21
+        ],
+        [
+          8,
+          21
+        ],
+        [
+          9,
+          21
+        ],
+        [
+          10,
+          21
+        ],
+        [
+          11,
+          21
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          13,
+          21
+        ],
+        [
+          14,
+          21
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          21
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          4,
+          22
+        ],
+        [
+          5,
+          22
+        ],
+        [
+          6,
+          22
+        ],
+        [
+          7,
+          22
+        ],
+        [
+          8,
+          22
+        ],
+        [
+          9,
+          22
+        ],
+        [
+          10,
+          22
+        ],
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          22
+        ],
+        [
+          13,
+          22
+        ],
+        [
+          14,
+          22
+        ],
+        [
+          15,
+          22
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          19,
+          22
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          22
+        ]
+      ],
+      "entrances": [
+        {
+          "at": [
+            11,
+            2,
+            0
+          ],
+          "facing": "north",
+          "road": true
+        }
+      ],
+      "orientations": [
+        0
+      ],
+      "surfaceKinds": [
+        "enchanted"
+      ],
+      "setbacks": 1,
+      "maxFoundationDepth": 4,
+      "maxFoundationCells": 2116,
+      "maxSurfaceRise": 4
+    },
+    "role": "tailor",
+    "classes": [
+      "village"
+    ],
+    "turns": 0,
+    "biome": "enchanted-forest",
+    "prefabDependenciesSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc",
+    "placementContractSha256": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c"
+  },
+  "defs": [
+    {
+      "schema": "mythwrought.production-qualification-receipt.v1",
+      "kind": "prefab",
+      "subject": {
+        "canonicalId": "r2:tailor:enchanted-forest:medium:01",
+        "sourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+        "role": "tailor",
+        "placementContractSha256": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+        "prefabDependenciesSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc"
+      },
+      "evidence": {
+        "structure": {
+          "assertion": "structure",
+          "artifactSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc"
+        },
+        "collision": {
+          "assertion": "collision",
+          "artifactSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc"
+        },
+        "entrance": {
+          "assertion": "entrance",
+          "artifactSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc"
+        },
+        "foundationContract": {
+          "assertion": "foundationContract",
+          "artifactSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc"
+        },
+        "renderBudget": {
+          "assertion": "renderBudget",
+          "artifactSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc"
+        },
+        "visual": {
+          "assertion": "visual",
+          "artifactSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc"
+        },
+        "authoredRole": {
+          "assertion": "authoredRole",
+          "artifactSha256": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d"
+        }
+      }
+    },
+    {
+      "schema": "mythwrought.production-qualification-receipt.v1",
+      "kind": "site",
+      "subject": {
+        "canonicalId": "r2:tailor:enchanted-forest:medium:01",
+        "sourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+        "role": "tailor",
+        "placementContractSha256": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+        "prefabDependenciesSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc"
+      },
+      "scope": {
+        "site": "civ:surface-v1:483343:19:166",
+        "seed": 483343,
+        "generator": "mythwrought-world-ascension-v120",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "origin": [
+          15051,
+          8,
+          127917
+        ],
+        "turns": 0,
+        "placementAuthority": "ordinary",
+        "servicePath": "ordinary",
+        "baselineSha256": "33c17bbf62b3fb9e5418ca8b67e8f7d856188d8aab40436ee0b22e6e57f8a0d2",
+        "runtimeDependenciesSha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e",
+        "placementSha256": "a455d24e433ef06239d7e86dc1f6dfa0b3711e045e730cd7f36a697a1faabc1f",
+        "pavingSha256": "09d03d54166e15f61d121b70b8732d4f22cfccd6505d49da5ce3f6c44df43391"
+      },
+      "evidence": {
+        "bearing": {
+          "assertion": "bearing",
+          "artifactSha256": "bb2f5370e55a193aed4737fdd320f259760991dd7ae7c8beb5e43a80bde574ce"
+        },
+        "road": {
+          "assertion": "road",
+          "artifactSha256": "bb2f5370e55a193aed4737fdd320f259760991dd7ae7c8beb5e43a80bde574ce"
+        },
+        "gameplay": {
+          "assertion": "gameplay",
+          "artifactSha256": "6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd"
+        },
+        "settingsSave": {
+          "assertion": "settingsSave",
+          "artifactSha256": "6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd"
+        },
+        "offlineRecovery": {
+          "assertion": "offlineRecovery",
+          "artifactSha256": "6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd"
+        }
+      }
+    },
+    {
+      "schema": "mythwrought.production-qualification-receipt.v1",
+      "kind": "site",
+      "subject": {
+        "canonicalId": "r2:tailor:enchanted-forest:medium:01",
+        "sourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+        "role": "tailor",
+        "placementContractSha256": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+        "prefabDependenciesSha256": "f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc"
+      },
+      "scope": {
+        "site": "civ:surface-v1:449173:65:61",
+        "seed": 449173,
+        "generator": "mythwrought-world-ascension-v120",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "origin": [
+          50416,
+          10,
+          47368
+        ],
+        "turns": 0,
+        "placementAuthority": "ordinary",
+        "servicePath": "ordinary",
+        "baselineSha256": "6277cc05a70f39a9e43345ab05854b42971256ab6f40752d5a216f183857e8c4",
+        "runtimeDependenciesSha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e",
+        "placementSha256": "49b7ebc98a026b8f87852c817af9a58a008036f080c19e561974931fd990514a",
+        "pavingSha256": "fd69a70abd3c6fd96074197c65f2f0ed3ae83705badf32fd86132cc7b3a50cbe"
+      },
+      "evidence": {
+        "bearing": {
+          "assertion": "bearing",
+          "artifactSha256": "d2a4ee20b0cabcf13cac1875add6b3f7d73c3a03f5d092d53b53a84b9450562c"
+        },
+        "road": {
+          "assertion": "road",
+          "artifactSha256": "d2a4ee20b0cabcf13cac1875add6b3f7d73c3a03f5d092d53b53a84b9450562c"
+        },
+        "gameplay": {
+          "assertion": "gameplay",
+          "artifactSha256": "af16490c49b702ef17c77553f03581672188deb0d23a1f017487178a33ac81a1"
+        },
+        "settingsSave": {
+          "assertion": "settingsSave",
+          "artifactSha256": "af16490c49b702ef17c77553f03581672188deb0d23a1f017487178a33ac81a1"
+        },
+        "offlineRecovery": {
+          "assertion": "offlineRecovery",
+          "artifactSha256": "af16490c49b702ef17c77553f03581672188deb0d23a1f017487178a33ac81a1"
+        }
+      }
+    }
+  ],
+  "assessment": {
+    "state": "ready-for-owner-write",
+    "siteReceiptSha256": [
+      "fdf362c1c05ac54b894a7d20ef33e83bf4af8a4caa76c1270842f8d78ba78501",
+      "8fbcade4a34d632cd6c579166331a401048095af1a1defaa6ae039bdf807df7d"
+    ],
+    "prefabReceiptSha256": "7d8b0c52463be4897d31f388ebd301217bae2e7506a0e88ecd39c83d2dcf1dce",
+    "writerEvidence": {
+      "native": "sha256:f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc#r2:tailor:enchanted-forest:medium:01",
+      "originalVisual": "sha256:f01acf192ac8bc125eb3d6756082284aa43eedbd3e9a3227bfb9659eec984ebc#r2:tailor:enchanted-forest:medium:01",
+      "functional": "sha256:6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd#r2:tailor:enchanted-forest:medium:01",
+      "placementReceipt": "sha256:fdf362c1c05ac54b894a7d20ef33e83bf4af8a4caa76c1270842f8d78ba78501#r2:tailor:enchanted-forest:medium:01"
+    }
+  },
+  "result": {
+    "newlyAdmitted": 1,
+    "qualifiedVersions": 791,
+    "geometryReads": 1,
+    "decisionSha256": "473f09b0c34617e8e3650808516112a1ab3a48f0ae6a8da7c10d9b3e024ba6c0",
+    "verification": {
+      "roleEvidence": [
+        {
+          "canonicalId": "r2:tailor:enchanted-forest:medium:01",
+          "sourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+          "role": "tailor",
+          "pins": [
+            "6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd",
+            "2afe081dc2688a78e0c595036ae5604ad6baf4370ff5ff1450f68aa7ccf33560",
+            "59472f77fc0fb8cfb2d5823a2e635d60f7df6399f64124f951644b982f75e441",
+            "81e7f585e364a457044fb0c36cebc08dd3ac2411c5ee3a9b4f9eebe9729ef117",
+            "e1b3c55e291e36f5613f5014d6a1bc4270a43f1e1ec3573b7b5ea25f704bf81a",
+            "70fd12f06ffd5b145279353ca12b097eeecd973466cf710ef222645c4c3ecb6d",
+            "af16490c49b702ef17c77553f03581672188deb0d23a1f017487178a33ac81a1",
+            "e290af200b527d11a101f4dd020c665d9a46116a497e5f54f98b1ef348f54910",
+            "02647f253751cf57c11f8dc2da873411b23de662854b14d1280de6384f2a79cf",
+            "e3c3c944d673bd71d3eefe2be88adcf1eb638841ada012ebe5125dad7170bb5b",
+            "1cf43fd57ebf7f4e211cea7b94f14aadf76b2b16cf683f0eace4d0c3bcb5a1b2",
+            "757b9bf6b5e3a0208184f1e785e8d9d8c7d5de94fe9a66f281354cc19f3396d2"
+          ]
+        },
+        {
+          "canonicalId": "r2:tailor:enchanted-forest:medium:01",
+          "sourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+          "role": "tailor",
+          "pins": [
+            "6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd",
+            "2afe081dc2688a78e0c595036ae5604ad6baf4370ff5ff1450f68aa7ccf33560",
+            "59472f77fc0fb8cfb2d5823a2e635d60f7df6399f64124f951644b982f75e441",
+            "81e7f585e364a457044fb0c36cebc08dd3ac2411c5ee3a9b4f9eebe9729ef117",
+            "e1b3c55e291e36f5613f5014d6a1bc4270a43f1e1ec3573b7b5ea25f704bf81a",
+            "70fd12f06ffd5b145279353ca12b097eeecd973466cf710ef222645c4c3ecb6d",
+            "af16490c49b702ef17c77553f03581672188deb0d23a1f017487178a33ac81a1",
+            "e290af200b527d11a101f4dd020c665d9a46116a497e5f54f98b1ef348f54910",
+            "02647f253751cf57c11f8dc2da873411b23de662854b14d1280de6384f2a79cf",
+            "e3c3c944d673bd71d3eefe2be88adcf1eb638841ada012ebe5125dad7170bb5b",
+            "1cf43fd57ebf7f4e211cea7b94f14aadf76b2b16cf683f0eace4d0c3bcb5a1b2",
+            "757b9bf6b5e3a0208184f1e785e8d9d8c7d5de94fe9a66f281354cc19f3396d2",
+            "14f8f894fb159bcad05228d1a36145601b0769bc37a2579667c9225d4cedde66",
+            "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+            "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+            "5fe5b96e9cfcdc8806fda0ce15af2886e60157b36e7f769c5e87e696b821fa66",
+            "510604a664b21b3941507138785def8043a3a31087bc5dc68dc73018de302ca0",
+            "ed80c1b12b02bd300e839500fa2b7b107547dfaf6deb49714da171cd87884a78",
+            "9f035e46985e626317584bf447bf96eda9760e658698ac672c06efeb67f53106",
+            "f028b4e3a7822a7e988f8cc41e5ae040ddbd781d2d4c3a8ec1a83d4369acb3e3",
+            "bb2f5370e55a193aed4737fdd320f259760991dd7ae7c8beb5e43a80bde574ce",
+            "cc0049a9b972d3cc3e032ac7c9e3b08d008e1f60e044010afbea35163d8145d4",
+            "b0fa375f8f6135d3c26c07bc6ee7153e34b4d8808f2ad6874ad69c2c4cf4d8bf",
+            "f2d99a35a2d2cfc22ec35e7aa707588779e092b2426d2c8f8801898d299e8a7d",
+            "a359b1ebb0f2c04d31bea0dd499a683bb0c726ad778c01527dd502f6e99badb9",
+            "d62e6e304345ca6698e7b2a3a3394c60f3906b95df7b065a4707a60c64f81f99",
+            "fa19bf58e7cfde7a41a1a5ee9d7137bb86a3b9868848871f7cead14493526d9b",
+            "6c70f1aa44b85859a1d8666501c73fecf1347fe58da1d6eb95da16fa8d026508",
+            "b58ae36f602e8a7a4122a680237af5d67f21389424eefddf39cb307a9df38291",
+            "51396e4b2b264429418a054d15c4d88064b23490f2634c2b7b7220f0780ebed0",
+            "a4d17dc8971db592598e40fbd4993aa296441d385bd0e8e33d66ce2b384fd5b6",
+            "0f3d244ae5f9452ecce34e669760e6edaff1a9593f99028b33c8f8ae9adf5bd0",
+            "0d9332b32ab8bc76352002b550995afa781caf960be289ac3a67c3c5aca0779c",
+            "dbd8e8ef7deccf0276ec60874c15b0493d277bd896f6f2dc696788fa1cb14ec0",
+            "69d8d3beb3bdd614a32816c8441dd51fd7fb26675b3ba311b07b91ee19d60b79",
+            "24fb0c44e2bfdbf73a4e2c4253bae358dec18d479de14f4bde83cf71ec8e0110",
+            "9ad2fd97e382de204aa40c4fd0206e472d120bdd5f3331e1b23810eb22774e40",
+            "31cbbe665e89a5903d2c3f17e4c547cad662a1b8867fde98b8288139d173c13d",
+            "d0eecd653845766ce75716298635b32026ba95de9e2c8d4ef2f220c311dae434",
+            "b74b5e1ac17de6648f67ef330fb6df32219bc1000b365459ef10290f26ceba84",
+            "02e1cb31344a5c14c0922ebf44ff6cfddd2f4dfd31bcdf56e4e9e11abdf01ad9",
+            "3f8cae19b5c179b51c3378028d7152807b08945e25729ec15e9986c0c8bce841",
+            "83745f07dee293e3dbad15e3fed179223d4ef7bcbcc4dbea9e7df6dfb8d2ea65",
+            "51459b0c5317b060958b39cea77c9d6a058fa3a7f03b276c9a80d5a1146655e6",
+            "3b90586b9c1657f3f34592034bf514c14549abd4037b7522569e0b15d5450978",
+            "60df3db0f70159150c4a110c2e025e133ffe29ed576272efd7fe5eee7890354a",
+            "1f0edb4cf582340e0ea7e957d3f43e4ddc6c764ad37c5e03d35fa40011c6bafe",
+            "b8ff815afd1404243cd5b3d3bf0144f30cc15ef0ee983034972f5a9d889956a5",
+            "48cf12648c2274b6285400c061105e649c33b1f66f09974487347d46ad98bdbb",
+            "408b771abfb0e962a9a1459915a038d2f3d970bdc956832b8657b0000d9eb6b3",
+            "a95e6dbf65e8ffd73814e8008b0515092bfb210c0a4d9ff213b03ddb641565f1",
+            "7ca011b2db82e4473a865cc4c98184243a936b1199e42661357066650a1421cc",
+            "1085e957da7cce29875f071bddc04174a5a0b1760b2579923f699d891177831e",
+            "3f219d9aa2ed0ecedb5dc22b406805add272d0506eaddfc043b5328b9754320a",
+            "55f291826aaa7bc0a329363b97a287b1c678b90cc808589ad287ebc56bd254a0",
+            "2178dada04db6b71060c70339fef99c09d703d3180b2cc2ac049bff571801a17",
+            "f840452f3131a741dfcfd0e554615ac29193eb82d8fa095de8857d4d3bd315ec",
+            "3b3f3c233fcb52ecfc2ef234d014c1622b075f3b5d1d663c7c842b1828309dc1",
+            "9b5a13453e89badf47b4225732dd7fc3bff12580755134aa656e9a04e7241aae",
+            "d2a4ee20b0cabcf13cac1875add6b3f7d73c3a03f5d092d53b53a84b9450562c",
+            "1d34e665b3a08aa830a2d9a324bde8de308f10a1586937d41356f2b5d9cedaf7",
+            "6f824a3af64c62f81add6893a8c4204b7d609f76f4fc40b7bd19eeaa42907c6d",
+            "c9ccd651d0d81ee115eb31308ac000f59281e0d7d80776e78465f119f072c887",
+            "6fe76f5ff60f8200523fc3eabc30cfe633f9e243acb40322f6bc0d47dcf9521c",
+            "85d3cb63c1f2a998f24e5f5878cec39629a540901b7d12a20b4ac6579b11ef3f",
+            "359f9c969084beebc5c55bc10e571d54e40a53789fb8311aa77fff413630722d",
+            "37e203df34fd516c74392a478edd72063028913ce712a65edd5f33f8b8a08c4d",
+            "ed8bbaf6a2c57b697258fb8b4834291993cdec4f78cfba08380dda037e66f0c4",
+            "b23e7f4fcf5fe430e94eaf4e3350e080a959e59cc4206d28a26840300856a30f",
+            "660c2859da7305f2525cac6f21eb8b5d827241b706560bc533254f8c35ed572f",
+            "a31943080c42a9f8f81b3f591054b238ae4380bf13050e8793148598d03e63db",
+            "e025e4971b4e0c76c0f5c4e1eb4b0d165aba5cdba27ec0eedc86c7b1ce389718",
+            "afd5bb37b435e9eb75d3456aa95425069d6d98a965f10212e9db706b37268359",
+            "b915a413f3170d6126b1c5442bdba62ac6c0376220d40b537b7ca1c6ddddb9ca",
+            "d7c810d4fde1e6ceb6c444d9054cc18ae46ac97159541deeb6a89978b8515d43",
+            "29b01e9a9aa2fcb962f0e8acbd25aa79198fac28b50c9624dd498aafcd642f67",
+            "cc651256ac2a7434b2675938455282ed6aabd736dca9eb543c983f3d308c7e36",
+            "3c2736b35472173f00825c7249e860ee12858617336465e810794655e180abae",
+            "03038dbdfd17534ad97f8fba05273adfb032abe2bd4074c4e51cfcffc03d98ea",
+            "dcd11749ba692fd8e98086b18dc779a89875fd30557eec503d03db99ada0b69a",
+            "d6adf8090e2b0269a072b070290cd0142cb0f5bfe01a4d6e0f8066a91f587bda",
+            "56c6cac54e0ff2e8cb3d366ff946f1261dd2c7f0321b48192f14bd5a714a18f3",
+            "c8a8e0b8a1111b76bf477f28547279f1b8c213ef7a126e6d6cd71bccab823ae0",
+            "de3fb6ec2be310b953da4da884373c475ab92e244d22d2854244f65d2bd8394f",
+            "ded999c4f2df0c41326fdf8a768902c4e34e79425966bc3e102495862ba50f6b",
+            "40ca10c2aef1617e0a2171a3aea3ceebe478fdd70999c1894e7efc2762b59fe3",
+            "b70a2dab8245d94c804a344b8746f6120d32e163b3871812f68401d92caaf31a",
+            "222c33f221ef494fce53f97d55de04bc37632bc5776307e0c8be5b3c44f763fd",
+            "fc38f169a59712bc2b65b49833bccbd1654062652b5c46eb86f7ecd525653fd1"
+          ]
+        }
+      ],
+      "counts": {
+        "writerSourceBinds": 0,
+        "verifiedRoleEntries": 2
+      },
+      "timings": {
+        "ownerEntryChecksMs": 196,
+        "liveCatalogReadbackAndExportMs": 775,
+        "totalMs": 994
+      }
+    }
+  },
+  "artifactCount": 124,
+  "prior790Identical": true,
+  "sites": [
+    {
+      "head": "f193c38fcea1a9802c68433fdfb774930fb107e4",
+      "id": "r2:tailor:enchanted-forest:medium:01",
+      "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+      "contract": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+      "site": "civ:surface-v1:483343:19:166",
+      "seed": 483343,
+      "origin": [
+        15051,
+        8,
+        127917
+      ],
+      "manifestSha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e",
+      "prefix": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/",
+      "reportSha256": "6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd",
+      "pairSha256": "a359b1ebb0f2c04d31bea0dd499a683bb0c726ad778c01527dd502f6e99badb9",
+      "nativeSha256": "bb2f5370e55a193aed4737fdd320f259760991dd7ae7c8beb5e43a80bde574ce"
+    },
+    {
+      "head": "f193c38fcea1a9802c68433fdfb774930fb107e4",
+      "id": "r2:tailor:enchanted-forest:medium:01",
+      "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+      "contract": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+      "site": "civ:surface-v1:449173:65:61",
+      "seed": 449173,
+      "origin": [
+        50416,
+        10,
+        47368
+      ],
+      "manifestSha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e",
+      "prefix": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/",
+      "reportSha256": "af16490c49b702ef17c77553f03581672188deb0d23a1f017487178a33ac81a1",
+      "pairSha256": "c9ccd651d0d81ee115eb31308ac000f59281e0d7d80776e78465f119f072c887",
+      "nativeSha256": "d2a4ee20b0cabcf13cac1875add6b3f7d73c3a03f5d092d53b53a84b9450562c"
+    }
+  ],
+  "archiveSpecs": [
+    {
+      "expected": {
+        "head": "f193c38fcea1a9802c68433fdfb774930fb107e4",
+        "id": "r2:tailor:enchanted-forest:medium:01",
+        "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+        "contract": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+        "site": "civ:surface-v1:483343:19:166",
+        "seed": 483343,
+        "origin": [
+          15051,
+          8,
+          127917
+        ],
+        "manifestSha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e",
+        "prefix": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/",
+        "reportSha256": "6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd",
+        "pairSha256": "a359b1ebb0f2c04d31bea0dd499a683bb0c726ad778c01527dd502f6e99badb9",
+        "nativeSha256": "bb2f5370e55a193aed4737fdd320f259760991dd7ae7c8beb5e43a80bde574ce"
+      },
+      "artifacts": {
+        "cold-audit.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/cold-audit.json",
+          "sha256": "81e7f585e364a457044fb0c36cebc08dd3ac2411c5ee3a9b4f9eebe9729ef117"
+        },
+        "cold-counter.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/cold-counter.png",
+          "sha256": "dbd8e8ef7deccf0276ec60874c15b0493d277bd896f6f2dc696788fa1cb14ec0"
+        },
+        "cold-physical-source.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/cold-physical-source.json",
+          "sha256": "d62e6e304345ca6698e7b2a3a3394c60f3906b95df7b065a4707a60c64f81f99"
+        },
+        "cold-worker-actor-proof.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/cold-worker-actor-proof.json",
+          "sha256": "b74b5e1ac17de6648f67ef330fb6df32219bc1000b365459ef10290f26ceba84"
+        },
+        "cold-worker.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/cold-worker.png",
+          "sha256": "31cbbe665e89a5903d2c3f17e4c547cad662a1b8867fde98b8288139d173c13d"
+        },
+        "counter.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/counter.png",
+          "sha256": "0d9332b32ab8bc76352002b550995afa781caf960be289ac3a67c3c5aca0779c"
+        },
+        "exterior.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/exterior.png",
+          "sha256": "e1b3c55e291e36f5613f5014d6a1bc4270a43f1e1ec3573b7b5ea25f704bf81a"
+        },
+        "front.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/front.png",
+          "sha256": "0f3d244ae5f9452ecce34e669760e6edaff1a9593f99028b33c8f8ae9adf5bd0"
+        },
+        "health-cold-counter-restored.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-cold-counter-restored.json",
+          "sha256": "7ca011b2db82e4473a865cc4c98184243a936b1199e42661357066650a1421cc"
+        },
+        "health-cold-union-complementary%4015057%2C8%2C127948-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-cold-union-complementary%4015057%2C8%2C127948-after.json",
+          "sha256": "48cf12648c2274b6285400c061105e649c33b1f66f09974487347d46ad98bdbb"
+        },
+        "health-cold-union-complementary%4015057%2C8%2C127948-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-cold-union-complementary%4015057%2C8%2C127948-before.json",
+          "sha256": "b8ff815afd1404243cd5b3d3bf0144f30cc15ef0ee983034972f5a9d889956a5"
+        },
+        "health-cold-union-complementary%4015082%2C8%2C127923-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-cold-union-complementary%4015082%2C8%2C127923-after.json",
+          "sha256": "a95e6dbf65e8ffd73814e8008b0515092bfb210c0a4d9ff213b03ddb641565f1"
+        },
+        "health-cold-union-complementary%4015082%2C8%2C127923-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-cold-union-complementary%4015082%2C8%2C127923-before.json",
+          "sha256": "408b771abfb0e962a9a1459915a038d2f3d970bdc956832b8657b0000d9eb6b3"
+        },
+        "health-front.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-front.json",
+          "sha256": "3b90586b9c1657f3f34592034bf514c14549abd4037b7522569e0b15d5450978"
+        },
+        "health-warm-after-trade.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-warm-after-trade.json",
+          "sha256": "1f0edb4cf582340e0ea7e957d3f43e4ddc6c764ad37c5e03d35fa40011c6bafe"
+        },
+        "health-warm-counter-before-service.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-warm-counter-before-service.json",
+          "sha256": "60df3db0f70159150c4a110c2e025e133ffe29ed576272efd7fe5eee7890354a"
+        },
+        "health-warm-union-complementary%4015057%2C8%2C127948-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-warm-union-complementary%4015057%2C8%2C127948-after.json",
+          "sha256": "3f8cae19b5c179b51c3378028d7152807b08945e25729ec15e9986c0c8bce841"
+        },
+        "health-warm-union-complementary%4015057%2C8%2C127948-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-warm-union-complementary%4015057%2C8%2C127948-before.json",
+          "sha256": "02e1cb31344a5c14c0922ebf44ff6cfddd2f4dfd31bcdf56e4e9e11abdf01ad9"
+        },
+        "health-warm-union-complementary%4015082%2C8%2C127923-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-warm-union-complementary%4015082%2C8%2C127923-after.json",
+          "sha256": "51459b0c5317b060958b39cea77c9d6a058fa3a7f03b276c9a80d5a1146655e6"
+        },
+        "health-warm-union-complementary%4015082%2C8%2C127923-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-warm-union-complementary%4015082%2C8%2C127923-before.json",
+          "sha256": "83745f07dee293e3dbad15e3fed179223d4ef7bcbcc4dbea9e7df6dfb8d2ea65"
+        },
+        "ledger.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/ledger.json",
+          "sha256": "2afe081dc2688a78e0c595036ae5604ad6baf4370ff5ff1450f68aa7ccf33560"
+        },
+        "progress.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/progress.json",
+          "sha256": "0378018e9ebde0aeefabe869b46ece3aeef94c025be0ac4814717fbad9961e59"
+        },
+        "report.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/report.json",
+          "sha256": "6e6164cde21cd758fbe27bd999a6261c939c342a76c8d270fcd0bb01523ccfcd"
+        },
+        "settings-save.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/settings-save.png",
+          "sha256": "24fb0c44e2bfdbf73a4e2c4253bae358dec18d479de14f4bde83cf71ec8e0110"
+        },
+        "trade-confirmed.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/trade-confirmed.png",
+          "sha256": "69d8d3beb3bdd614a32816c8441dd51fd7fb26675b3ba311b07b91ee19d60b79"
+        },
+        "warm-physical-source.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/warm-physical-source.json",
+          "sha256": "d62e6e304345ca6698e7b2a3a3394c60f3906b95df7b065a4707a60c64f81f99"
+        },
+        "warm-worker-actor-proof.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/warm-worker-actor-proof.json",
+          "sha256": "d0eecd653845766ce75716298635b32026ba95de9e2c8d4ef2f220c311dae434"
+        },
+        "warm-worker.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/warm-worker.png",
+          "sha256": "9ad2fd97e382de204aa40c4fd0206e472d120bdd5f3331e1b23810eb22774e40"
+        },
+        "workday.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/workday.json",
+          "sha256": "59472f77fc0fb8cfb2d5823a2e635d60f7df6399f64124f951644b982f75e441"
+        },
+        "workroom.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/workroom.png",
+          "sha256": "70fd12f06ffd5b145279353ca12b097eeecd973466cf710ef222645c4c3ecb6d"
+        },
+        "warm-union/source-exterior-0.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/warm-union/source-exterior-0.png",
+          "sha256": "e1b3c55e291e36f5613f5014d6a1bc4270a43f1e1ec3573b7b5ea25f704bf81a"
+        },
+        "warm-union/source-exterior-1.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/warm-union/source-exterior-1.png",
+          "sha256": "6c70f1aa44b85859a1d8666501c73fecf1347fe58da1d6eb95da16fa8d026508"
+        },
+        "warm-union/source-exterior-layout.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/warm-union/source-exterior-layout.json",
+          "sha256": "3f577d2002e5ae541cade6d7b90e76cbd93de9e2d33b4d9d6007844157bb914e"
+        },
+        "warm-union/source-visual-report.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/warm-union/source-visual-report.json",
+          "sha256": "fa19bf58e7cfde7a41a1a5ee9d7137bb86a3b9868848871f7cead14493526d9b"
+        },
+        "cold-union/source-exterior-0.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/cold-union/source-exterior-0.png",
+          "sha256": "51396e4b2b264429418a054d15c4d88064b23490f2634c2b7b7220f0780ebed0"
+        },
+        "cold-union/source-exterior-1.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/cold-union/source-exterior-1.png",
+          "sha256": "a4d17dc8971db592598e40fbd4993aa296441d385bd0e8e33d66ce2b384fd5b6"
+        },
+        "cold-union/source-exterior-layout.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/cold-union/source-exterior-layout.json",
+          "sha256": "94fe224d3ebbe741197e213767cd3b44f770d2338560b93e3304b98310f2bb92"
+        },
+        "cold-union/source-visual-report.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/cold-union/source-visual-report.json",
+          "sha256": "b58ae36f602e8a7a4122a680237af5d67f21389424eefddf39cb307a9df38291"
+        },
+        "pair.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/pair.json",
+          "sha256": "a359b1ebb0f2c04d31bea0dd499a683bb0c726ad778c01527dd502f6e99badb9"
+        },
+        "native.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/native.json",
+          "sha256": "bb2f5370e55a193aed4737fdd320f259760991dd7ae7c8beb5e43a80bde574ce"
+        },
+        "original-native.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/original-native.json",
+          "sha256": "f028b4e3a7822a7e988f8cc41e5ae040ddbd781d2d4c3a8ec1a83d4369acb3e3"
+        },
+        "camera-plan.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/camera-plan.json",
+          "sha256": "ed80c1b12b02bd300e839500fa2b7b107547dfaf6deb49714da171cd87884a78"
+        },
+        "typed-practical-proof.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/typed-practical-proof.json",
+          "sha256": "9f035e46985e626317584bf447bf96eda9760e658698ac672c06efeb67f53106"
+        },
+        "raw-native-bank.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/raw-native-bank.json",
+          "sha256": "cc0049a9b972d3cc3e032ac7c9e3b08d008e1f60e044010afbea35163d8145d4"
+        },
+        "raw-dry.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/raw-dry.json",
+          "sha256": "b0fa375f8f6135d3c26c07bc6ee7153e34b4d8808f2ad6874ad69c2c4cf4d8bf"
+        },
+        "raw-original-receiver.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/raw-original-receiver.json",
+          "sha256": "e2384e3fd160a875724a321c6a4bfde2b982c241e5f04890a290223209af4eef"
+        },
+        "semantic-audit.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/semantic-audit.json",
+          "sha256": "5fe5b96e9cfcdc8806fda0ce15af2886e60157b36e7f769c5e87e696b821fa66"
+        },
+        "direct-review.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/direct-review.json",
+          "sha256": "510604a664b21b3941507138785def8043a3a31087bc5dc68dc73018de302ca0"
+        },
+        "policy.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/policy.json",
+          "sha256": "14f8f894fb159bcad05228d1a36145601b0769bc37a2579667c9225d4cedde66"
+        },
+        "health-plan.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/health-plan.json",
+          "sha256": "65fedeb211aa70301f0db12181bfb9f2b1ed073ac031d30aff34ae9ac35da4de"
+        },
+        "owner-receipt.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/owner-receipt.json",
+          "sha256": "f2d99a35a2d2cfc22ec35e7aa707588779e092b2426d2c8f8801898d299e8a7d"
+        },
+        "manifest.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/manifest.json",
+          "sha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e"
+        },
+        "prior-A-failure-report.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure-report.json",
+          "sha256": "1085e957da7cce29875f071bddc04174a5a0b1760b2579923f699d891177831e"
+        },
+        "sequencing-regression.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/sequencing-regression.json",
+          "sha256": "3f219d9aa2ed0ecedb5dc22b406805add272d0506eaddfc043b5328b9754320a"
+        },
+        "source.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/source.json",
+          "sha256": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d"
+        },
+        "contract.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/contract.json",
+          "sha256": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c"
+        },
+        "authored-beam-lattice-audit.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/authored-beam-lattice-audit.json",
+          "sha256": "334854fcfb7efdcf40eaedda3a60148f8f3ddcfff381842cbdb5afc5d2ab9e41"
+        },
+        "prior-A-failure/counter.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/counter.png",
+          "sha256": "98b64f8c9be91570f4f1c394d4e5298de49868c05f0428240971ef2e63663185"
+        },
+        "prior-A-failure/failure.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/failure.png",
+          "sha256": "e3fc39bae23dadcba23f884d3a3827b7f34fe6d9844a4bee160648bee91c2964"
+        },
+        "prior-A-failure/front.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/front.png",
+          "sha256": "69b0c39847cbb877590754d6aa18da60d511ef54374ad21a4113ee0623044bed"
+        },
+        "prior-A-failure/health-front.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/health-front.json",
+          "sha256": "5b31a1746d7b2a5dec8e88903e3bc2e44d3461eb0d1ef868b7408566619f1e0a"
+        },
+        "prior-A-failure/health-warm-counter-before-service.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/health-warm-counter-before-service.json",
+          "sha256": "41a80335f8be1161048c0f2bf0680b371080936149d9d625a728ffb02b1d1bf5"
+        },
+        "prior-A-failure/health-warm-union-complementary%4015057%2C8%2C127948-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/health-warm-union-complementary%4015057%2C8%2C127948-after.json",
+          "sha256": "53d3a6702edb3d853385d10818876e0cac671c3962f9cd1b475055f05bf4f47d"
+        },
+        "prior-A-failure/health-warm-union-complementary%4015057%2C8%2C127948-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/health-warm-union-complementary%4015057%2C8%2C127948-before.json",
+          "sha256": "acca03931e6e4a1db30e0d4b874ae7522971961958129fbb7e11135ac5304ed2"
+        },
+        "prior-A-failure/health-warm-union-complementary%4015082%2C8%2C127923-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/health-warm-union-complementary%4015082%2C8%2C127923-after.json",
+          "sha256": "39c4b619b424b6219c4e305d682d64764876d9bdf52380e2deecbc6382a33a0f"
+        },
+        "prior-A-failure/health-warm-union-complementary%4015082%2C8%2C127923-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/health-warm-union-complementary%4015082%2C8%2C127923-before.json",
+          "sha256": "5e32dabd87005803d16ffb640ea7f7b53bd806bd90c4f30627d8fa28c70a1954"
+        },
+        "prior-A-failure/progress.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/progress.json",
+          "sha256": "35ff81083fc35f47401c35c88644cf50d988eddb80be818f6f60611de63c7f89"
+        },
+        "prior-A-failure/warm-physical-source.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/warm-physical-source.json",
+          "sha256": "d62e6e304345ca6698e7b2a3a3394c60f3906b95df7b065a4707a60c64f81f99"
+        },
+        "prior-A-failure/warm-worker-actor-proof.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/warm-worker-actor-proof.json",
+          "sha256": "572a38ac5c2e99783545d74b7d4a18f60267363c53f2322e5c5000dd5a0d0b8f"
+        },
+        "prior-A-failure/warm-worker.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/warm-worker.png",
+          "sha256": "530a534ff171e39ea9d4ae9b895a66ce335b6d694328a7a758ad0a9699218ccc"
+        },
+        "prior-A-failure/warm-union/source-exterior-0.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/warm-union/source-exterior-0.png",
+          "sha256": "90909f07c5a9db6919c96411b60a6e76bb9b86420dea298fd92960e163a1813c"
+        },
+        "prior-A-failure/warm-union/source-exterior-1.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/warm-union/source-exterior-1.png",
+          "sha256": "6b81264d941a6008686309830a1b1d81d4c692afbe4313f093cb160d92b4a3ca"
+        },
+        "prior-A-failure/warm-union/source-exterior-layout.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/warm-union/source-exterior-layout.json",
+          "sha256": "238bbcedafa1d2bcbdf85cbdcfd83a23c8777a0e33de9dbe8607d551692cf8b1"
+        },
+        "prior-A-failure/warm-union/source-visual-report.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/A/prior-A-failure/warm-union/source-visual-report.json",
+          "sha256": "fc3ed2152d7eff1e54e2ae093f8ae085235d9db7449c4ef1e233f53025c51d77"
+        }
+      }
+    },
+    {
+      "expected": {
+        "head": "f193c38fcea1a9802c68433fdfb774930fb107e4",
+        "id": "r2:tailor:enchanted-forest:medium:01",
+        "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+        "contract": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+        "site": "civ:surface-v1:449173:65:61",
+        "seed": 449173,
+        "origin": [
+          50416,
+          10,
+          47368
+        ],
+        "manifestSha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e",
+        "prefix": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/",
+        "reportSha256": "af16490c49b702ef17c77553f03581672188deb0d23a1f017487178a33ac81a1",
+        "pairSha256": "c9ccd651d0d81ee115eb31308ac000f59281e0d7d80776e78465f119f072c887",
+        "nativeSha256": "d2a4ee20b0cabcf13cac1875add6b3f7d73c3a03f5d092d53b53a84b9450562c"
+      },
+      "artifacts": {
+        "cold-audit.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/cold-audit.json",
+          "sha256": "e3c3c944d673bd71d3eefe2be88adcf1eb638841ada012ebe5125dad7170bb5b"
+        },
+        "cold-counter.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/cold-counter.png",
+          "sha256": "e025e4971b4e0c76c0f5c4e1eb4b0d165aba5cdba27ec0eedc86c7b1ce389718"
+        },
+        "cold-physical-source.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/cold-physical-source.json",
+          "sha256": "6fe76f5ff60f8200523fc3eabc30cfe633f9e243acb40322f6bc0d47dcf9521c"
+        },
+        "cold-worker-actor-proof.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/cold-worker-actor-proof.json",
+          "sha256": "cc651256ac2a7434b2675938455282ed6aabd736dca9eb543c983f3d308c7e36"
+        },
+        "cold-worker.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/cold-worker.png",
+          "sha256": "d7c810d4fde1e6ceb6c444d9054cc18ae46ac97159541deeb6a89978b8515d43"
+        },
+        "counter.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/counter.png",
+          "sha256": "a31943080c42a9f8f81b3f591054b238ae4380bf13050e8793148598d03e63db"
+        },
+        "exterior.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/exterior.png",
+          "sha256": "1cf43fd57ebf7f4e211cea7b94f14aadf76b2b16cf683f0eace4d0c3bcb5a1b2"
+        },
+        "front.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/front.png",
+          "sha256": "660c2859da7305f2525cac6f21eb8b5d827241b706560bc533254f8c35ed572f"
+        },
+        "health-cold-counter-restored.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-cold-counter-restored.json",
+          "sha256": "fc38f169a59712bc2b65b49833bccbd1654062652b5c46eb86f7ecd525653fd1"
+        },
+        "health-cold-union-complementary%4050422%2C10%2C47399-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-cold-union-complementary%4050422%2C10%2C47399-after.json",
+          "sha256": "40ca10c2aef1617e0a2171a3aea3ceebe478fdd70999c1894e7efc2762b59fe3"
+        },
+        "health-cold-union-complementary%4050422%2C10%2C47399-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-cold-union-complementary%4050422%2C10%2C47399-before.json",
+          "sha256": "ded999c4f2df0c41326fdf8a768902c4e34e79425966bc3e102495862ba50f6b"
+        },
+        "health-cold-union-complementary%4050443%2C10%2C47395-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-cold-union-complementary%4050443%2C10%2C47395-after.json",
+          "sha256": "222c33f221ef494fce53f97d55de04bc37632bc5776307e0c8be5b3c44f763fd"
+        },
+        "health-cold-union-complementary%4050443%2C10%2C47395-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-cold-union-complementary%4050443%2C10%2C47395-before.json",
+          "sha256": "b70a2dab8245d94c804a344b8746f6120d32e163b3871812f68401d92caaf31a"
+        },
+        "health-front.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-front.json",
+          "sha256": "56c6cac54e0ff2e8cb3d366ff946f1261dd2c7f0321b48192f14bd5a714a18f3"
+        },
+        "health-warm-after-trade.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-warm-after-trade.json",
+          "sha256": "de3fb6ec2be310b953da4da884373c475ab92e244d22d2854244f65d2bd8394f"
+        },
+        "health-warm-counter-before-service.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-warm-counter-before-service.json",
+          "sha256": "c8a8e0b8a1111b76bf477f28547279f1b8c213ef7a126e6d6cd71bccab823ae0"
+        },
+        "health-warm-union-complementary%4050422%2C10%2C47399-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-warm-union-complementary%4050422%2C10%2C47399-after.json",
+          "sha256": "03038dbdfd17534ad97f8fba05273adfb032abe2bd4074c4e51cfcffc03d98ea"
+        },
+        "health-warm-union-complementary%4050422%2C10%2C47399-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-warm-union-complementary%4050422%2C10%2C47399-before.json",
+          "sha256": "3c2736b35472173f00825c7249e860ee12858617336465e810794655e180abae"
+        },
+        "health-warm-union-complementary%4050443%2C10%2C47395-after.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-warm-union-complementary%4050443%2C10%2C47395-after.json",
+          "sha256": "d6adf8090e2b0269a072b070290cd0142cb0f5bfe01a4d6e0f8066a91f587bda"
+        },
+        "health-warm-union-complementary%4050443%2C10%2C47395-before.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-warm-union-complementary%4050443%2C10%2C47395-before.json",
+          "sha256": "dcd11749ba692fd8e98086b18dc779a89875fd30557eec503d03db99ada0b69a"
+        },
+        "ledger.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/ledger.json",
+          "sha256": "e290af200b527d11a101f4dd020c665d9a46116a497e5f54f98b1ef348f54910"
+        },
+        "progress.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/progress.json",
+          "sha256": "698142384472c0e1396d2019a4c558e2e0a6d72365a6a78f62052dd77b6e17c4"
+        },
+        "report.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/report.json",
+          "sha256": "af16490c49b702ef17c77553f03581672188deb0d23a1f017487178a33ac81a1"
+        },
+        "settings-save.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/settings-save.png",
+          "sha256": "24fb0c44e2bfdbf73a4e2c4253bae358dec18d479de14f4bde83cf71ec8e0110"
+        },
+        "trade-confirmed.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/trade-confirmed.png",
+          "sha256": "afd5bb37b435e9eb75d3456aa95425069d6d98a965f10212e9db706b37268359"
+        },
+        "warm-physical-source.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/warm-physical-source.json",
+          "sha256": "6fe76f5ff60f8200523fc3eabc30cfe633f9e243acb40322f6bc0d47dcf9521c"
+        },
+        "warm-worker-actor-proof.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/warm-worker-actor-proof.json",
+          "sha256": "29b01e9a9aa2fcb962f0e8acbd25aa79198fac28b50c9624dd498aafcd642f67"
+        },
+        "warm-worker.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/warm-worker.png",
+          "sha256": "b915a413f3170d6126b1c5442bdba62ac6c0376220d40b537b7ca1c6ddddb9ca"
+        },
+        "workday.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/workday.json",
+          "sha256": "02647f253751cf57c11f8dc2da873411b23de662854b14d1280de6384f2a79cf"
+        },
+        "workroom.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/workroom.png",
+          "sha256": "757b9bf6b5e3a0208184f1e785e8d9d8c7d5de94fe9a66f281354cc19f3396d2"
+        },
+        "warm-union/source-exterior-0.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/warm-union/source-exterior-0.png",
+          "sha256": "1cf43fd57ebf7f4e211cea7b94f14aadf76b2b16cf683f0eace4d0c3bcb5a1b2"
+        },
+        "warm-union/source-exterior-1.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/warm-union/source-exterior-1.png",
+          "sha256": "359f9c969084beebc5c55bc10e571d54e40a53789fb8311aa77fff413630722d"
+        },
+        "warm-union/source-exterior-layout.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/warm-union/source-exterior-layout.json",
+          "sha256": "df3bb07b1254473eebf167c90b4060624d842783d6f1894408a971890223c5f7"
+        },
+        "warm-union/source-visual-report.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/warm-union/source-visual-report.json",
+          "sha256": "85d3cb63c1f2a998f24e5f5878cec39629a540901b7d12a20b4ac6579b11ef3f"
+        },
+        "cold-union/source-exterior-0.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/cold-union/source-exterior-0.png",
+          "sha256": "ed8bbaf6a2c57b697258fb8b4834291993cdec4f78cfba08380dda037e66f0c4"
+        },
+        "cold-union/source-exterior-1.png": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/cold-union/source-exterior-1.png",
+          "sha256": "b23e7f4fcf5fe430e94eaf4e3350e080a959e59cc4206d28a26840300856a30f"
+        },
+        "cold-union/source-exterior-layout.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/cold-union/source-exterior-layout.json",
+          "sha256": "dfe40099f7b3d776a5d8559dd77647140b012c573332debbcd67f843dcd74c02"
+        },
+        "cold-union/source-visual-report.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/cold-union/source-visual-report.json",
+          "sha256": "37e203df34fd516c74392a478edd72063028913ce712a65edd5f33f8b8a08c4d"
+        },
+        "pair.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/pair.json",
+          "sha256": "c9ccd651d0d81ee115eb31308ac000f59281e0d7d80776e78465f119f072c887"
+        },
+        "native.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/native.json",
+          "sha256": "d2a4ee20b0cabcf13cac1875add6b3f7d73c3a03f5d092d53b53a84b9450562c"
+        },
+        "original-native.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/original-native.json",
+          "sha256": "9b5a13453e89badf47b4225732dd7fc3bff12580755134aa656e9a04e7241aae"
+        },
+        "camera-plan.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/camera-plan.json",
+          "sha256": "f840452f3131a741dfcfd0e554615ac29193eb82d8fa095de8857d4d3bd315ec"
+        },
+        "typed-practical-proof.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/typed-practical-proof.json",
+          "sha256": "3b3f3c233fcb52ecfc2ef234d014c1622b075f3b5d1d663c7c842b1828309dc1"
+        },
+        "raw-native-bank.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/raw-native-bank.json",
+          "sha256": "1d34e665b3a08aa830a2d9a324bde8de308f10a1586937d41356f2b5d9cedaf7"
+        },
+        "raw-dry.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/raw-dry.json",
+          "sha256": "6f824a3af64c62f81add6893a8c4204b7d609f76f4fc40b7bd19eeaa42907c6d"
+        },
+        "raw-original-receiver.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/raw-original-receiver.json",
+          "sha256": "f3779727a5d11948908828c38d61d4c59d212efcbf926bb6b562e3cce1eecd6a"
+        },
+        "semantic-audit.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/semantic-audit.json",
+          "sha256": "55f291826aaa7bc0a329363b97a287b1c678b90cc808589ad287ebc56bd254a0"
+        },
+        "direct-review.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/direct-review.json",
+          "sha256": "2178dada04db6b71060c70339fef99c09d703d3180b2cc2ac049bff571801a17"
+        },
+        "policy.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/policy.json",
+          "sha256": "14f8f894fb159bcad05228d1a36145601b0769bc37a2579667c9225d4cedde66"
+        },
+        "health-plan.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/health-plan.json",
+          "sha256": "63dee4d88ec867774482825937ff4bd6120557593ba72543e2c0c7921ba5be0e"
+        },
+        "owner-receipt.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/owner-receipt.json",
+          "sha256": "f2d99a35a2d2cfc22ec35e7aa707588779e092b2426d2c8f8801898d299e8a7d"
+        },
+        "manifest.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/manifest.json",
+          "sha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e"
+        },
+        "prior-A-failure-report.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/prior-A-failure-report.json",
+          "sha256": "1085e957da7cce29875f071bddc04174a5a0b1760b2579923f699d891177831e"
+        },
+        "sequencing-regression.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/sequencing-regression.json",
+          "sha256": "3f219d9aa2ed0ecedb5dc22b406805add272d0506eaddfc043b5328b9754320a"
+        },
+        "source.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/source.json",
+          "sha256": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d"
+        },
+        "contract.json": {
+          "path": "docs/developer-checkpoints/evidence/2026-12-31/moonthread-tailor-practical-791/B/contract.json",
+          "sha256": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c"
+        }
+      }
+    }
+  ]
+}

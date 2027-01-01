@@ -1,0 +1,277 @@
+{
+  "ready": true,
+  "installed": false,
+  "source": "r2:tailor:enchanted-forest:medium:01",
+  "scope": {
+    "site": "civ:surface-v1:449173:65:61",
+    "seed": 449173,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:tailor:enchanted-forest:medium:01",
+    "sourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+    "origin": [
+      50416,
+      10,
+      47368
+    ],
+    "turns": 0
+  },
+  "pairSha256": "c9ccd651d0d81ee115eb31308ac000f59281e0d7d80776e78465f119f072c887",
+  "manifestSha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e",
+  "finiteDelivery": {
+    "canonicalId": "r2:tailor:enchanted-forest:medium:01",
+    "itemId": "artifice:material:sandhem-finished-robe",
+    "capacity": 8
+  },
+  "fixtureCount": 20,
+  "route": 18,
+  "warmExteriorPlanVerified": true,
+  "warmExteriorOwners": 4,
+  "warmExteriorViews": 2,
+  "aside": {
+    "job": "moonthread:tailor",
+    "intents": {
+      "travel": [
+        "walk-to-tailor-counter",
+        "return-to-cutting-hall"
+      ],
+      "rest": [
+        "staff-tailor-counter",
+        "prepare-finished-robes"
+      ]
+    },
+    "appearance": "aw:seed-trader",
+    "course": [
+      [
+        50422.5,
+        12,
+        47382.5
+      ],
+      [
+        50423.5,
+        12,
+        47382.5
+      ],
+      [
+        50423.5,
+        12,
+        47381.5
+      ],
+      [
+        50423.5,
+        12,
+        47380.5
+      ],
+      [
+        50423.5,
+        12,
+        47379.5
+      ],
+      [
+        50423.5,
+        12,
+        47378.5
+      ],
+      [
+        50424.5,
+        12,
+        47378.5
+      ],
+      [
+        50425.5,
+        12,
+        47378.5
+      ],
+      [
+        50426.5,
+        12,
+        47378.5
+      ],
+      [
+        50427.5,
+        12,
+        47378.5
+      ],
+      [
+        50428.5,
+        12,
+        47378.5
+      ],
+      [
+        50428.5,
+        12,
+        47377.5
+      ],
+      [
+        50428.5,
+        12,
+        47376.5
+      ],
+      [
+        50428.5,
+        12,
+        47375.5
+      ],
+      [
+        50428.5,
+        12,
+        47374.5
+      ],
+      [
+        50428.5,
+        12,
+        47373.5
+      ],
+      [
+        50428.5,
+        12,
+        47372.5
+      ],
+      [
+        50429.5,
+        12,
+        47372.5
+      ]
+    ],
+    "owners": [
+      {
+        "key": "3151,2961",
+        "cell": [
+          50422,
+          11,
+          47382
+        ]
+      },
+      {
+        "key": "3151,2960",
+        "cell": [
+          50428,
+          11,
+          47375
+        ]
+      }
+    ],
+    "counter": [
+      50429,
+      12,
+      47374
+    ],
+    "aside": [
+      [
+        50430,
+        12,
+        47374
+      ],
+      [
+        50431,
+        12,
+        47374
+      ]
+    ],
+    "point": [
+      50431.5,
+      12,
+      47374.5
+    ],
+    "protectedKeys": [
+      "3151,2960"
+    ],
+    "ranked": [
+      [
+        [
+          50430,
+          12,
+          47374
+        ],
+        [
+          50431,
+          12,
+          47374
+        ]
+      ],
+      [
+        [
+          50429,
+          12,
+          47375
+        ],
+        [
+          50430,
+          12,
+          47375
+        ]
+      ],
+      [
+        [
+          50430,
+          12,
+          47374
+        ],
+        [
+          50430,
+          12,
+          47375
+        ]
+      ],
+      [
+        [
+          50430,
+          12,
+          47374
+        ],
+        [
+          50430,
+          12,
+          47373
+        ]
+      ]
+    ],
+    "rejected": {
+      "worker-path": 4,
+      "blocked": 2
+    }
+  },
+  "dependencies": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "health": {
+    "ready": true,
+    "state": "canonical-health-wiring-and-native-scope-ready",
+    "registration": {
+      "mode": "staffed",
+      "source": "r2:tailor:enchanted-forest:medium:01",
+      "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+      "occupation": "tailor",
+      "workerKey": "moonthread",
+      "contractSha256": null
+    },
+    "binding": {
+      "scope": {
+        "worldId": "world:449173",
+        "profileId": "mythwrought-world-ascension-v120",
+        "generation": "civ:ordinary-single-shop-player-health"
+      },
+      "site": "civ:surface-v1:449173:65:61",
+      "source": "r2:tailor:enchanted-forest:medium:01",
+      "sourceVersion": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+      "placementSha256": "49b7ebc98a026b8f87852c817af9a58a008036f080c19e561974931fd990514a",
+      "pavedStageSha256": "fd69a70abd3c6fd96074197c65f2f0ed3ae83705badf32fd86132cc7b3a50cbe",
+      "workerId": "civ:surface-v1:449173:65:61:moonthread:tailor"
+    },
+    "authority": false,
+    "actualHealth": false,
+    "restore": "runtime-only-not-proven",
+    "source": "r2:tailor:enchanted-forest:medium:01",
+    "version": "ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d",
+    "placementContractSha256": "455921d10f8c52bf8023e5c80ff4b9ee274e8128ec6cb498436ab027df977d7c",
+    "manifestSha256": "357c6c2a51ddb7b4bbf290b5923381172243375f0e3c63d654bf022b4da0528e",
+    "pairSha256": "c9ccd651d0d81ee115eb31308ac000f59281e0d7d80776e78465f119f072c887",
+    "nativeSha256": "d2a4ee20b0cabcf13cac1875add6b3f7d73c3a03f5d092d53b53a84b9450562c",
+    "classification": "village"
+  },
+  "physicalRows": 2249
+}

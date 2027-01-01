@@ -41,8 +41,10 @@ export async function verifyReviewedTailor({entry,prefab,sites,artifacts,readArt
   const saved=JSON.parse(workday),day=JSON.parse(saved.payload),route=role.route.map(p=>at(p,.5));assert.deepEqual([saved.checksum,day.id,day.placement],[saveFingerprint(saved.payload),id,sha(placement)]);assert(day.movement.completedCycles>=2&&routePosition(day.movement,n.accepted.interiors.nativeWorkday.route[0],[n.accepted.interiors.nativeWorkday.route.slice(1),n.accepted.interiors.nativeWorkday.route.slice(0,-1).reverse()])&&route.length===n.accepted.interiors.nativeWorkday.route.length);
   for(const phase of [r.warm,r.cold])assert.deepEqual([phase.ledgerSha256,phase.workdaySha256],[sha(ledger),[sha(workday)]]);
   assert(r.cold.fromServiceWorker&&r.cold.offline&&r.cold.exactOwners&&r.cold.sameWorker&&r.cold.recovered.restored&&r.cold.glError===0&&!r.cold.contextLost&&r.cold.startedMs>r.warm.closedMs&&r.custody.launches.length===2);
-  assert.deepEqual(Object.keys(r.pictures).sort(),['cold-counter','counter','exterior','workroom']);for(const [name,pin] of Object.entries(r.pictures)){assert.equal(a.picturePins[name],pin);await read(pin);}
+  const moonthreadPractical=source.exactMoonthreadFittedRole===true&&source.canonicalId==='r2:tailor:enchanted-forest:medium:01'&&source.sourceVersion==='ae77f28d6dbb6c00356fa38112f2565b5f7c97323353706bf7e406431ee4010d'&&r.warmUnion&&r.coldUnion;assert.deepEqual(Object.keys(r.pictures).sort(),moonthreadPractical?['cold-counter','counter','exterior','front','settings-save','trade-confirmed','workroom']:['cold-counter','counter','exterior','workroom']);for(const [name,pin] of Object.entries(r.pictures)){assert.equal(a.picturePins[name],pin);await read(pin);}
 
   const audit=JSON.parse(await read(a.coldAuditSha256));checkKnownColdCustody(r.custody,audit);assert(r.cold.recovered.id===id&&r.cold.recovered.restored);pins.push(reportPin,a.ledgerSha256,a.workdaySha256,a.coldAuditSha256,a.picturePins.exterior,a.picturePins.workroom);
  }assert.equal(new Set(pins).size,pins.length);return pins;
 }
+
+
