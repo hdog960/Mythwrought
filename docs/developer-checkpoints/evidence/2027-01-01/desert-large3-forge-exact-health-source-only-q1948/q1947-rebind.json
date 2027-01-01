@@ -1,0 +1,104 @@
+{
+  "authority": false,
+  "sourceOnly": true,
+  "head": "c56d73bf8e8a2a1acdc66da3ecf69199fa8cf37e",
+  "revision": 1947,
+  "officialUnchanged": 814,
+  "pins": [
+    "cdaf01e47bca9e56bf6f80977993b371859cfe87ad163017a18c6c94f917a871",
+    "745532675f0481624d21e847f18f2b9a549eed55e72b4e948ba1c0e4bf83e673",
+    "680517c55a82ca7b319d654097036e6c4946661b6f86b88118a3f5c2ef25f550",
+    "a9da70063afb170b58cf1a035dde765703685e43ae0078f472b517812718c59d",
+    "49f7147002dc4b785b16951f54cf9250601c3dc3bedb9fb51476f94f9d79cad4",
+    "74dbe32ce55bd11a56b8dd17d05a16e33b0379390a13fc9cc0e733bcb4916a8a"
+  ],
+  "rootReceiptSha256": "c3d11b2fc7d9e2805326f8f6b0ac8758fa1c0a9f402ff3633a00b0e2712a94be",
+  "templateSha256": "1896d0901a696f40f24124bf9969d57da8144c1a0bad5d42374f1487b5e787e4",
+  "priorControlsSha256": "3bf3cc650ab135e2ea6d0a7404ed3c0d5fd8ced7541adf3de128c639c5490400",
+  "runtimeDelta": {
+    "path": "src/civilization/ordinary-single-shop-health.mjs",
+    "before": "e204d0cd2ebcd8976daa43d69bbc4e1e97a894552e0e806e6d72487da4f21ec4",
+    "after": "5933c51029f248795942be49c318a30806f65ce0466146afeb196c15d06fe813",
+    "manifestKey": "./src/civilization/ordinary-single-shop-health.mjs"
+  },
+  "toolDelta": {
+    "path": "tools/civilization/prestige-player-health-preflight.mjs",
+    "before": "d6721803e04f5a691aa0b0595106d5fdc2afabad3f5e830b9d4230838a576d35",
+    "after": "4821db26b022cc0b8fd12b2b5a5888e07b925ecb0d3daac2d48481088b04d40b",
+    "manifestAsset": false
+  },
+  "allSixExactTemplates": [
+    {
+      "id": "r3a:blacksmith:snow:large:2",
+      "version": "09359740578c4ab074958c6d5c2efd009a9396525c7f26734d3282bd9b55eea2",
+      "contract": "2da8cd056fe24dbde497eef4c3b9c3318b321575e3115299cf51c24f9fa52d52",
+      "exactSourceRegistry": true,
+      "stockPolicy": "adventure:ad6:snow-blacksmith-large2-workday-v1",
+      "enabled": false,
+      "state": "missing-canonical-health-wiring",
+      "negativeControls": 5,
+      "actualNativeOrHealth": false
+    },
+    {
+      "id": "r3a:blacksmith:mountain:large:2",
+      "version": "453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4",
+      "contract": "52bfea8ddedb2b963770cd84d92db8605641bf32bfbd5ca2f7fa2db544f9e4df",
+      "exactSourceRegistry": true,
+      "stockPolicy": "adventure:ad6:mountain-blacksmith-large2-workday-v1",
+      "enabled": false,
+      "state": "missing-canonical-health-wiring",
+      "negativeControls": 5,
+      "actualNativeOrHealth": false
+    },
+    {
+      "id": "r3:blacksmith:desert:large:3",
+      "version": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "contract": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+      "exactSourceRegistry": true,
+      "stockPolicy": "adventure:ad6:desert-blacksmith-large3-workday-v1",
+      "enabled": true,
+      "state": "source-wiring-registered",
+      "negativeControls": 5,
+      "actualNativeOrHealth": false
+    },
+    {
+      "id": "r3:blacksmith:temperate:large:4",
+      "version": "3dba1840eab62c7f9a2fe7e48544ef5bd2e228787825645bfc3c3b831df07d3d",
+      "contract": "ad0682d97ed5f276efedf162b7d35584b737ec607752d632ecc762ff2c162934",
+      "exactSourceRegistry": true,
+      "stockPolicy": "adventure:ad6:temperate-blacksmith-large4-workday-v1",
+      "enabled": false,
+      "state": "missing-canonical-health-wiring",
+      "negativeControls": 5,
+      "actualNativeOrHealth": false
+    },
+    {
+      "id": "r3a:blacksmith:enchanted-forest:large:4",
+      "version": "847a3338e9b6101661e5d38beaa5fc6a7a230c764d56cbc90c47680f7ebcfb4f",
+      "contract": "fa8fddf2fe5b6d16dfb08b67081226f7d9b06cdfc364b30a3bdfb2b3791890bd",
+      "exactSourceRegistry": true,
+      "stockPolicy": "adventure:ad6:enchanted-forest-blacksmith-large4-workday-v1",
+      "enabled": false,
+      "state": "missing-canonical-health-wiring",
+      "negativeControls": 5,
+      "actualNativeOrHealth": false
+    },
+    {
+      "id": "r3:blacksmith:mountain:large:1",
+      "version": "cd05a4516b79124e1a9574f9f74e32a2cd4be7e0e19f4f599017cfed3899d0d4",
+      "contract": "44d1749b62cbcec8de01504ae0ba370d6c7f47b9cd9ce1266b544e7d025c2d79",
+      "exactSourceRegistry": true,
+      "stockPolicy": "adventure:ad6:mountain-blacksmith-large1-workday-v1",
+      "enabled": false,
+      "state": "missing-canonical-health-wiring",
+      "negativeControls": 5,
+      "actualNativeOrHealth": false
+    }
+  ],
+  "historical20Unchanged": true,
+  "all813PriorAdmittedRowsIdentical": true,
+  "all14HistoricalVerifierReceiverFilesUnchanged": true,
+  "versionSpecificNegatives": 30,
+  "actualNativeOrHealth": false,
+  "publicationAuthorized": false
+}

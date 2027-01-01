@@ -9,6 +9,7 @@ import {generalStoreSources} from './original-general-store.mjs';
 import {originalVillagePublicans} from './original-village-publicans.mjs';
 import {villageBakeries,villageBakeryForPlot} from './original-village-bakeries.mjs';
 import {materialWorkshops} from './original-material-workshops.mjs';
+import {familyForgeCandidates} from './original-blacksmith-family-candidates.mjs';
 import {villageLumberyardForPlot} from './original-village-lumberyards.mjs';
 import {stonemasons} from './original-stonemasons.mjs';
 import {armorerReceivers as armorers} from './original-armorers.mjs';
@@ -50,14 +51,22 @@ const greenhouseHealthSources=Object.freeze([
 }));
 const snowLumberyardHealthSources=Object.freeze([villageLumberyardForPlot({canonicalId:'r3:lumberyard:snow:small:3',sourceVersion:'2b94515773a257671e8ca20d4f24fc1665564c104bf264b6795487df3797b822',turns:0})].filter(r=>r?.placementContractSha256==='81298686da20f87a3a075d8a5c9e880b7d7b572c3304841b18ec9401a45fe089'&&r.classification==='village'&&r.biome==='snow'&&r.occupation==='lumber-worker'&&r.key==='snow-lumberyard-small-3'));
 const desertLumberyardHealthSources=Object.freeze([villageLumberyardForPlot({canonicalId:'r3:lumberyard:desert:medium:3',sourceVersion:'2a26dd73d4887800567ac45dff143cdb74ff7dedadf48d7775808e1704282009',turns:0})].filter(r=>r?.placementContractSha256==='bdfc830823a1e21e762bf60636befd259e32c5e969755945253d2f9cb646ff4f'&&r.classification==='village'&&r.biome==='desert'&&r.occupation==='lumber-worker'&&r.key==='desert-lumberyard-medium-3'));
-const signedShopSources=Object.freeze([...desertLumberyardHealthSources,...snowLumberyardHealthSources,...greenhouseHealthSources,...barracksHealthSources,...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources,...bakerySources]);
+// Source-exact native-gated ordinary Forge health receiver; no general forge admission.
+const desertLarge3ForgeHealthSources=Object.freeze(familyForgeCandidates.filter(r=>
+ r.canonicalId==='r3:blacksmith:desert:large:3'&&
+ r.sourceVersion==='968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d'&&
+ r.placementContractSha256==='a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc'&&
+ r.biome==='desert'&&r.classification==='town'&&r.turns===0&&r.priorRoleCredit===false&&r.priorPlacementCredit===false&&
+ r.stockPolicyRevision==='adventure:ad6:desert-blacksmith-large3-workday-v1'
+ ).map(r=>Object.freeze({...r,key:'blacksmith',occupation:'blacksmith',workerIdSuffix:'blacksmith'})));
+const signedShopSources=Object.freeze([...desertLarge3ForgeHealthSources,...desertLumberyardHealthSources,...snowLumberyardHealthSources,...greenhouseHealthSources,...barracksHealthSources,...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources,...bakerySources]);
 import {GAMEPLAY_DB,GAMEPLAY_STORE,openGameplayTransactions} from '../age-of-integration/gameplay-transactions.mjs';
 import {createWorldHealthHost,validWorldHealth} from '../age-of-integration/world-health-owner.mjs';
 import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
 const namespace='civ-ordinary-single-shop',actorId='ordinary-player',digest=/^[a-f0-9]{64}$/;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),validHealth=v=>Number.isFinite(v)&&v>=0&&v<=100;
 export const ordinarySingleShopHealthScope=seed=>Object.freeze({worldId:'world:'+seed,profileId:generator,generation:'civ:ordinary-single-shop-player-health'});
-const sourceWorker=(scope,source)=>scope.site+':'+source.key+':'+(source.worker?.occupation??source.occupation??'shopkeeper');
+const sourceWorker=(scope,source)=>desertLarge3ForgeHealthSources.includes(source)?scope.site+':blacksmith':scope.site+':'+source.key+':'+(source.worker?.occupation??source.occupation??'shopkeeper');
 function registeredSchoolTeacherId(scope,id){
  if(typeof id!=='string'||typeof scope?.site!=='string'||!id.startsWith(scope.site+':'))return false;
  const m=/^r4-schoolhouse-(mountain|snow|temperate|desert|enchanted-forest)-(small|medium|large)-(\d{2}):teacher$/.exec(id.slice(scope.site.length+1));
@@ -83,6 +92,7 @@ function ordinaryHealthLeaseMatches({world,scope,plots,qualification,location,in
 }
 function registeredStaffedHealthSource(plot){
   const bakery=villageBakeryForPlot(plot),school=registeredSchoolSource(plot),ledger=ledgerSource(plot),bank=['bank','embassy'].includes(ledger?.category)||guildhallHealthSource(ledger,plot)?ledger:null,source=signedShopSources.find(s=>s.canonicalId===plot?.canonicalId&&s.sourceVersion===plot?.sourceVersion&&(!bakerySources.includes(s)||s===bakery))??(school?{canonicalId:plot.canonicalId,sourceVersion:plot.sourceVersion,key:plot.canonicalId.replaceAll(':','-'),occupation:'teacher',classification:school.settlement}:null)??(bank?{canonicalId:bank.canonicalId,sourceVersion:bank.sourceVersion,key:bank.category,occupation:'clerk',classification:bank.settlement,biome:bank.biome}:null);
+ if(desertLarge3ForgeHealthSources.includes(source)&&(plot.turns!==0||(plot.placementContractSha256!==undefined&&plot.placementContractSha256!==source.placementContractSha256)))return {};
  if(desertLumberyardHealthSources.includes(source) && (plot.turns!==0 || (plot.placementContractSha256!==undefined&&plot.placementContractSha256!==source.placementContractSha256)))return {};
  if(snowLumberyardHealthSources.includes(source) && (plot.turns!==0 || (plot.placementContractSha256!==undefined&&plot.placementContractSha256!==source.placementContractSha256)))return {};
  if(greenhouseHealthSources.includes(source) && (plot.turns!==0 ||
@@ -97,6 +107,13 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
  // Material roles must agree with the stock class derived from the signed site;
  // an exact source version and live source-bound citizen remain mandatory.
  if((materialSources.includes(source)||school||bank)&&(!scope.site.startsWith(`civ:surface-v1:${scope.seed}:`)||settlementClassForSite(scope.site)!==source.classification))return null;
+ if(desertLarge3ForgeHealthSources.includes(source)){
+  if(typeof scope.site!=='string')return null;
+  const [rx,rz]=scope.site.split(':').slice(3).map(Number);
+  if(![rx,rz].every(Number.isSafeInteger)||scope.site!==`civ:surface-v1:${scope.seed}:${rx}:${rz}`||settlementClassForSite(scope.site)!==source.classification||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==source.biome)return null;
+  const citizen=owner.blacksmith?.citizen;
+  if(!citizen||citizen.id!==sourceWorker(scope,source)||citizen.isCurrent?.()!==true||!owner.citizens?.includes(citizen))return null;
+ }
  if(desertLumberyardHealthSources.includes(source)){
   if(typeof scope.site!=='string')return null;
   const [rx,rz]=scope.site.split(':').slice(3).map(Number);
@@ -224,7 +241,7 @@ export function ordinaryPassiveB10HealthCandidate({world,scope,plots,qualificati
 export function ordinaryQualificationHealthSource(plot){
  if(!plot||plot.turns!==0)return null;
  const {source}=registeredStaffedHealthSource(plot);
- if(source)return Object.freeze({mode:'staffed',source:source.canonicalId,version:source.sourceVersion,occupation:source.worker?.occupation??source.occupation??'shopkeeper',workerKey:source.key,contractSha256:source.placementContractSha256??null});
+ if(source)return Object.freeze({mode:'staffed',source:source.canonicalId,version:source.sourceVersion,occupation:source.worker?.occupation??source.occupation??'shopkeeper',workerKey:source.key,...(desertLarge3ForgeHealthSources.includes(source)?{workerIdSuffix:'blacksmith'}:{}),contractSha256:source.placementContractSha256??null});
  const lodge=passiveLodgeHealthSources.find(([id,version])=>plot.canonicalId===id&&plot.sourceVersion===version),temple=villageTempleForPlot(plot),b10=passiveB10HealthSource(plot);
  if(lodge||temple||b10)return Object.freeze({mode:'worker-free',source:plot.canonicalId,version:plot.sourceVersion,occupation:null,workerKey:null,contractSha256:lodge?.[3]??temple?.placementContractSha256??b10?.contract??null});
  return null;

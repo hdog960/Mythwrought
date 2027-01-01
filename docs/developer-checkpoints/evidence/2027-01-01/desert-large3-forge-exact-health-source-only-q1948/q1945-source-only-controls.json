@@ -1,0 +1,455 @@
+{
+  "authority": false,
+  "actualHealth": false,
+  "actualActorCreated": false,
+  "actualSiteProof": false,
+  "head": "08cba6a23ec9921ebee84a89e8b0bc5e8e4516ab",
+  "revision": 1945,
+  "officialUnchanged": 813,
+  "source": {
+    "canonicalId": "r3:blacksmith:desert:large:3",
+    "producerId": "r3a:blacksmith:desert:large:3",
+    "sourceVersion": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+    "biome": "desert",
+    "size": "large",
+    "classification": "town",
+    "turns": 0,
+    "entrance": [
+      19,
+      2,
+      38
+    ],
+    "placementContractSha256": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+    "layout": "cold-third",
+    "fingerprint": "98a5f904",
+    "anvil": [
+      29,
+      2,
+      33
+    ],
+    "hearth": [
+      8,
+      2,
+      29
+    ],
+    "anvilName": "separate anvil-hammering station",
+    "hearthName": "cold hearth with masonry back support and open shaft",
+    "workSpace": "front",
+    "stockSpace": "rear",
+    "anvilSpace": "front",
+    "stockPolicyRevision": "adventure:ad6:desert-blacksmith-large3-workday-v1",
+    "priorRoleCredit": false,
+    "priorPlacementCredit": false
+  },
+  "stock": {
+    "canonicalId": "r3:blacksmith:desert:large:3",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "foundingLots": 4,
+    "capacity": 8
+  },
+  "sourceDeclaration": {
+    "ready": true,
+    "state": "source-wiring-registered",
+    "registration": {
+      "mode": "staffed",
+      "source": "r3:blacksmith:desert:large:3",
+      "version": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "occupation": "blacksmith",
+      "workerKey": "blacksmith",
+      "workerIdSuffix": "blacksmith",
+      "contractSha256": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc"
+    },
+    "authority": false,
+    "actualHealth": false,
+    "restore": "runtime-only-not-proven"
+  },
+  "staticBindingOnly": {
+    "ready": true,
+    "state": "canonical-health-wiring-and-native-scope-ready",
+    "registration": {
+      "mode": "staffed",
+      "source": "r3:blacksmith:desert:large:3",
+      "version": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "occupation": "blacksmith",
+      "workerKey": "blacksmith",
+      "workerIdSuffix": "blacksmith",
+      "contractSha256": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc"
+    },
+    "binding": {
+      "scope": {
+        "worldId": "world:167826651",
+        "profileId": "mythwrought-world-ascension-v120",
+        "generation": "civ:ordinary-single-shop-player-health"
+      },
+      "site": "civ:surface-v1:167826651:-134:-121",
+      "source": "r3:blacksmith:desert:large:3",
+      "sourceVersion": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "placementSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "pavedStageSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "workerId": "civ:surface-v1:167826651:-134:-121:blacksmith"
+    },
+    "authority": false,
+    "actualHealth": false,
+    "restore": "runtime-only-not-proven"
+  },
+  "controls": [
+    "old-missing",
+    "exact-source-declaration-no-health",
+    "correct-stock-static-binder",
+    "preflight-selector-shape-only",
+    "wrong-version",
+    "wrong-id",
+    "wrong-turn",
+    "wrong-contract",
+    "wrong-region",
+    "no-forge-owner",
+    "different-object-same-id",
+    "stale-owner",
+    "stale-citizen",
+    "duplicate-citizen",
+    "wrong-worker",
+    "no-road",
+    "wrong-seed",
+    "inactive",
+    "competing-host",
+    "nonisolated",
+    "wrong-placement-pin",
+    "wrong-paving-pin",
+    "two-plots",
+    "wrong-declared-contract",
+    "wrong-declared-role",
+    "no-native-route",
+    "all-other-exact-registered-families-unchanged"
+  ],
+  "allForge": [
+    {
+      "id": "r3:blacksmith:temperate:small:1",
+      "version": "5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9",
+      "contract": "8723b88df61a77a9e9af5a4f30773a9e5669901f87b4356c76cbf5515a93b5ed",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:snow:small:1",
+      "version": "ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc",
+      "contract": "9615f2e932355d297ca4a8bb992bdb4c591e1c42604c36ea253e6fa6649d82ed",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:mountain:small:1",
+      "version": "0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798",
+      "contract": "ce17d79bcfaa144bbac356d2101c158b6f5248e611f2931204b581a29d753cfd",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:mountain:medium:1",
+      "version": "67b8c49fc7a09aa84a7451b7a207dd49d54c537763af78e30006e58b6205bec5",
+      "contract": "121f47759c9eb8db64efc3843ee300198c29c3d8488580716c5af09533d029fe",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:temperate:small:2",
+      "version": "d7cf3cacc4ba4e7e9f2249b985d560ee140226c25586326eef41acc5a6012fff",
+      "contract": "ff978bc5554372fa29639d5f368f998f4c4b9046cd120d37604ebf57b9d078c9",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:snow:small:2",
+      "version": "35d8f85399c961670fcd5c313e61791870603c97c4c3ec97a757a4c30d239c7b",
+      "contract": "38703158448ea02d1343dd731a535eb8cb18b2499a47b21e6936119d15f0d294",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:mountain:small:2",
+      "version": "29ff61571f50c2fbbce109b10a27d91947f1b0516b0abc20f665b8ac490bf382",
+      "contract": "f3ae1c91453c1dfe986467749237d07768b2ba697551031edb4f066f1195cbdf",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:temperate:medium:2",
+      "version": "f38a976175bd9318f73fe4347bb26ef39cd155283ffd736fd62033c02425d461",
+      "contract": "dfd908b6f7fc37163b3554d770b3079d2d93f682daac90537d39ac5725ec1bf8",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:snow:large:2",
+      "version": "09359740578c4ab074958c6d5c2efd009a9396525c7f26734d3282bd9b55eea2",
+      "contract": "2da8cd056fe24dbde497eef4c3b9c3318b321575e3115299cf51c24f9fa52d52",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:desert:medium:2",
+      "version": "ebf0e46f12e533c019567e7255286527601ff4fafe4d122fdc9634732705c49f",
+      "contract": "7ab521e90745581667fcb075366edc420ab38d01c6929e17b0bb1eb437f05cfc",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:enchanted-forest:medium:2",
+      "version": "96345f8a0d1e5a80e81122025aa5a9051178b6ac018a09e4c7f1121ff0929ad5",
+      "contract": "edc2dd5a9d37a8cf40e30c17fd2eba5a63bf86b9a0d3c189305e00fa2098cf3b",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:mountain:large:2",
+      "version": "453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4",
+      "contract": "52bfea8ddedb2b963770cd84d92db8605641bf32bfbd5ca2f7fa2db544f9e4df",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:enchanted-forest:small:3",
+      "version": "394d5b9bf7bea43173c4e07e88ef9bd8663573c6b6bd03a1ea6a417ae6eb570d",
+      "contract": "d018f1d104319b9875c0098609ab6610847312309bb29398bfe75a584f561136",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:desert:small:5",
+      "version": "3263d40035ee91c8e215b5307fd0fe978c338680eaa7f7f092fe4dae7fb2cac8",
+      "contract": "b54f1505622ebdca1af24006bfdaaf7d7d92e45b63136db8f1f22454eadcf239",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:snow:medium:3",
+      "version": "475d6b8c0d9abccc0bad156b1af19055c1df064fde8b337c4670cb9b50227a27",
+      "contract": "a3199ed8981c00e49458d799d1f2c81d47701d3d4bd604d491356be2551860a7",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:desert:large:3",
+      "version": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "contract": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:temperate:large:4",
+      "version": "3dba1840eab62c7f9a2fe7e48544ef5bd2e228787825645bfc3c3b831df07d3d",
+      "contract": "ad0682d97ed5f276efedf162b7d35584b737ec607752d632ecc762ff2c162934",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:enchanted-forest:large:4",
+      "version": "847a3338e9b6101661e5d38beaa5fc6a7a230c764d56cbc90c47680f7ebcfb4f",
+      "contract": "fa8fddf2fe5b6d16dfb08b67081226f7d9b06cdfc364b30a3bdfb2b3791890bd",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:mountain:medium:5",
+      "version": "8dc805592252cd5ce83103505442791a1cafa2a26670f92070a22e3651d151f4",
+      "contract": "86cc7fda013eb2dd2f5af8459e60f7045d54ba5fc13a74b413c2d0c4c3f42dc1",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:temperate:medium:1",
+      "version": "2a6f3cf43ed060f95bfb7db86a4af3f28f03d80f3d7819d2849d817306da22df",
+      "contract": "06d5351344a213c3604701280ba5027711535d02609034bf3a23da6ac31559ca",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:temperate:large:1",
+      "version": "bd501cd9e4faa68073d5e08715f1136ed43c141674b9953f281f2dd50f2adf70",
+      "contract": "cfa2583de398e4ea4724fd4007db0555e4327967e8ef47b485c4414c73cf97f8",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:snow:large:1",
+      "version": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8",
+      "contract": "7e6c175936fd5650a718f3a97e0e7f1e3ea5fa6d7ac58adae41a598ad0a3ca55",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:enchanted-forest:small:1",
+      "version": "60eaa0da800ff1ef96af825a6eefc177c8505b1a455d0501b4c0853fbdd4490f",
+      "contract": "ac43cd6a008e1f75284973ed94f154d60adb66e48637351105b57ea111de660d",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:enchanted-forest:medium:1",
+      "version": "0e858924077d73b9f07d5c26a1ac80f4e7471f7d3fe3e20f36f0fc0517bb141b",
+      "contract": "a93be3e498453b9f3e2e7f57efa649b7b7a787a43ef970e870b3580d52195c25",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:enchanted-forest:large:1",
+      "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+      "contract": "92c9e2ad2cd56483749809bd6599f2a9245e4a51e23a2480859fae8ee529e244",
+      "stage": "admitted",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:mountain:large:1",
+      "version": "cd05a4516b79124e1a9574f9f74e32a2cd4be7e0e19f4f599017cfed3899d0d4",
+      "contract": "44d1749b62cbcec8de01504ae0ba370d6c7f47b9cd9ce1266b544e7d025c2d79",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    }
+  ],
+  "missingUnadmitted": [
+    {
+      "id": "r3a:blacksmith:snow:large:2",
+      "version": "09359740578c4ab074958c6d5c2efd009a9396525c7f26734d3282bd9b55eea2",
+      "contract": "2da8cd056fe24dbde497eef4c3b9c3318b321575e3115299cf51c24f9fa52d52",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:mountain:large:2",
+      "version": "453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4",
+      "contract": "52bfea8ddedb2b963770cd84d92db8605641bf32bfbd5ca2f7fa2db544f9e4df",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:desert:large:3",
+      "version": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "contract": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:temperate:large:4",
+      "version": "3dba1840eab62c7f9a2fe7e48544ef5bd2e228787825645bfc3c3b831df07d3d",
+      "contract": "ad0682d97ed5f276efedf162b7d35584b737ec607752d632ecc762ff2c162934",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3a:blacksmith:enchanted-forest:large:4",
+      "version": "847a3338e9b6101661e5d38beaa5fc6a7a230c764d56cbc90c47680f7ebcfb4f",
+      "contract": "fa8fddf2fe5b6d16dfb08b67081226f7d9b06cdfc364b30a3bdfb2b3791890bd",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    },
+    {
+      "id": "r3:blacksmith:mountain:large:1",
+      "version": "cd05a4516b79124e1a9574f9f74e32a2cd4be7e0e19f4f599017cfed3899d0d4",
+      "contract": "44d1749b62cbcec8de01504ae0ba370d6c7f47b9cd9ce1266b544e7d025c2d79",
+      "stage": "eligibility-candidate",
+      "current": true,
+      "health": false
+    }
+  ],
+  "otherComparableFamilies": {
+    "material": {
+      "total": 60,
+      "missingUnadmitted": []
+    },
+    "mason": {
+      "total": 32,
+      "missingUnadmitted": []
+    },
+    "armorer": {
+      "total": 58,
+      "missingUnadmitted": []
+    },
+    "store": {
+      "total": 101,
+      "missingUnadmitted": []
+    }
+  },
+  "canonicalPins": {
+    "src/civilization/ordinary-single-shop-health.mjs": "e204d0cd2ebcd8976daa43d69bbc4e1e97a894552e0e806e6d72487da4f21ec4",
+    "tools/civilization/prestige-player-health-preflight.mjs": "d6721803e04f5a691aa0b0595106d5fdc2afabad3f5e830b9d4230838a576d35",
+    "src/civilization/original-blacksmith-workplace.mjs": "bc7eec1bcd25a2f988c0a729321a7929fcd8d0278c94f1c917e5f6168b31afef",
+    "src/civilization/original-blacksmith-family-candidates.mjs": "b05aa8418ff700cfbce8956bed9400814311bd16c3b43b15500e04c6289a95ad",
+    "src/main.mjs": "c8a8241d5fdfac36caac107ef93388500c782f4c0013d7eb3e616cfd03ed5ea8",
+    "src/civilization/ordinary-desert-village.mjs": "b0d26b4e1b02c372083b076b743faa8645e3e777bb57d2e3983b86b0aa0056d3",
+    "src/civilization/original-blacksmith-later-layout-candidates.mjs": "3d8caf200f0cde1322fa2ae92809e1271f1c30f505b5c4577268a5f9012f29d8",
+    "src/civilization/practical-forge-bearing-pins.mjs": "1a4be3290fa28311bf77469cb153eab2121846f698b71c675ed277d40592f82d",
+    "src/civilization/workplace-citizen.mjs": "21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150",
+    "src/civilization/alpha-building-scope.mjs": "9028ea75c2001616da98f02ed5558d6fd2de9b5865d4f9bd2e995507f99e6e66",
+    "src/age-of-discovery/commerce-settlement.mjs": "4ca6cd9326294951693e0d80abed7fe023ef218bde0c6c0834f156e0a5dddec0"
+  },
+  "proposals": [
+    {
+      "path": "src/civilization/ordinary-single-shop-health.mjs",
+      "previousSha256": "e204d0cd2ebcd8976daa43d69bbc4e1e97a894552e0e806e6d72487da4f21ec4",
+      "proposalPath": "D:/MW-CIV-ForgeHealth-Private-q1945/ordinary-single-shop-health-proposal.mjs",
+      "sha256": "5933c51029f248795942be49c318a30806f65ce0466146afeb196c15d06fe813"
+    },
+    {
+      "path": "tools/civilization/prestige-player-health-preflight.mjs",
+      "previousSha256": "d6721803e04f5a691aa0b0595106d5fdc2afabad3f5e830b9d4230838a576d35",
+      "proposalPath": "D:/MW-CIV-ForgeHealth-Private-q1945/prestige-player-health-preflight-proposal.mjs",
+      "sha256": "4821db26b022cc0b8fd12b2b5a5888e07b925ecb0d3daac2d48481088b04d40b"
+    }
+  ],
+  "future": "Exact current stock role, source version, contract, biome/class, live stock owner pointer and native pair/road; add another only via independent exact registry and same controls, then actual warm/cold proof. No authority or health created."
+}

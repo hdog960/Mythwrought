@@ -1,0 +1,1202 @@
+{
+  "authority": false,
+  "actualHealth": false,
+  "head": "08cba6a23ec9921ebee84a89e8b0bc5e8e4516ab",
+  "revision": 1945,
+  "officialUnchanged": 813,
+  "canonicalManifest": {
+    "path": "nonblock-stage-assets.json",
+    "sha256": "f08009561e920a4b79c8e18fead73a46ca8e06dfd3c05259819a24c2c9f3e14c",
+    "version": "20270101-v1945001",
+    "assets": 2441
+  },
+  "privateStageOnly": true,
+  "runtimeDelta": {
+    "path": "src/civilization/ordinary-single-shop-health.mjs",
+    "before": "e204d0cd2ebcd8976daa43d69bbc4e1e97a894552e0e806e6d72487da4f21ec4",
+    "after": "5933c51029f248795942be49c318a30806f65ce0466146afeb196c15d06fe813",
+    "manifestKey": "./src/civilization/ordinary-single-shop-health.mjs"
+  },
+  "toolDelta": {
+    "path": "tools/civilization/prestige-player-health-preflight.mjs",
+    "before": "d6721803e04f5a691aa0b0595106d5fdc2afabad3f5e830b9d4230838a576d35",
+    "after": "4821db26b022cc0b8fd12b2b5a5888e07b925ecb0d3daac2d48481088b04d40b",
+    "manifestAsset": false
+  },
+  "manifestPolicy": "Generate unique candidate stage only after exact accepted native/candidate source; re-seal cache manifest via stock script and verify entire all assets. No current canonical manifest mutation, no fake final manifest, no release authority. Preserve candidate catalog bytes, profile, source, current authority. Require current source/contract/stage manifest/pair/native mandatory actual health preflight and no live until Root.",
+  "historical20": [
+    {
+      "id": "r3:blacksmith:temperate:small:1",
+      "version": "5286d94566be0da942364102b5b42b937f212f347eda4baa52a080c06e3f8dd9",
+      "contract": "8723b88df61a77a9e9af5a4f30773a9e5669901f87b4356c76cbf5515a93b5ed",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "4607eb861df9e356f6b80c45678ecff013ec7fdb502d845e03742d6626b93935"
+    },
+    {
+      "id": "r3:blacksmith:snow:small:1",
+      "version": "ad509fff5a7509c92ea4d39707a5cb59ce89f9adfe5fba9833427fc1da8a9bcc",
+      "contract": "9615f2e932355d297ca4a8bb992bdb4c591e1c42604c36ea253e6fa6649d82ed",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "083fb43467613ebc1cdf7fa6d9d7a4a24c9c8e4df57081a862357bd7c7fc6c1b"
+    },
+    {
+      "id": "r3:blacksmith:mountain:small:1",
+      "version": "0d8bafbe2b478072e40ab02afec10face0278b9b2088ed9eb139f693a9f98798",
+      "contract": "ce17d79bcfaa144bbac356d2101c158b6f5248e611f2931204b581a29d753cfd",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "d82bb6827ce4926d615822cec0895542f0fbfa4928d54daf501b9ada6c9d1313"
+    },
+    {
+      "id": "r3:blacksmith:mountain:medium:1",
+      "version": "67b8c49fc7a09aa84a7451b7a207dd49d54c537763af78e30006e58b6205bec5",
+      "contract": "121f47759c9eb8db64efc3843ee300198c29c3d8488580716c5af09533d029fe",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "3f087cdb8ad408be325e7a5de23f72a1c174558de17731ff81942d53c85a7d3c"
+    },
+    {
+      "id": "r3a:blacksmith:temperate:small:2",
+      "version": "d7cf3cacc4ba4e7e9f2249b985d560ee140226c25586326eef41acc5a6012fff",
+      "contract": "ff978bc5554372fa29639d5f368f998f4c4b9046cd120d37604ebf57b9d078c9",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "39e59e25ae77b43e861b5b66e8464252c4c33f2f42d7d1e2d0286f238836c78a"
+    },
+    {
+      "id": "r3a:blacksmith:snow:small:2",
+      "version": "35d8f85399c961670fcd5c313e61791870603c97c4c3ec97a757a4c30d239c7b",
+      "contract": "38703158448ea02d1343dd731a535eb8cb18b2499a47b21e6936119d15f0d294",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "b343792a8f49e61d7f8420957b10b6fda1253eec67216e0bc88374e91e9e7131"
+    },
+    {
+      "id": "r3:blacksmith:mountain:small:2",
+      "version": "29ff61571f50c2fbbce109b10a27d91947f1b0516b0abc20f665b8ac490bf382",
+      "contract": "f3ae1c91453c1dfe986467749237d07768b2ba697551031edb4f066f1195cbdf",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "75d90e9767f1ee67e09cadc70728787e01fcb498627e7f974da0a14b95eab334"
+    },
+    {
+      "id": "r3a:blacksmith:temperate:medium:2",
+      "version": "f38a976175bd9318f73fe4347bb26ef39cd155283ffd736fd62033c02425d461",
+      "contract": "dfd908b6f7fc37163b3554d770b3079d2d93f682daac90537d39ac5725ec1bf8",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "cdafb5a9da8531c9186349092694a6466b8bbbdb8a65acff2bd3aab757d0e9fd"
+    },
+    {
+      "id": "r3a:blacksmith:desert:medium:2",
+      "version": "ebf0e46f12e533c019567e7255286527601ff4fafe4d122fdc9634732705c49f",
+      "contract": "7ab521e90745581667fcb075366edc420ab38d01c6929e17b0bb1eb437f05cfc",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "f3f774db6aacfe978a4fb2b78e4cbcf94b07fedfb6e0ce3fd3531dbf0ddf63d5"
+    },
+    {
+      "id": "r3a:blacksmith:enchanted-forest:medium:2",
+      "version": "96345f8a0d1e5a80e81122025aa5a9051178b6ac018a09e4c7f1121ff0929ad5",
+      "contract": "edc2dd5a9d37a8cf40e30c17fd2eba5a63bf86b9a0d3c189305e00fa2098cf3b",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "99fc9d305de12a28fca04a88a67e3f07ca6544e9797d3989e6f7056bccb80c07"
+    },
+    {
+      "id": "r3:blacksmith:enchanted-forest:small:3",
+      "version": "394d5b9bf7bea43173c4e07e88ef9bd8663573c6b6bd03a1ea6a417ae6eb570d",
+      "contract": "d018f1d104319b9875c0098609ab6610847312309bb29398bfe75a584f561136",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "a5b345aa55989e266f73e42aa07bedd527be83273aa40c768435a7b4fbb8cb12"
+    },
+    {
+      "id": "r3:blacksmith:desert:small:5",
+      "version": "3263d40035ee91c8e215b5307fd0fe978c338680eaa7f7f092fe4dae7fb2cac8",
+      "contract": "b54f1505622ebdca1af24006bfdaaf7d7d92e45b63136db8f1f22454eadcf239",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "4f83912ef583326797132d0058c4310860fd7a72ffed22ec0971e3ceaa486b60"
+    },
+    {
+      "id": "r3:blacksmith:snow:medium:3",
+      "version": "475d6b8c0d9abccc0bad156b1af19055c1df064fde8b337c4670cb9b50227a27",
+      "contract": "a3199ed8981c00e49458d799d1f2c81d47701d3d4bd604d491356be2551860a7",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "b6228ab5c25e865253ec4c82a23c2d7d44816ce53de684a4e9d5534d555c2805"
+    },
+    {
+      "id": "r3:blacksmith:mountain:medium:5",
+      "version": "8dc805592252cd5ce83103505442791a1cafa2a26670f92070a22e3651d151f4",
+      "contract": "86cc7fda013eb2dd2f5af8459e60f7045d54ba5fc13a74b413c2d0c4c3f42dc1",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "00089c61da54bf531ca08fe1e474b5d753af8fbe4cfbff907d86bb50afdf42ff"
+    },
+    {
+      "id": "r3a:blacksmith:temperate:medium:1",
+      "version": "2a6f3cf43ed060f95bfb7db86a4af3f28f03d80f3d7819d2849d817306da22df",
+      "contract": "06d5351344a213c3604701280ba5027711535d02609034bf3a23da6ac31559ca",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "be7e197d1691116a03f366b05678e9796a5f042e93db7021e42be58eb9d93109"
+    },
+    {
+      "id": "r3:blacksmith:temperate:large:1",
+      "version": "bd501cd9e4faa68073d5e08715f1136ed43c141674b9953f281f2dd50f2adf70",
+      "contract": "cfa2583de398e4ea4724fd4007db0555e4327967e8ef47b485c4414c73cf97f8",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "045bc4efe5e905b10f595399dd0885f8ef5521e033a0e10969f36c3ca955b923"
+    },
+    {
+      "id": "r3:blacksmith:snow:large:1",
+      "version": "9fe9043395df9e3877ab99546fe3e3281ddc230f2826c861965f662cb8e956f8",
+      "contract": "7e6c175936fd5650a718f3a97e0e7f1e3ea5fa6d7ac58adae41a598ad0a3ca55",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "675ab8c4417c6f7d8dd7b0faad79c2ad8d27626859b65bb8d04b803a505311ab"
+    },
+    {
+      "id": "r3:blacksmith:enchanted-forest:small:1",
+      "version": "60eaa0da800ff1ef96af825a6eefc177c8505b1a455d0501b4c0853fbdd4490f",
+      "contract": "ac43cd6a008e1f75284973ed94f154d60adb66e48637351105b57ea111de660d",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "393031c61e76953149e349342c3f26fd26a1acdb830c96285b474700dcda7d36"
+    },
+    {
+      "id": "r3:blacksmith:enchanted-forest:medium:1",
+      "version": "0e858924077d73b9f07d5c26a1ac80f4e7471f7d3fe3e20f36f0fc0517bb141b",
+      "contract": "a93be3e498453b9f3e2e7f57efa649b7b7a787a43ef970e870b3580d52195c25",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "d186e944a3973352a5fb808747743690fecc8a0071cec6ae3d39bf1de1791606"
+    },
+    {
+      "id": "r3a:blacksmith:enchanted-forest:large:1",
+      "version": "0532a97fb73341da16ea9f9aa13c9ff8dae1577177f9fa17826361abc16bc374",
+      "contract": "92c9e2ad2cd56483749809bd6599f2a9245e4a51e23a2480859fae8ee529e244",
+      "stage": "admitted",
+      "current": true,
+      "health": false,
+      "approvalSha256": "7b4ea11c72d343c64b8c353eabdad6454786fe3b828dbd53065a4e77b9050423"
+    }
+  ],
+  "prior813ApprovalBytesSha256": "b1e9c05a3bcc9100fc54ca9dad7cbb17926824d135d1a5853632cbfab9e3daa0",
+  "historicalVerifierReceiverFiles": [
+    {
+      "path": "src/civilization/original-blacksmith-workplace.mjs",
+      "sha256": "bc7eec1bcd25a2f988c0a729321a7929fcd8d0278c94f1c917e5f6168b31afef",
+      "changed": false
+    },
+    {
+      "path": "src/civilization/original-blacksmith-family-candidates.mjs",
+      "sha256": "b05aa8418ff700cfbce8956bed9400814311bd16c3b43b15500e04c6289a95ad",
+      "changed": false
+    },
+    {
+      "path": "src/civilization/original-material-workshops.mjs",
+      "sha256": "84186fc0f2c6c1f47b1bbe3f7dc589e62fec9c45175af66dde77dbddb20e7e33",
+      "changed": false
+    },
+    {
+      "path": "src/civilization/original-blacksmith-hearth.mjs",
+      "sha256": "cac4b95346568a8ed19cf7be41dd0a65d084878213adb5febd288c335e691529",
+      "changed": false
+    },
+    {
+      "path": "src/civilization/ordinary-desert-village.mjs",
+      "sha256": "b0d26b4e1b02c372083b076b743faa8645e3e777bb57d2e3983b86b0aa0056d3",
+      "changed": false
+    },
+    {
+      "path": "src/civilization/hearth-materializer.mjs",
+      "sha256": "95ebd298a91c7d8c84ff705462124c3b7b4d45a0e31dd554d89a58924599f0c7",
+      "changed": false
+    },
+    {
+      "path": "src/age-of-discovery/commerce-settlement.mjs",
+      "sha256": "4ca6cd9326294951693e0d80abed7fe023ef218bde0c6c0834f156e0a5dddec0",
+      "changed": false
+    },
+    {
+      "path": "src/civilization/placement-stage.mjs",
+      "sha256": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde",
+      "changed": false
+    },
+    {
+      "path": "src/civilization/workplace-citizen.mjs",
+      "sha256": "21a5bf72745f8d87ad8901b3db1124e4f85502c7e60ad494724904146e363150",
+      "changed": false
+    },
+    {
+      "path": "src/persistence.mjs",
+      "sha256": "2c967bab8d2e86b5874d6077c0bc88755b5046baef0709377d443628a5d5578e",
+      "changed": false
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "sha256": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16",
+      "changed": false
+    },
+    {
+      "path": "src/main.mjs",
+      "sha256": "c8a8241d5fdfac36caac107ef93388500c782f4c0013d7eb3e616cfd03ed5ea8",
+      "changed": false
+    },
+    {
+      "path": "src/physics.mjs",
+      "sha256": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0",
+      "changed": false
+    },
+    {
+      "path": "src/voxel.mjs",
+      "sha256": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085",
+      "changed": false
+    }
+  ],
+  "writerPins": [
+    {
+      "path": "tools/civilization/write-original-service-production.mjs",
+      "sha256": "970a95bb7e855d4921620b51a7488c71d9dbf337718e56d55100aed32991e6f9"
+    },
+    {
+      "path": "tools/civilization/reviewed-family-forge.mjs",
+      "sha256": "ec497948ed571b049a4dd974fcba7b17fc292e7eca1f85f96efcb955aa567988"
+    },
+    {
+      "path": "tools/civilization/reviewed-registered-small-forge-job.mjs",
+      "sha256": "be723102b52956032a01d126f9cba39956f3dbfb3202cdbbbfaa64b18f136ced"
+    }
+  ],
+  "allSixTemplates": [
+    {
+      "state": "template-only-no-enablement",
+      "authority": false,
+      "source": {
+        "canonicalId": "r3a:blacksmith:snow:large:2",
+        "producerId": "r3a:blacksmith:snow:large:2",
+        "version": "09359740578c4ab074958c6d5c2efd009a9396525c7f26734d3282bd9b55eea2",
+        "placementContractSha256": "2da8cd056fe24dbde497eef4c3b9c3318b321575e3115299cf51c24f9fa52d52",
+        "biome": "snow",
+        "classification": "town",
+        "turns": 0,
+        "entrance": [
+          18,
+          2,
+          35
+        ],
+        "layout": "cold-second",
+        "fingerprint": "219c6b81",
+        "priorRoleCredit": false,
+        "priorPlacementCredit": false
+      },
+      "sourceBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-four-practical-craft-source-only/snow-forge/successor-source.json",
+        "sha256": "09359740578c4ab074958c6d5c2efd009a9396525c7f26734d3282bd9b55eea2",
+        "blob": "dd1d1e181a408c0ad2cca74f9fb7b36a5345b7ee"
+      },
+      "contractBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-four-practical-craft-source-only/snow-forge/successor-contract.json",
+        "sha256": "2da8cd056fe24dbde497eef4c3b9c3318b321575e3115299cf51c24f9fa52d52",
+        "blob": "cf6be71396096cad426bdcf1bb8b39d9a5a27d33"
+      },
+      "lineage": {
+        "predecessor": "66a8329218725402278f9001eb0bf0f6b8d7e2138f019790952c47a3276db61d",
+        "current": "09359740578c4ab074958c6d5c2efd009a9396525c7f26734d3282bd9b55eea2",
+        "oldContract": "e189cb2ce3c91a2b4d8c8793eb2a3b105d3828c1042ee8bad7e7f15b80d10f3d",
+        "currentContract": "2da8cd056fe24dbde497eef4c3b9c3318b321575e3115299cf51c24f9fa52d52",
+        "profileSha256": "87cc0760820876b48bb9ad43ff25ba99d14150aa9942c68e196298c780182c3f"
+      },
+      "role": {
+        "workerIdSuffix": "blacksmith",
+        "occupation": "blacksmith",
+        "stockPolicyRevision": "adventure:ad6:snow-blacksmith-large2-workday-v1",
+        "stock": {
+          "canonicalId": "r3a:blacksmith:snow:large:2",
+          "itemId": "artifice:material:flint-flake",
+          "crafting": {
+            "schemaVersion": 1,
+            "id": "artifice:recipe:flint-flake",
+            "stationRef": "artifice:candidate-station:handcraft",
+            "ingredients": [
+              {
+                "itemId": "artifice:material:flint-shard",
+                "quantity": 1
+              }
+            ],
+            "outputs": [
+              {
+                "itemId": "artifice:material:flint-flake",
+                "quantity": 2
+              }
+            ],
+            "durationTicks": 8,
+            "requirements": {
+              "status": "pending-owner-mapping"
+            },
+            "unlock": {
+              "kind": "candidate-starter"
+            },
+            "authority": "isolated-candidate"
+          },
+          "foundingLots": 4,
+          "capacity": 8
+        }
+      },
+      "writer": {
+        "path": "tools/civilization/write-original-service-production.mjs",
+        "verify": "tools/civilization/reviewed-family-forge.mjs",
+        "job": "tools/civilization/reviewed-registered-small-forge-job.mjs",
+        "artifactsField": "reviewedFamilyForgeArtifacts",
+        "siteCount": 2,
+        "distinctSeeds": true,
+        "actualProofPending": true,
+        "requiredPrefabricatedAuthoredRolePin": "09359740578c4ab074958c6d5c2efd009a9396525c7f26734d3282bd9b55eea2",
+        "requiredNativeAndGameplayPins": true
+      },
+      "selectorTemplate": {
+        "exactRegistryRowRequired": true,
+        "sourceVersion": "09359740578c4ab074958c6d5c2efd009a9396525c7f26734d3282bd9b55eea2",
+        "contract": "2da8cd056fe24dbde497eef4c3b9c3318b321575e3115299cf51c24f9fa52d52",
+        "biome": "snow",
+        "classification": "town",
+        "turns": 0,
+        "existingForgeCitizenObjectIdentity": true,
+        "existingStockOwnerAndLease": true,
+        "siteAndPairRequired": true
+      },
+      "negatives": [
+        "foreign-source-id",
+        "stale-predecessor-version",
+        "wrong-version",
+        "wrong-contract",
+        "wrong-biome",
+        "wrong-class",
+        "wrong-region",
+        "wrong-turn",
+        "wrong-role",
+        "wrong-or-forged-actor-id",
+        "same-id-wrong-object",
+        "stale-actor",
+        "duplicate-actor",
+        "missing-pair",
+        "pair-pin-changed",
+        "missing-road",
+        "competing-host",
+        "non-isolated",
+        "inactive-lease",
+        "forbidden-seed",
+        "two-plots",
+        "other-forge-scope-not-enabled",
+        "prior-approval-unmodified"
+      ],
+      "remaining": [
+        "Root source-specific authorization",
+        "fresh source and contract exact registry closure",
+        "two independent genuine native bank/road/actor proof and current ownership",
+        "real installed warm/cold canonical health, commerce, Save and offline",
+        "direct visual and stock writer review"
+      ]
+    },
+    {
+      "state": "template-only-no-enablement",
+      "authority": false,
+      "source": {
+        "canonicalId": "r3a:blacksmith:mountain:large:2",
+        "producerId": "r3a:blacksmith:mountain:large:2",
+        "version": "453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4",
+        "placementContractSha256": "52bfea8ddedb2b963770cd84d92db8605641bf32bfbd5ca2f7fa2db544f9e4df",
+        "biome": "mountain",
+        "classification": "town",
+        "turns": 0,
+        "entrance": [
+          19,
+          2,
+          37
+        ],
+        "layout": "cold-second",
+        "fingerprint": "00592434",
+        "priorRoleCredit": false,
+        "priorPlacementCredit": false
+      },
+      "sourceBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-mountain-large2-forge-fitted-source-only/successor-source.json",
+        "sha256": "453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4",
+        "blob": "7e123a348157a38a4d63e5e5e8e2acddd5afc9e1"
+      },
+      "contractBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-mountain-large2-forge-fitted-source-only/successor-contract.json",
+        "sha256": "52bfea8ddedb2b963770cd84d92db8605641bf32bfbd5ca2f7fa2db544f9e4df",
+        "blob": "5a3dfbf2cc47f912501bbce46e3a148a57526e4c"
+      },
+      "lineage": {
+        "predecessor": "1fae97620905778e2dcfea16a1d9fbac83ac90251759bcb22e2662675e138f90",
+        "current": "453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4",
+        "oldContract": "5897ad685139df902f97968affd8b2d56f8f086ec6fa876567653137d67aaab7",
+        "currentContract": "52bfea8ddedb2b963770cd84d92db8605641bf32bfbd5ca2f7fa2db544f9e4df",
+        "profileSha256": "6c35f6d1623a4ed1414b993f2013d4871ae3dcd1bb68c31ef7e2bc763af36b03"
+      },
+      "role": {
+        "workerIdSuffix": "blacksmith",
+        "occupation": "blacksmith",
+        "stockPolicyRevision": "adventure:ad6:mountain-blacksmith-large2-workday-v1",
+        "stock": {
+          "canonicalId": "r3a:blacksmith:mountain:large:2",
+          "itemId": "artifice:material:flint-flake",
+          "crafting": {
+            "schemaVersion": 1,
+            "id": "artifice:recipe:flint-flake",
+            "stationRef": "artifice:candidate-station:handcraft",
+            "ingredients": [
+              {
+                "itemId": "artifice:material:flint-shard",
+                "quantity": 1
+              }
+            ],
+            "outputs": [
+              {
+                "itemId": "artifice:material:flint-flake",
+                "quantity": 2
+              }
+            ],
+            "durationTicks": 8,
+            "requirements": {
+              "status": "pending-owner-mapping"
+            },
+            "unlock": {
+              "kind": "candidate-starter"
+            },
+            "authority": "isolated-candidate"
+          },
+          "foundingLots": 4,
+          "capacity": 8
+        }
+      },
+      "writer": {
+        "path": "tools/civilization/write-original-service-production.mjs",
+        "verify": "tools/civilization/reviewed-family-forge.mjs",
+        "job": "tools/civilization/reviewed-registered-small-forge-job.mjs",
+        "artifactsField": "reviewedFamilyForgeArtifacts",
+        "siteCount": 2,
+        "distinctSeeds": true,
+        "actualProofPending": true,
+        "requiredPrefabricatedAuthoredRolePin": "453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4",
+        "requiredNativeAndGameplayPins": true
+      },
+      "selectorTemplate": {
+        "exactRegistryRowRequired": true,
+        "sourceVersion": "453ca7011330de612675c02c00d99c3c8b071c00af9739f10fb287a3cb6e1fa4",
+        "contract": "52bfea8ddedb2b963770cd84d92db8605641bf32bfbd5ca2f7fa2db544f9e4df",
+        "biome": "mountain",
+        "classification": "town",
+        "turns": 0,
+        "existingForgeCitizenObjectIdentity": true,
+        "existingStockOwnerAndLease": true,
+        "siteAndPairRequired": true
+      },
+      "negatives": [
+        "foreign-source-id",
+        "stale-predecessor-version",
+        "wrong-version",
+        "wrong-contract",
+        "wrong-biome",
+        "wrong-class",
+        "wrong-region",
+        "wrong-turn",
+        "wrong-role",
+        "wrong-or-forged-actor-id",
+        "same-id-wrong-object",
+        "stale-actor",
+        "duplicate-actor",
+        "missing-pair",
+        "pair-pin-changed",
+        "missing-road",
+        "competing-host",
+        "non-isolated",
+        "inactive-lease",
+        "forbidden-seed",
+        "two-plots",
+        "other-forge-scope-not-enabled",
+        "prior-approval-unmodified"
+      ],
+      "remaining": [
+        "Root source-specific authorization",
+        "fresh source and contract exact registry closure",
+        "two independent genuine native bank/road/actor proof and current ownership",
+        "real installed warm/cold canonical health, commerce, Save and offline",
+        "direct visual and stock writer review"
+      ]
+    },
+    {
+      "state": "template-only-no-enablement",
+      "authority": false,
+      "source": {
+        "canonicalId": "r3:blacksmith:desert:large:3",
+        "producerId": "r3a:blacksmith:desert:large:3",
+        "version": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+        "placementContractSha256": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+        "biome": "desert",
+        "classification": "town",
+        "turns": 0,
+        "entrance": [
+          19,
+          2,
+          38
+        ],
+        "layout": "cold-third",
+        "fingerprint": "98a5f904",
+        "priorRoleCredit": false,
+        "priorPlacementCredit": false
+      },
+      "sourceBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-practical-two-forge-source-only/desert/successor-source.json",
+        "sha256": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+        "blob": "248b802a16a2541406600ce9ea037f5c94f82163"
+      },
+      "contractBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-practical-two-forge-source-only/desert/successor-contract.json",
+        "sha256": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+        "blob": "7761b06ba68cb3da31890e55988f3265dc2a717a"
+      },
+      "lineage": {
+        "predecessor": "708364ef76df76391f811058cf6996818c4808989b5d96950074441b1e1b4660",
+        "current": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+        "oldContract": "7a0994136a2fb1d532d4576115825d328a2e29d058ef1690110a4ee8114968b5",
+        "currentContract": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+        "profileSha256": "5363d4c4afa5309315f727734c6c0489a8fba37281cce93d2ef7c393d1c2f51a"
+      },
+      "role": {
+        "workerIdSuffix": "blacksmith",
+        "occupation": "blacksmith",
+        "stockPolicyRevision": "adventure:ad6:desert-blacksmith-large3-workday-v1",
+        "stock": {
+          "canonicalId": "r3:blacksmith:desert:large:3",
+          "itemId": "artifice:material:flint-flake",
+          "crafting": {
+            "schemaVersion": 1,
+            "id": "artifice:recipe:flint-flake",
+            "stationRef": "artifice:candidate-station:handcraft",
+            "ingredients": [
+              {
+                "itemId": "artifice:material:flint-shard",
+                "quantity": 1
+              }
+            ],
+            "outputs": [
+              {
+                "itemId": "artifice:material:flint-flake",
+                "quantity": 2
+              }
+            ],
+            "durationTicks": 8,
+            "requirements": {
+              "status": "pending-owner-mapping"
+            },
+            "unlock": {
+              "kind": "candidate-starter"
+            },
+            "authority": "isolated-candidate"
+          },
+          "foundingLots": 4,
+          "capacity": 8
+        }
+      },
+      "writer": {
+        "path": "tools/civilization/write-original-service-production.mjs",
+        "verify": "tools/civilization/reviewed-family-forge.mjs",
+        "job": "tools/civilization/reviewed-registered-small-forge-job.mjs",
+        "artifactsField": "reviewedFamilyForgeArtifacts",
+        "siteCount": 2,
+        "distinctSeeds": true,
+        "actualProofPending": true,
+        "requiredPrefabricatedAuthoredRolePin": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+        "requiredNativeAndGameplayPins": true
+      },
+      "selectorTemplate": {
+        "exactRegistryRowRequired": true,
+        "sourceVersion": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+        "contract": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+        "biome": "desert",
+        "classification": "town",
+        "turns": 0,
+        "existingForgeCitizenObjectIdentity": true,
+        "existingStockOwnerAndLease": true,
+        "siteAndPairRequired": true
+      },
+      "negatives": [
+        "foreign-source-id",
+        "stale-predecessor-version",
+        "wrong-version",
+        "wrong-contract",
+        "wrong-biome",
+        "wrong-class",
+        "wrong-region",
+        "wrong-turn",
+        "wrong-role",
+        "wrong-or-forged-actor-id",
+        "same-id-wrong-object",
+        "stale-actor",
+        "duplicate-actor",
+        "missing-pair",
+        "pair-pin-changed",
+        "missing-road",
+        "competing-host",
+        "non-isolated",
+        "inactive-lease",
+        "forbidden-seed",
+        "two-plots",
+        "other-forge-scope-not-enabled",
+        "prior-approval-unmodified"
+      ],
+      "remaining": [
+        "Root source-specific authorization",
+        "fresh source and contract exact registry closure",
+        "two independent genuine native bank/road/actor proof and current ownership",
+        "real installed warm/cold canonical health, commerce, Save and offline",
+        "direct visual and stock writer review"
+      ]
+    },
+    {
+      "state": "template-only-no-enablement",
+      "authority": false,
+      "source": {
+        "canonicalId": "r3:blacksmith:temperate:large:4",
+        "producerId": "r3a:blacksmith:temperate:large:4",
+        "version": "3dba1840eab62c7f9a2fe7e48544ef5bd2e228787825645bfc3c3b831df07d3d",
+        "placementContractSha256": "ad0682d97ed5f276efedf162b7d35584b737ec607752d632ecc762ff2c162934",
+        "biome": "temperate",
+        "classification": "town",
+        "turns": 0,
+        "entrance": [
+          18,
+          2,
+          38
+        ],
+        "layout": "cold-fourth",
+        "fingerprint": "2afbdd35",
+        "priorRoleCredit": false,
+        "priorPlacementCredit": false
+      },
+      "sourceBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-practical-two-forge-source-only/temperate/successor-source.json",
+        "sha256": "3dba1840eab62c7f9a2fe7e48544ef5bd2e228787825645bfc3c3b831df07d3d",
+        "blob": "a94885838b8e0bfb29acc1649a28d3c256326bb5"
+      },
+      "contractBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-practical-two-forge-source-only/temperate/successor-contract.json",
+        "sha256": "ad0682d97ed5f276efedf162b7d35584b737ec607752d632ecc762ff2c162934",
+        "blob": "87a0c2e4d674e2961f3137630bd20ca0ef5f9274"
+      },
+      "lineage": {
+        "predecessor": "747536480a4566edea378d37fc5f69c7c9434dc2e5ac26a14d35c835febe50ee",
+        "current": "3dba1840eab62c7f9a2fe7e48544ef5bd2e228787825645bfc3c3b831df07d3d",
+        "oldContract": "452e823c77a71a2a3292f8cf1f9a01b5f652025b09ae1303a27bb3dd5f0c0c0f",
+        "currentContract": "ad0682d97ed5f276efedf162b7d35584b737ec607752d632ecc762ff2c162934",
+        "profileSha256": "fa42ce024f345dd024df403a78f66a6d8133c5c535c4b5c4bb14a5f0216311c7"
+      },
+      "role": {
+        "workerIdSuffix": "blacksmith",
+        "occupation": "blacksmith",
+        "stockPolicyRevision": "adventure:ad6:temperate-blacksmith-large4-workday-v1",
+        "stock": {
+          "canonicalId": "r3:blacksmith:temperate:large:4",
+          "itemId": "artifice:material:flint-flake",
+          "crafting": {
+            "schemaVersion": 1,
+            "id": "artifice:recipe:flint-flake",
+            "stationRef": "artifice:candidate-station:handcraft",
+            "ingredients": [
+              {
+                "itemId": "artifice:material:flint-shard",
+                "quantity": 1
+              }
+            ],
+            "outputs": [
+              {
+                "itemId": "artifice:material:flint-flake",
+                "quantity": 2
+              }
+            ],
+            "durationTicks": 8,
+            "requirements": {
+              "status": "pending-owner-mapping"
+            },
+            "unlock": {
+              "kind": "candidate-starter"
+            },
+            "authority": "isolated-candidate"
+          },
+          "foundingLots": 4,
+          "capacity": 8
+        }
+      },
+      "writer": {
+        "path": "tools/civilization/write-original-service-production.mjs",
+        "verify": "tools/civilization/reviewed-family-forge.mjs",
+        "job": "tools/civilization/reviewed-registered-small-forge-job.mjs",
+        "artifactsField": "reviewedFamilyForgeArtifacts",
+        "siteCount": 2,
+        "distinctSeeds": true,
+        "actualProofPending": true,
+        "requiredPrefabricatedAuthoredRolePin": "3dba1840eab62c7f9a2fe7e48544ef5bd2e228787825645bfc3c3b831df07d3d",
+        "requiredNativeAndGameplayPins": true
+      },
+      "selectorTemplate": {
+        "exactRegistryRowRequired": true,
+        "sourceVersion": "3dba1840eab62c7f9a2fe7e48544ef5bd2e228787825645bfc3c3b831df07d3d",
+        "contract": "ad0682d97ed5f276efedf162b7d35584b737ec607752d632ecc762ff2c162934",
+        "biome": "temperate",
+        "classification": "town",
+        "turns": 0,
+        "existingForgeCitizenObjectIdentity": true,
+        "existingStockOwnerAndLease": true,
+        "siteAndPairRequired": true
+      },
+      "negatives": [
+        "foreign-source-id",
+        "stale-predecessor-version",
+        "wrong-version",
+        "wrong-contract",
+        "wrong-biome",
+        "wrong-class",
+        "wrong-region",
+        "wrong-turn",
+        "wrong-role",
+        "wrong-or-forged-actor-id",
+        "same-id-wrong-object",
+        "stale-actor",
+        "duplicate-actor",
+        "missing-pair",
+        "pair-pin-changed",
+        "missing-road",
+        "competing-host",
+        "non-isolated",
+        "inactive-lease",
+        "forbidden-seed",
+        "two-plots",
+        "other-forge-scope-not-enabled",
+        "prior-approval-unmodified"
+      ],
+      "remaining": [
+        "Root source-specific authorization",
+        "fresh source and contract exact registry closure",
+        "two independent genuine native bank/road/actor proof and current ownership",
+        "real installed warm/cold canonical health, commerce, Save and offline",
+        "direct visual and stock writer review"
+      ]
+    },
+    {
+      "state": "template-only-no-enablement",
+      "authority": false,
+      "source": {
+        "canonicalId": "r3a:blacksmith:enchanted-forest:large:4",
+        "producerId": "r3a:blacksmith:enchanted-forest:large:4",
+        "version": "847a3338e9b6101661e5d38beaa5fc6a7a230c764d56cbc90c47680f7ebcfb4f",
+        "placementContractSha256": "fa8fddf2fe5b6d16dfb08b67081226f7d9b06cdfc364b30a3bdfb2b3791890bd",
+        "biome": "enchanted-forest",
+        "classification": "town",
+        "turns": 0,
+        "entrance": [
+          20,
+          2,
+          41
+        ],
+        "layout": "cold-fourth",
+        "fingerprint": "c22b385b",
+        "priorRoleCredit": false,
+        "priorPlacementCredit": false
+      },
+      "sourceBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-four-practical-craft-source-only/forest-forge/successor-source.json",
+        "sha256": "847a3338e9b6101661e5d38beaa5fc6a7a230c764d56cbc90c47680f7ebcfb4f",
+        "blob": "dd9002eceefb3935516e34b31a94b2c083e8aaab"
+      },
+      "contractBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-four-practical-craft-source-only/forest-forge/successor-contract.json",
+        "sha256": "fa8fddf2fe5b6d16dfb08b67081226f7d9b06cdfc364b30a3bdfb2b3791890bd",
+        "blob": "c7e8f7804f61fe05c78ac541475d52bc80f859b7"
+      },
+      "lineage": {
+        "predecessor": "667df3bfb9092f59550bdf9c0e1bd3cca4724b6b40d159109f3b70e9b88573d6",
+        "current": "847a3338e9b6101661e5d38beaa5fc6a7a230c764d56cbc90c47680f7ebcfb4f",
+        "oldContract": "c66176b6a6d95e004e20dd1be0fe74af54fde680b4dae5b3eed29cb888e71999",
+        "currentContract": "fa8fddf2fe5b6d16dfb08b67081226f7d9b06cdfc364b30a3bdfb2b3791890bd",
+        "profileSha256": "6350a776f7dbb49b18de1f02009e5b7428579a7e1da17fbef8f3491ea409d6d1"
+      },
+      "role": {
+        "workerIdSuffix": "blacksmith",
+        "occupation": "blacksmith",
+        "stockPolicyRevision": "adventure:ad6:enchanted-forest-blacksmith-large4-workday-v1",
+        "stock": {
+          "canonicalId": "r3a:blacksmith:enchanted-forest:large:4",
+          "itemId": "artifice:material:flint-flake",
+          "crafting": {
+            "schemaVersion": 1,
+            "id": "artifice:recipe:flint-flake",
+            "stationRef": "artifice:candidate-station:handcraft",
+            "ingredients": [
+              {
+                "itemId": "artifice:material:flint-shard",
+                "quantity": 1
+              }
+            ],
+            "outputs": [
+              {
+                "itemId": "artifice:material:flint-flake",
+                "quantity": 2
+              }
+            ],
+            "durationTicks": 8,
+            "requirements": {
+              "status": "pending-owner-mapping"
+            },
+            "unlock": {
+              "kind": "candidate-starter"
+            },
+            "authority": "isolated-candidate"
+          },
+          "foundingLots": 4,
+          "capacity": 8
+        }
+      },
+      "writer": {
+        "path": "tools/civilization/write-original-service-production.mjs",
+        "verify": "tools/civilization/reviewed-family-forge.mjs",
+        "job": "tools/civilization/reviewed-registered-small-forge-job.mjs",
+        "artifactsField": "reviewedFamilyForgeArtifacts",
+        "siteCount": 2,
+        "distinctSeeds": true,
+        "actualProofPending": true,
+        "requiredPrefabricatedAuthoredRolePin": "847a3338e9b6101661e5d38beaa5fc6a7a230c764d56cbc90c47680f7ebcfb4f",
+        "requiredNativeAndGameplayPins": true
+      },
+      "selectorTemplate": {
+        "exactRegistryRowRequired": true,
+        "sourceVersion": "847a3338e9b6101661e5d38beaa5fc6a7a230c764d56cbc90c47680f7ebcfb4f",
+        "contract": "fa8fddf2fe5b6d16dfb08b67081226f7d9b06cdfc364b30a3bdfb2b3791890bd",
+        "biome": "enchanted-forest",
+        "classification": "town",
+        "turns": 0,
+        "existingForgeCitizenObjectIdentity": true,
+        "existingStockOwnerAndLease": true,
+        "siteAndPairRequired": true
+      },
+      "negatives": [
+        "foreign-source-id",
+        "stale-predecessor-version",
+        "wrong-version",
+        "wrong-contract",
+        "wrong-biome",
+        "wrong-class",
+        "wrong-region",
+        "wrong-turn",
+        "wrong-role",
+        "wrong-or-forged-actor-id",
+        "same-id-wrong-object",
+        "stale-actor",
+        "duplicate-actor",
+        "missing-pair",
+        "pair-pin-changed",
+        "missing-road",
+        "competing-host",
+        "non-isolated",
+        "inactive-lease",
+        "forbidden-seed",
+        "two-plots",
+        "other-forge-scope-not-enabled",
+        "prior-approval-unmodified"
+      ],
+      "remaining": [
+        "Root source-specific authorization",
+        "fresh source and contract exact registry closure",
+        "two independent genuine native bank/road/actor proof and current ownership",
+        "real installed warm/cold canonical health, commerce, Save and offline",
+        "direct visual and stock writer review"
+      ]
+    },
+    {
+      "state": "template-only-no-enablement",
+      "authority": false,
+      "source": {
+        "canonicalId": "r3:blacksmith:mountain:large:1",
+        "producerId": "r3:blacksmith:mountain:large:1",
+        "version": "cd05a4516b79124e1a9574f9f74e32a2cd4be7e0e19f4f599017cfed3899d0d4",
+        "placementContractSha256": "44d1749b62cbcec8de01504ae0ba370d6c7f47b9cd9ce1266b544e7d025c2d79",
+        "biome": "mountain",
+        "classification": "town",
+        "turns": 0,
+        "entrance": [
+          12,
+          2,
+          26
+        ],
+        "layout": null,
+        "fingerprint": null,
+        "priorRoleCredit": false,
+        "priorPlacementCredit": false
+      },
+      "sourceBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-four-practical-craft-source-only/mountain-forge/successor-source.json",
+        "sha256": "cd05a4516b79124e1a9574f9f74e32a2cd4be7e0e19f4f599017cfed3899d0d4",
+        "blob": "cbce44d80d4ff1ecd76a65a68e5284dd325746ae"
+      },
+      "contractBlob": {
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-four-practical-craft-source-only/mountain-forge/successor-contract.json",
+        "sha256": "44d1749b62cbcec8de01504ae0ba370d6c7f47b9cd9ce1266b544e7d025c2d79",
+        "blob": "f1127b1dd79ad3178cee31b8244677c7ad61b983"
+      },
+      "lineage": {
+        "predecessor": "745c008940bd86a155e8ab37dd447146b3b1532473f8853ca0c51dbd95253e59",
+        "current": "cd05a4516b79124e1a9574f9f74e32a2cd4be7e0e19f4f599017cfed3899d0d4",
+        "oldContract": "269364c9a21c43cb3051773fdc886cce15edcf01da7915aa1b78552e9f6cd71b",
+        "currentContract": "44d1749b62cbcec8de01504ae0ba370d6c7f47b9cd9ce1266b544e7d025c2d79",
+        "profileSha256": "9280a1f9fd1ea0cd68003206e9ea210f8a775e18d4f1358df5311a0394b12a6d"
+      },
+      "role": {
+        "workerIdSuffix": "blacksmith",
+        "occupation": "blacksmith",
+        "stockPolicyRevision": "adventure:ad6:mountain-blacksmith-large1-workday-v1",
+        "stock": {
+          "canonicalId": "r3:blacksmith:mountain:large:1",
+          "itemId": "artifice:material:flint-flake",
+          "crafting": {
+            "schemaVersion": 1,
+            "id": "artifice:recipe:flint-flake",
+            "stationRef": "artifice:candidate-station:handcraft",
+            "ingredients": [
+              {
+                "itemId": "artifice:material:flint-shard",
+                "quantity": 1
+              }
+            ],
+            "outputs": [
+              {
+                "itemId": "artifice:material:flint-flake",
+                "quantity": 2
+              }
+            ],
+            "durationTicks": 8,
+            "requirements": {
+              "status": "pending-owner-mapping"
+            },
+            "unlock": {
+              "kind": "candidate-starter"
+            },
+            "authority": "isolated-candidate"
+          },
+          "foundingLots": 4,
+          "capacity": 8
+        }
+      },
+      "writer": {
+        "path": "tools/civilization/write-original-service-production.mjs",
+        "verify": "tools/civilization/reviewed-family-forge.mjs",
+        "job": "tools/civilization/reviewed-registered-small-forge-job.mjs",
+        "artifactsField": "reviewedFamilyForgeArtifacts",
+        "siteCount": 2,
+        "distinctSeeds": true,
+        "actualProofPending": true,
+        "requiredPrefabricatedAuthoredRolePin": "cd05a4516b79124e1a9574f9f74e32a2cd4be7e0e19f4f599017cfed3899d0d4",
+        "requiredNativeAndGameplayPins": true
+      },
+      "selectorTemplate": {
+        "exactRegistryRowRequired": true,
+        "sourceVersion": "cd05a4516b79124e1a9574f9f74e32a2cd4be7e0e19f4f599017cfed3899d0d4",
+        "contract": "44d1749b62cbcec8de01504ae0ba370d6c7f47b9cd9ce1266b544e7d025c2d79",
+        "biome": "mountain",
+        "classification": "town",
+        "turns": 0,
+        "existingForgeCitizenObjectIdentity": true,
+        "existingStockOwnerAndLease": true,
+        "siteAndPairRequired": true
+      },
+      "negatives": [
+        "foreign-source-id",
+        "stale-predecessor-version",
+        "wrong-version",
+        "wrong-contract",
+        "wrong-biome",
+        "wrong-class",
+        "wrong-region",
+        "wrong-turn",
+        "wrong-role",
+        "wrong-or-forged-actor-id",
+        "same-id-wrong-object",
+        "stale-actor",
+        "duplicate-actor",
+        "missing-pair",
+        "pair-pin-changed",
+        "missing-road",
+        "competing-host",
+        "non-isolated",
+        "inactive-lease",
+        "forbidden-seed",
+        "two-plots",
+        "other-forge-scope-not-enabled",
+        "prior-approval-unmodified"
+      ],
+      "remaining": [
+        "Root source-specific authorization",
+        "fresh source and contract exact registry closure",
+        "two independent genuine native bank/road/actor proof and current ownership",
+        "real installed warm/cold canonical health, commerce, Save and offline",
+        "direct visual and stock writer review"
+      ]
+    }
+  ],
+  "applicableTarget": {
+    "state": "template-only-no-enablement",
+    "authority": false,
+    "source": {
+      "canonicalId": "r3:blacksmith:desert:large:3",
+      "producerId": "r3a:blacksmith:desert:large:3",
+      "version": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "placementContractSha256": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+      "biome": "desert",
+      "classification": "town",
+      "turns": 0,
+      "entrance": [
+        19,
+        2,
+        38
+      ],
+      "layout": "cold-third",
+      "fingerprint": "98a5f904",
+      "priorRoleCredit": false,
+      "priorPlacementCredit": false
+    },
+    "sourceBlob": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-practical-two-forge-source-only/desert/successor-source.json",
+      "sha256": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "blob": "248b802a16a2541406600ce9ea037f5c94f82163"
+    },
+    "contractBlob": {
+      "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-practical-two-forge-source-only/desert/successor-contract.json",
+      "sha256": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+      "blob": "7761b06ba68cb3da31890e55988f3265dc2a717a"
+    },
+    "lineage": {
+      "predecessor": "708364ef76df76391f811058cf6996818c4808989b5d96950074441b1e1b4660",
+      "current": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "oldContract": "7a0994136a2fb1d532d4576115825d328a2e29d058ef1690110a4ee8114968b5",
+      "currentContract": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+      "profileSha256": "5363d4c4afa5309315f727734c6c0489a8fba37281cce93d2ef7c393d1c2f51a"
+    },
+    "role": {
+      "workerIdSuffix": "blacksmith",
+      "occupation": "blacksmith",
+      "stockPolicyRevision": "adventure:ad6:desert-blacksmith-large3-workday-v1",
+      "stock": {
+        "canonicalId": "r3:blacksmith:desert:large:3",
+        "itemId": "artifice:material:flint-flake",
+        "crafting": {
+          "schemaVersion": 1,
+          "id": "artifice:recipe:flint-flake",
+          "stationRef": "artifice:candidate-station:handcraft",
+          "ingredients": [
+            {
+              "itemId": "artifice:material:flint-shard",
+              "quantity": 1
+            }
+          ],
+          "outputs": [
+            {
+              "itemId": "artifice:material:flint-flake",
+              "quantity": 2
+            }
+          ],
+          "durationTicks": 8,
+          "requirements": {
+            "status": "pending-owner-mapping"
+          },
+          "unlock": {
+            "kind": "candidate-starter"
+          },
+          "authority": "isolated-candidate"
+        },
+        "foundingLots": 4,
+        "capacity": 8
+      }
+    },
+    "writer": {
+      "path": "tools/civilization/write-original-service-production.mjs",
+      "verify": "tools/civilization/reviewed-family-forge.mjs",
+      "job": "tools/civilization/reviewed-registered-small-forge-job.mjs",
+      "artifactsField": "reviewedFamilyForgeArtifacts",
+      "siteCount": 2,
+      "distinctSeeds": true,
+      "actualProofPending": true,
+      "requiredPrefabricatedAuthoredRolePin": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "requiredNativeAndGameplayPins": true
+    },
+    "selectorTemplate": {
+      "exactRegistryRowRequired": true,
+      "sourceVersion": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+      "contract": "a7bedfd66f87fccdd840e30b5b1e4ef98563b0cbae16bdc521ba8a943f749ccc",
+      "biome": "desert",
+      "classification": "town",
+      "turns": 0,
+      "existingForgeCitizenObjectIdentity": true,
+      "existingStockOwnerAndLease": true,
+      "siteAndPairRequired": true
+    },
+    "negatives": [
+      "foreign-source-id",
+      "stale-predecessor-version",
+      "wrong-version",
+      "wrong-contract",
+      "wrong-biome",
+      "wrong-class",
+      "wrong-region",
+      "wrong-turn",
+      "wrong-role",
+      "wrong-or-forged-actor-id",
+      "same-id-wrong-object",
+      "stale-actor",
+      "duplicate-actor",
+      "missing-pair",
+      "pair-pin-changed",
+      "missing-road",
+      "competing-host",
+      "non-isolated",
+      "inactive-lease",
+      "forbidden-seed",
+      "two-plots",
+      "other-forge-scope-not-enabled",
+      "prior-approval-unmodified"
+    ],
+    "remaining": [
+      "Root source-specific authorization",
+      "fresh source and contract exact registry closure",
+      "two independent genuine native bank/road/actor proof and current ownership",
+      "real installed warm/cold canonical health, commerce, Save and offline",
+      "direct visual and stock writer review"
+    ]
+  },
+  "otherFiveNotEnabled": 5
+}
