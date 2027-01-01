@@ -1,0 +1,159 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:temperate:small:02",
+  "version": "a76b99b155e4fe1da3d5e05b7fcf36942e27ce661684d628e25c3200f4dca13d",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:27051:1:3:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:27051:1:3",
+    "seed": 27051,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:27051:1:3",
+    "biome": "temperate",
+    "classification": "village",
+    "name": "Cloverstead"
+  },
+  "origin": [
+    1068,
+    6,
+    2630
+  ],
+  "turns": 0,
+  "routeStops": 37,
+  "fixtures": [
+    {
+      "at": [
+        1093,
+        8,
+        2635
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        1105,
+        8,
+        2649
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        1076,
+        8,
+        2654
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        1081,
+        8,
+        2669
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1088,
+        18,
+        2635
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        1100,
+        8,
+        2655
+      ],
+      "numericId": 224,
+      "orientation": 1,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        1088,
+        8,
+        2630
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1088,
+        9,
+        2630
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1089,
+        8,
+        2630
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        1089,
+        9,
+        2630
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "11ad195e7fa94338c892b6512b6483ebb122043c17e368f49b3cc35f519bfafa",
+  "nativePairSha256": "5c1b78afc2a41840ba1e26019b76d964b9497c973a536cf3f848320d0d6fbc5b",
+  "nativeReportSha256": "b285cc5cd4a0c8e9362779283e3b17e5fac79302198dff530eda6ec893352450",
+  "manifestSha256": "6c5ea0c903892bf8eb6a1fde84eab15549596cdedd9aca76e958ab64e837fb69",
+  "runnerSha256": "9e164a4034d124b5385d9b760331edcfa5ac5a0d04a8aa01d729c7c477ce9362",
+  "placementContractSha256": "d61a293d2ff8029cc75c05cffc400856d572715d1fcab5854874a13a7c6adb20",
+  "placementSha256": "e3e9db5482ce5d7f5062e3025191ea7249cb1307a8535ee0ae595c192b937cca",
+  "pavingSha256": "a99fe291cd8a6a382f536e01b4c472da67fa2943452da0464cd9e4b234c60109",
+  "ledgerSha256": "1fa3033a239d535e7380db68f9aa960ae054e3f6c4aaa02f77b1548d52f89ffb",
+  "workdaySha256": "cf6c774aae10a91457b3655930c531d0822ca1d8a8019e161ea33f35bfab037e",
+  "coldAuditSha256": "9e0cedc386df2d0d4abf5a834303d0baac8d914c61413ecbcde0ccede9bffd67",
+  "screenshots": {
+    "front": "9d315e098d2d0273bae44c203a34251b34969e6f20005db16d94251888b4bae0",
+    "interior": "8587091bc8eabd58087a8b00c33411d97ad1dd36d36b125be672869d815b22f1",
+    "journal": "c6dff9d01ec0d2c8dc517796f2cf0674133e947f9a8d07fa7c7276fb761053b9",
+    "settings-save": "6f7845e5f9901180c3e3967a1e54274e5e5424d6b7c79cfa3b38fb11a11a61a8",
+    "cold-front": "2c34efafb0b7e3e9506cdb9784a667b71dd4ca62fcde4bb47eb52cf847a617d1",
+    "cold-clerk": "78cdc8505654261a5aa98b7f74c539300fa644e28a4b1b114db4d06aef4cdcfd"
+  }
+}
