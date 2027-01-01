@@ -1,0 +1,3 @@
+import assert from'node:assert/strict';
+// Terrain-only prefilter: this does not certify actual source ray or owner coverage.
+export function terrainBroadCandidateEligible({eye,sourceFloorY,composition}){return Array.isArray(eye)&&eye.length===3&&eye.every(Number.isFinite)&&Number.isFinite(sourceFloorY)&&eye[1]>=sourceFloorY+.5&&composition?.behind===0&&Number.isSafeInteger(composition.corners)&&composition.corners>0&&composition.corners%8===0&&Array.isArray(composition.bounds)&&composition.bounds.length===4&&composition.bounds.every(v=>Number.isFinite(v)&&Math.abs(v)<=.94);}

@@ -1,0 +1,1097 @@
+{
+  "authority": false,
+  "head": "934f536a243cf16adca68a0cefc6d98cfe3e1ff6",
+  "revision": 1943,
+  "source": {
+    "id": "r3a:carpenter:snow:large:1",
+    "version": "1dc4027a19f59ee7a7c38095a7f578429950f2606dcdaab6798b6030ec6e9c0c",
+    "contract": "63ae0fa370112b1574893228e6660a4f0ad400456974e83be15b086fe71aa764"
+  },
+  "scope": {
+    "seed": 557761,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:557761:92:34"
+  },
+  "bankPath": "D:/MW-CIV-SnowLarge1-Carpenter-Private-q1943/q1943-snow-large1-carpenter-B-557761-exact-native-bank.json",
+  "bankPin": "2908d1f8043e74e4fb808c5e41ee1b474bff16de0f4dc2493a6bb16a2ac87362",
+  "rolePath": "D:/MW-CIV-SnowLarge1-Carpenter-Private-q1943/q1943-snow-large1-carpenter-B-557761-exact-role.json",
+  "rolePin": "447f184ff69ba7d889b7322b4f12f990eca12aa4db096f710f4d3777376cf49b",
+  "doorCenter": [
+    70904,
+    11.5,
+    26687.75
+  ],
+  "targets": [
+    [
+      70904,
+      13.5,
+      26687.5
+    ]
+  ],
+  "checked": 10,
+  "frontStreetActual": [
+    {
+      "seat": [
+        70904,
+        6,
+        26692
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "eye": [
+        70904.5,
+        7.56,
+        26692.5
+      ],
+      "yaw": -3.0419240010986313,
+      "pitch": 0.8686587095563162,
+      "actualPavedRoute": true,
+      "actualApproach": true,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "65f9f3200e5194aa8ac900d076a0e96c54739c8868cd801192f2f4265815c459",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                70903.5,
+                6,
+                26692.5
+              ],
+              "reached": [
+                70903.5,
+                6,
+                26692.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                70904.5,
+                6,
+                26692.5
+              ],
+              "reached": [
+                70904.42036654317,
+                6,
+                26692.5
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                70904.5,
+                6,
+                26692.5
+              ],
+              "reached": [
+                70904.42036654317,
+                6,
+                26692.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                70903.5,
+                6,
+                26692.5
+              ],
+              "reached": [
+                70903.5711684218,
+                6,
+                26692.5
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 4.833099999999831,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        70904,
+        11.5,
+        26687.75
+      ],
+      "firstSourceHit": [
+        70904,
+        13,
+        26687
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              70892.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              70892.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              70892.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              70892.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              70899.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              70899.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              70899.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              70899.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              70906.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              70906.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              70906.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              70906.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              70913.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              70913.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              70913.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              70913.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              70918.5,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              70918.5,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              70918.5,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              70918.5,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    },
+    {
+      "seat": [
+        70904,
+        6,
+        26698
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "eye": [
+        70904.5,
+        7.56,
+        26698.5
+      ],
+      "yaw": -3.096169374168216,
+      "pitch": 0.49470192405416163,
+      "actualPavedRoute": true,
+      "actualApproach": false,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "44f099dbcaf418b7780c53266c3e5ec38bbc2840deb6533b677cc7b5c0333863",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                70903.5,
+                6,
+                26698.5
+              ],
+              "reached": [
+                70903.5,
+                6,
+                26698.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                70904.5,
+                6,
+                26698.5
+              ],
+              "reached": [
+                70904.42036654317,
+                6,
+                26698.5
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                70904.5,
+                6,
+                26698.5
+              ],
+              "reached": [
+                70904.42036654317,
+                6,
+                26698.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                70903.5,
+                6,
+                26698.5
+              ],
+              "reached": [
+                70903.5711684218,
+                6,
+                26698.5
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 4.223899999997229,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        70904,
+        11.5,
+        26687.75
+      ],
+      "firstSourceHit": [
+        70904,
+        13,
+        26687
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              70892.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              70892.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              70892.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              70892.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              70899.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              70899.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              70899.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              70899.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              70906.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              70906.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              70906.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              70906.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              70913.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              70913.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              70913.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              70913.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              70918.5,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              70918.5,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              70918.5,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              70918.5,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    },
+    {
+      "seat": [
+        70904,
+        6,
+        26691
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "eye": [
+        70904.5,
+        7.56,
+        26691.5
+      ],
+      "yaw": -3.017237659043032,
+      "pitch": 0.9745493965758266,
+      "actualPavedRoute": false,
+      "actualApproach": true,
+      "adjacentWalk": {
+        "state": "native-stock-route-only",
+        "ok": true,
+        "dt": 0.016666666666666666,
+        "frames": 34,
+        "steps": 0,
+        "hitWallFrames": 0,
+        "routeSha256": "24896198f5667df0ca26aa46202f7603a67d92fb73146d8ebf518260863c2063",
+        "inward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                70903.5,
+                6,
+                26691.5
+              ],
+              "reached": [
+                70903.5,
+                6,
+                26691.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                70904.5,
+                6,
+                26691.5
+              ],
+              "reached": [
+                70904.42036654317,
+                6,
+                26691.5
+              ],
+              "frames": 16
+            }
+          ]
+        },
+        "outward": {
+          "ok": true,
+          "completed": [
+            {
+              "point": [
+                70904.5,
+                6,
+                26691.5
+              ],
+              "reached": [
+                70904.42036654317,
+                6,
+                26691.5
+              ],
+              "frames": 0
+            },
+            {
+              "point": [
+                70903.5,
+                6,
+                26691.5
+              ],
+              "reached": [
+                70903.5711684218,
+                6,
+                26691.5
+              ],
+              "frames": 18
+            }
+          ]
+        },
+        "elapsedMs": 4.16189999999915,
+        "installed": false,
+        "settingsSave": false,
+        "offlineRecovery": false,
+        "admitted": false
+      },
+      "grounded": true,
+      "sourceAim": true,
+      "doorClear": true,
+      "doorCenter": [
+        70904,
+        11.5,
+        26687.75
+      ],
+      "firstSourceHit": [
+        70904,
+        13,
+        26687
+      ],
+      "foreground": {
+        "face": "south",
+        "rays": [
+          {
+            "f": 0.15,
+            "h": 0.18,
+            "point": [
+              70892.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.43,
+            "point": [
+              70892.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.7,
+            "point": [
+              70892.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.15,
+            "h": 0.9,
+            "point": [
+              70892.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.18,
+            "point": [
+              70899.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.43,
+            "point": [
+              70899.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.7,
+            "point": [
+              70899.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.35,
+            "h": 0.9,
+            "point": [
+              70899.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.18,
+            "point": [
+              70906.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.43,
+            "point": [
+              70906.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.7,
+            "point": [
+              70906.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.55,
+            "h": 0.9,
+            "point": [
+              70906.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.18,
+            "point": [
+              70913.25,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.43,
+            "point": [
+              70913.25,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.7,
+            "point": [
+              70913.25,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.75,
+            "h": 0.9,
+            "point": [
+              70913.25,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.18,
+            "point": [
+              70918.5,
+              10.34,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.43,
+            "point": [
+              70918.5,
+              13.59,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.7,
+            "point": [
+              70918.5,
+              17.1,
+              26687.7
+            ],
+            "blocker": null
+          },
+          {
+            "f": 0.9,
+            "h": 0.9,
+            "point": [
+              70918.5,
+              19.700000000000003,
+              26687.7
+            ],
+            "blocker": null
+          }
+        ],
+        "clear": 20,
+        "blocked": 0,
+        "total": 20
+      }
+    }
+  ],
+  "frontDiagnostics": [
+    {
+      "seat": [
+        70903,
+        6,
+        26692
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "doorClear": true,
+      "aim": true,
+      "foreground": 20
+    },
+    {
+      "seat": [
+        70902,
+        6,
+        26692
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "doorClear": true,
+      "aim": true,
+      "foreground": 20
+    },
+    {
+      "seat": [
+        70903,
+        6,
+        26691
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "doorClear": true,
+      "aim": true,
+      "foreground": 20
+    },
+    {
+      "seat": [
+        70903,
+        6,
+        26698
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "doorClear": true,
+      "aim": true,
+      "foreground": 20
+    },
+    {
+      "seat": [
+        70902,
+        6,
+        26698
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "doorClear": true,
+      "aim": true,
+      "foreground": 20
+    },
+    {
+      "seat": [
+        70903,
+        6,
+        26699
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "doorClear": true,
+      "aim": true,
+      "foreground": 20
+    },
+    {
+      "seat": [
+        70902,
+        6,
+        26691
+      ],
+      "target": [
+        70904,
+        13.5,
+        26687.5
+      ],
+      "doorClear": true,
+      "aim": true,
+      "foreground": 20
+    }
+  ],
+  "noNativeReplay": true,
+  "noGL": true
+}
