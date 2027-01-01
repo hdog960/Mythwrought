@@ -129,9 +129,13 @@ export const villageBakeryWares = Object.freeze(villageBakeries.map(({ canonical
   Object.freeze({ canonicalId, policy: stockPolicyRevision, item: bread, capacity: 8, recurringLot: true })));
 
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
-// Only the exact independently qualified Stoneleaf bookseller may use this mapping. No default edition.
+// Private proposed source-reviewed exact booksellers; no default edition; Root approval and installed proof still required.
 const travelVolumes = Object.freeze({
   'mountain': Object.freeze({ id: 'artifice:material:mountain-pass-travel-volume', name: 'Mountain Pass Travel Volume', stackMax: 16 }),
+  "temperate": Object.freeze({"id":"artifice:material:temperate-valley-travel-volume","name":"Temperate Valley Travel Volume","stackMax":16}),
+  "enchanted-forest": Object.freeze({"id":"artifice:material:enchanted-forest-travel-volume","name":"Enchanted Forest Travel Volume","stackMax":16}),
+  "snow": Object.freeze({"id":"artifice:material:snowfield-travel-volume","name":"Snowfield Travel Volume","stackMax":16}),
+  "desert": Object.freeze({"id":"artifice:material:desert-travel-volume","name":"Desert Travel Volume","stackMax":16}),
 });
 const regionalBookshopWares = proposedBookshops.map(source => {
   const { canonicalId, biome, key, stockPolicyRevision: policy } = source;

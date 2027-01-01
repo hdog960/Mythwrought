@@ -567,7 +567,7 @@ if(exactMarketRoof110){
   if(exactHollowglow(row.profile))return hollowglowPageFitting(world,record,row).bytes;
   // Exact source-bound fitted Pack5 restore owners append these same authenticated mesh parts.
   if(exactTidalrootPack5RestoreOwner(world,record.anchor,record.symbolicId,record.rotation,record.variant))return worldParts(world,record.anchor,record.symbolicId).length*36*36
-  const exactFixtureBytes=exactFittedFixtureRendererBytes(world,worlds.get(world),record,source,recheck);if(exactFixtureBytes)return exactFixtureBytes;
+  const exactFixtureBytes=exactFittedFixtureRendererBytes(world,worlds.get(world),record,source,recheck);if(exactFixtureBytes){const priorPage=pageFitting(world,record);if(priorPage){if(priorPage.bytes!==exactFixtureBytes)throw Error('Exact fitted page byte reservation mismatch');return 0;}return exactFixtureBytes;}
 
   const exactShop=[["r2:pet-shop:temperate:small:05","4bd45bc0ccf46bd2a9f6f9fe98edaa1deebd70eecae88e2a86dba81c78c8fb8b"],["r2:potion-shop:temperate:small:01","2ad1201ead0bf8dc065459703a909eeaf70393249d0709b250b4bfe7bad10ecc"]].some(([id,v])=>row.source.canonicalId===id&&row.source.sourceVersion===v)
   if(!exactShop&&!exactElderbranch(row.profile)&&(row.source.sourceVersion!==snow.sourceVersion||row.source.canonicalId!==snow.canonicalId))return 0
