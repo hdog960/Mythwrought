@@ -1,0 +1,567 @@
+{
+  "schema": "mythwrought.two-site-passive-actual-private-archive.v1",
+  "authority": false,
+  "officialCredit": 0,
+  "source": "r1:lighthouse:temperate:small:001",
+  "sourceVersion": "6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1",
+  "sites": [
+    {
+      "label": "A",
+      "scope": {
+        "seed": 841327,
+        "generator": "mythwrought-world-ascension-v120",
+        "site": "civ:surface-v1:841327:6:-5"
+      },
+      "rawReportSha256": "c2382101e0ee9edd89ec01f4b47d10c4f18512650dbeee922e0c9b48be481815",
+      "auditSha256": "064a733ade231831144febed89cff556e7a3bbab1056cb7f82b9cb5f4384d8c9",
+      "reviewSha256": "5c89ee39d87bd965c94433b8eeeeb7b84ad5722abedd503a2bc34f7c949d6dc0",
+      "images": {
+        "warm-source-exterior-0.png": "a41020226812d76354ed3aea72194ef69fab285f0b5b7dfb3484e4a84dfc059b",
+        "warm-source-exterior-1.png": "c83de93e2bded74114bddd077f9953027f917a06b5184a2d56753e576b9fd786",
+        "cold-source-exterior-0.png": "e11b577ba97cb4820dbd9b57d520fd65ec2063112acac9e34df77549a6e26bcf",
+        "cold-source-exterior-1.png": "37782b0bf98168aa7225650810bc9a57a1ac092dd82f5e5ac9cb5de6959d77dd",
+        "room-0.png": "b65e40b7efe80780698146a40c29a9bbbedfa3ab9b545cbf683cc18b5a2497ed",
+        "room-1.png": "9aed978be293d93430cf800939aba0d4dc176aaa10968d228b7aa102c8fc6507",
+        "room-2.png": "74d5f3bc6cdce0a71d2542ccb57b4da33460b637940f4f4c75ba9306129b037d",
+        "room-warm-front-0.png": "3eaf201e826e5b283ed30bcca29a5544c93edd78c5d314042f464fb47fde5458",
+        "room-warm-front-1.png": "fc8cf4ce7d037cd50086104626646476d60301b8b368a6d1b6189681f2231ecd",
+        "room-cold-front-0.png": "1583e6e371b961da3272464ca140cb3e1a68b3ea6f2b52276df668a4beda81be",
+        "room-cold-front-1.png": "15df47eec0e0810f5c06ba77f75574673d01e99a2b6168c9079b2324db001672",
+        "room-cold.png": "70249526a0d6be23946b4ff971cf3ab53505508ea30908af504604f85d6169eb",
+        "inside.png": "74d5f3bc6cdce0a71d2542ccb57b4da33460b637940f4f4c75ba9306129b037d",
+        "returned.png": "4cf0f0393bbdd787dff676c42a9856494b181584d0cd33b19361dddb3a2ee27f",
+        "settings-save.png": "cbcda26d7f1558c8e53e75237bcea60a9d292841e849ccfa5f8601bb98e86b66"
+      },
+      "files": [
+        {
+          "name": "report.json",
+          "sha256": "c2382101e0ee9edd89ec01f4b47d10c4f18512650dbeee922e0c9b48be481815"
+        },
+        {
+          "name": "audit.json",
+          "sha256": "064a733ade231831144febed89cff556e7a3bbab1056cb7f82b9cb5f4384d8c9"
+        },
+        {
+          "name": "root-direct-visual-review.json",
+          "sha256": "5c89ee39d87bd965c94433b8eeeeb7b84ad5722abedd503a2bc34f7c949d6dc0"
+        },
+        {
+          "name": "input.json",
+          "sha256": "4c2e638033d9a9a00a955d2d37855ed9bab2d0a887ac81ccf83e1e18a964580c"
+        },
+        {
+          "name": "pair.json",
+          "sha256": "4946d9ea1ff46bbc0ba959edded4e9f96b458bca900a4cd20ebaeedfda184eb2"
+        },
+        {
+          "name": "native.json",
+          "sha256": "a9e971bcb44672dcb06c3490e916bfad11d913b0b7a01208912b9be1e8b64e85"
+        },
+        {
+          "name": "camera.json",
+          "sha256": "ed709364d12d8a3079a6781a8d833e30aa4d0d30879b5c46f9627914d1e2f9a7"
+        },
+        {
+          "name": "typed-fixture.json",
+          "sha256": "4149881812e804b1fc54889b700ab2a4c1719df937f7987fbefedc995396cc45"
+        },
+        {
+          "name": "native-actual-bank.json",
+          "sha256": "78b405f4f7b5805b9eb06a9bbcec7e6c8a0beeee35762e562d4c969780b949bb"
+        },
+        {
+          "name": "practical-plan.json",
+          "sha256": "6029ca2794dd510008acc9e5cbe0478d054dc0f398692272c5a4b4da2eaf7fe0"
+        },
+        {
+          "name": "root-go.json",
+          "sha256": "f99d3c58c3cf247b560c778a0e710b41eaaf0793ee08ea928653f090555778e7"
+        },
+        {
+          "name": "health-plan.json",
+          "sha256": "99b26c10df00e54234b6c1ee58c8b41e5b7aac0cdbbb37577fd7c9d223c3d865"
+        },
+        {
+          "name": "optimized-route.json",
+          "sha256": "f282b361a707d200b76c7096dfbe3eb600ac7090dae570d754ab0cf952b74f3f"
+        },
+        {
+          "name": "prior-original-road-refusal.json",
+          "sha256": "c3139a3edb9bb6d6e92dffed793b6b8823a56439ddc303333d89a044846522c3"
+        },
+        {
+          "name": "corrected-grounded-approach.json",
+          "sha256": "4f600b1f5e6033d093dce213ecc450f560661e6cdee5c87f5a91b929d41cb375"
+        },
+        {
+          "name": "native-prephysical.json",
+          "sha256": "7e78a752c8bcb1a9009c7bcc5aabb64cac84c7edc8ec8098860f9ab147478a81"
+        },
+        {
+          "name": "inspect-readback-0.json",
+          "sha256": "d71bfe4f49a67a06a2e3a83adb054c33d843005c7bcb015aeffdccbe59ce9639"
+        },
+        {
+          "name": "inspect-readback-1.json",
+          "sha256": "816e1a87283a86460213dbcf43a6cb46ba906cd14c7d454a55afb148efbb385e"
+        },
+        {
+          "name": "inspect-readback-2.json",
+          "sha256": "9a7defa806ecb682e65b732b2cd281b37774a00540921ecf9dbf493240d03beb"
+        },
+        {
+          "name": "inspect-readback-3.json",
+          "sha256": "e99ac551b9830ad8800f7750ab406d6881babac5774709f6e37dac89b781cf16"
+        },
+        {
+          "name": "inspect-readback-4.json",
+          "sha256": "904d31e96b6499fdb9ad83f95e760b5bad541090aae581a6c36bc99e7d6ed8f7"
+        },
+        {
+          "name": "warm-source-visual-report.json",
+          "sha256": "d441dd3c23732ddd59da973f2a2aad34ee4557fec0e24f3981e515cdc06f00f9"
+        },
+        {
+          "name": "cold-source-visual-report.json",
+          "sha256": "7a3b506b7a91347f9ef07763751fb4322411037bc9a347c8e003c505015855e7"
+        },
+        {
+          "name": "health-warm-boot.json",
+          "sha256": "bae193e5f764a2ab64c7e834dca25df3cd99d5e48a3348a88b527f56b4f0b83d"
+        },
+        {
+          "name": "health-warm-complementary@4979,7,-3491-before.json",
+          "sha256": "71c1598122088adc48c66ab548e4e7200ce8746d583820da12a76e51b9def0dd"
+        },
+        {
+          "name": "health-warm-complementary@4979,7,-3491-after.json",
+          "sha256": "44e650ea924ba730964a9ce699fb7ebdd8b7ee3c52ebd9daf0ae26e3a2cef7ec"
+        },
+        {
+          "name": "health-warm-complementary@4944,5,-3478-before.json",
+          "sha256": "aeae34f38c2b60dc4b6b0cba1457efe463825df4b72fe885d21b3d75e7070e68"
+        },
+        {
+          "name": "health-warm-complementary@4944,5,-3478-after.json",
+          "sha256": "88cf7f3955cc65cd469d6cfebac9a75c8169f8f64cad445bb67c93018dd68d45"
+        },
+        {
+          "name": "health-warm-front-0.json",
+          "sha256": "a9ee0e51b1253a749cd97e4a8a351ec40e8c964b8079adfaa1abc4d43702f739"
+        },
+        {
+          "name": "health-warm-front-1.json",
+          "sha256": "017c69e96abff94d9d01a2d131e3999dba9145f9a8edf87d3985ec263d422e98"
+        },
+        {
+          "name": "health-route-start.json",
+          "sha256": "d17a75e06fc372d313308fda92b003c4798f67da6f227fa46099993e19cb9998"
+        },
+        {
+          "name": "health-room-0.json",
+          "sha256": "7847e949da8bbc2a72775f084dc3e007f274646645b0a5010421450a9bdb7466"
+        },
+        {
+          "name": "health-room-1.json",
+          "sha256": "0618310997a658f9575820f1812f88ecdea488586aba014d9a115a4c92240741"
+        },
+        {
+          "name": "health-room-2.json",
+          "sha256": "a46ac3c1510652b4a9bfa873129cab6ad26f823c0969419616ec465ed5a7c1f5"
+        },
+        {
+          "name": "health-return.json",
+          "sha256": "5fc7bfcd818152994f583f134ec843182400d951bc9938bb1709a730b79e36f2"
+        },
+        {
+          "name": "health-warm-return-setup.json",
+          "sha256": "c2e7e13eb8bc4a4ecc5badfecaad8ecf048d152b9a8d521482001d1f5931b9fc"
+        },
+        {
+          "name": "health-saved.json",
+          "sha256": "aaba8067eb9cbf9def4b175c06806178c5340768de5e105f15a07d144f196226"
+        },
+        {
+          "name": "health-cold-boot.json",
+          "sha256": "e3d9172b0843ba5c7fb399e71c9c65cc1a077f75957a0404331d14adfdbabbfe"
+        },
+        {
+          "name": "health-cold-complementary@4979,7,-3491-before.json",
+          "sha256": "92363902087ffb976c23230105e456d1afa49641d1356e6f8275bac7464e41bd"
+        },
+        {
+          "name": "health-cold-complementary@4979,7,-3491-after.json",
+          "sha256": "4360c430908d80627a23af75ce2d7dcae6bf865ccfb88f39507a82a5e650705d"
+        },
+        {
+          "name": "health-cold-complementary@4944,5,-3478-before.json",
+          "sha256": "c316a865ab95d95368e3e069d24d8da7f5645cbe7f4441614bc96a3546765f6b"
+        },
+        {
+          "name": "health-cold-complementary@4944,5,-3478-after.json",
+          "sha256": "c238641746cbc2e2e550e4ea30c673301b3dcc5d5d3d16608d70efb9b988ce02"
+        },
+        {
+          "name": "health-cold-front-0.json",
+          "sha256": "436a5c0366f4bfff2a61a5b78360f9394da8a97220c723f2ab75c04b853e19b4"
+        },
+        {
+          "name": "health-cold-front-1.json",
+          "sha256": "17df6849164a63e65cad51e49be302b1e19b1297b964e30df5bbb409b064a3a8"
+        },
+        {
+          "name": "health-cold-room-setup.json",
+          "sha256": "6e9a4fc6a89dfdbff662b98ebdb501608fd43b9d859d32eefafa584f99b67de6"
+        },
+        {
+          "name": "health-cold-room.json",
+          "sha256": "954c399fbce22d497a82a4ab5f95ef6c4741964cf37925a713cd965dd0688aa0"
+        },
+        {
+          "name": "cold-custody.json",
+          "sha256": "679b5c1329021cc6fa29576e90cb69558587696381467ebf26347bccb7d0f99a"
+        },
+        {
+          "name": "warm-source-exterior-0.png",
+          "sha256": "a41020226812d76354ed3aea72194ef69fab285f0b5b7dfb3484e4a84dfc059b"
+        },
+        {
+          "name": "warm-source-exterior-1.png",
+          "sha256": "c83de93e2bded74114bddd077f9953027f917a06b5184a2d56753e576b9fd786"
+        },
+        {
+          "name": "cold-source-exterior-0.png",
+          "sha256": "e11b577ba97cb4820dbd9b57d520fd65ec2063112acac9e34df77549a6e26bcf"
+        },
+        {
+          "name": "cold-source-exterior-1.png",
+          "sha256": "37782b0bf98168aa7225650810bc9a57a1ac092dd82f5e5ac9cb5de6959d77dd"
+        },
+        {
+          "name": "room-0.png",
+          "sha256": "b65e40b7efe80780698146a40c29a9bbbedfa3ab9b545cbf683cc18b5a2497ed"
+        },
+        {
+          "name": "room-1.png",
+          "sha256": "9aed978be293d93430cf800939aba0d4dc176aaa10968d228b7aa102c8fc6507"
+        },
+        {
+          "name": "room-2.png",
+          "sha256": "74d5f3bc6cdce0a71d2542ccb57b4da33460b637940f4f4c75ba9306129b037d"
+        },
+        {
+          "name": "room-warm-front-0.png",
+          "sha256": "3eaf201e826e5b283ed30bcca29a5544c93edd78c5d314042f464fb47fde5458"
+        },
+        {
+          "name": "room-warm-front-1.png",
+          "sha256": "fc8cf4ce7d037cd50086104626646476d60301b8b368a6d1b6189681f2231ecd"
+        },
+        {
+          "name": "room-cold-front-0.png",
+          "sha256": "1583e6e371b961da3272464ca140cb3e1a68b3ea6f2b52276df668a4beda81be"
+        },
+        {
+          "name": "room-cold-front-1.png",
+          "sha256": "15df47eec0e0810f5c06ba77f75574673d01e99a2b6168c9079b2324db001672"
+        },
+        {
+          "name": "room-cold.png",
+          "sha256": "70249526a0d6be23946b4ff971cf3ab53505508ea30908af504604f85d6169eb"
+        },
+        {
+          "name": "inside.png",
+          "sha256": "74d5f3bc6cdce0a71d2542ccb57b4da33460b637940f4f4c75ba9306129b037d"
+        },
+        {
+          "name": "returned.png",
+          "sha256": "4cf0f0393bbdd787dff676c42a9856494b181584d0cd33b19361dddb3a2ee27f"
+        },
+        {
+          "name": "settings-save.png",
+          "sha256": "cbcda26d7f1558c8e53e75237bcea60a9d292841e849ccfa5f8601bb98e86b66"
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "scope": {
+        "seed": 602213,
+        "generator": "mythwrought-world-ascension-v120",
+        "site": "civ:surface-v1:602213:-3:7"
+      },
+      "rawReportSha256": "f812526ce327fba34070c516257a4d59b51dd318491dd7e51c7b662ec64346e6",
+      "auditSha256": "873a66a8a2bcc3f72c4a81d52d24834ac5a896d6a9aeebc3385d8190eef720fc",
+      "reviewSha256": "fc5af7ef02d4faefa2a244f412c56eda23512d6e8a06f6013d49b79ea8173315",
+      "images": {
+        "warm-source-exterior-0.png": "63a85d703064260777e7eac34696ea6ab8a6c7396722f4b30133b905aa7a6156",
+        "warm-source-exterior-1.png": "daead425574ea911d79144f3aab8760a99b73388de10d661afe57b55d2605d30",
+        "cold-source-exterior-0.png": "e032afa74189c733d4331e9232539fcad4c2621ebb5be36834282eade70ae215",
+        "cold-source-exterior-1.png": "485c1bf6f649dabcf03b7ada71e01cc38b21c96ba687dc350fdcb99d4420e0a4",
+        "room-0.png": "fa99bb1f1f51618ba57fc1a2c6877ad790b02e9147381716e340c3ea8e67e396",
+        "room-1.png": "7585b9d3dfc22fce28073a9b5bc088b896f792ab2f54f153e747df2cd3e01ac6",
+        "room-2.png": "6ae4e59bb0acd22378d718ed6284458e74dc63dd886e9d2956f01c36bcca216e",
+        "room-warm-front-0.png": "1d5794b8138f8def83cdbc10857c416dab2209e09b8b1342a66340adf5d956b8",
+        "room-warm-front-1.png": "fb3c602d5acc5e3eaf14dde5525109f15f17950a92579329e98e08f937dbecc8",
+        "room-cold-front-0.png": "a09c1ab8f3a0f6a3890e7a14f7a9d4bc44b45d8f4a95e210359e9ca0b2291779",
+        "room-cold-front-1.png": "0ce26524fc175ec96b55d1fd5dd943b2ba1a845d81f7c1a7d7611373fba930c5",
+        "room-cold.png": "91ef3a5b539e7316923b122be9dae708331ccc327fa2913eadcec2c65bf9c79d",
+        "inside.png": "6ae4e59bb0acd22378d718ed6284458e74dc63dd886e9d2956f01c36bcca216e",
+        "returned.png": "726a02e83e6106e3f2c5691d4fa24f6636239ed5f6adb1e4c16756d9d31839aa",
+        "settings-save.png": "8bfdacacf5aeb0883297337e1754d3ad7a1238c6cd415ea99ec10933c51b1dca"
+      },
+      "files": [
+        {
+          "name": "report.json",
+          "sha256": "f812526ce327fba34070c516257a4d59b51dd318491dd7e51c7b662ec64346e6"
+        },
+        {
+          "name": "audit.json",
+          "sha256": "873a66a8a2bcc3f72c4a81d52d24834ac5a896d6a9aeebc3385d8190eef720fc"
+        },
+        {
+          "name": "root-direct-visual-review.json",
+          "sha256": "fc5af7ef02d4faefa2a244f412c56eda23512d6e8a06f6013d49b79ea8173315"
+        },
+        {
+          "name": "input.json",
+          "sha256": "56ef6770f8721c4054f88fea9ec89f75283ae5c6e33edfdfe6c24d2db0d1f356"
+        },
+        {
+          "name": "pair.json",
+          "sha256": "52d15e5705e14f065c54904d83850849cad0621a1cd9672bb142c81e968b1254"
+        },
+        {
+          "name": "native.json",
+          "sha256": "404f7e11fea0d5b6b38d88c43675e8d2c769c6bdc8b41da78867d674db81e778"
+        },
+        {
+          "name": "camera.json",
+          "sha256": "b08589ebd06e87e4eb862bb0f778b9af90eb473ad509f0a085f1ef401bf7bf21"
+        },
+        {
+          "name": "typed-fixture.json",
+          "sha256": "7cc772c3264bf580c2640fed9dd140ec7216b3fdd3d7a69ab3c74a7a5975f2ea"
+        },
+        {
+          "name": "native-actual-bank.json",
+          "sha256": "1efde0209f89ad4f37b315921f0b6bf41505052bef310e469f3c2581927d220a"
+        },
+        {
+          "name": "practical-plan.json",
+          "sha256": "b149a5f8c6200c85f90762fe32bcf0d0b71b5f0f3c25e0e00f4b3bc047a04381"
+        },
+        {
+          "name": "root-go.json",
+          "sha256": "0adc042c5ddef44c1527c72ffaeda2a196a4682d48466b66a055909ad157981c"
+        },
+        {
+          "name": "health-plan.json",
+          "sha256": "6a62e6cacfda6e72afef8ae8f76d9491636bd9fb9ef466d2c53ee225d8969c3f"
+        },
+        {
+          "name": "optimized-route.json",
+          "sha256": "28935e947a4ff01a2d67135c6795e5243e9a04f96e828a51075c504f411c878c"
+        },
+        {
+          "name": "corrected-grounded-approach.json",
+          "sha256": "1cf15b34a4ae05178da19746ba37722fe9fb59e494036e9bc1664d0ffb2c2298"
+        },
+        {
+          "name": "native-prephysical.json",
+          "sha256": "be6f8314665b7aed46ee74e3eeaf4f2912ef16d1f8c0de215b9cb53e88ebc013"
+        },
+        {
+          "name": "inspect-readback-0.json",
+          "sha256": "6152954119afc765f594b516f085c64824719754b964ffbece62a9802135ab93"
+        },
+        {
+          "name": "inspect-readback-1.json",
+          "sha256": "3f61b71c3f764b50862f1caa8d3106e8847a958d6c22448fde142fbfbb103bfe"
+        },
+        {
+          "name": "inspect-readback-2.json",
+          "sha256": "60b7b7f3277ea86b6abc32ed7b87496badaaeaf194a2328df88faf27489ac04a"
+        },
+        {
+          "name": "inspect-readback-3.json",
+          "sha256": "761f0cc30dbbecea0cfaa8ae2fd85349524ea208e61fd1f2477c07be5de4f166"
+        },
+        {
+          "name": "inspect-readback-4.json",
+          "sha256": "9050a53ccf331cebab74b078209cedfedd584167f37de0ea0e4ee43c804c2206"
+        },
+        {
+          "name": "warm-source-visual-report.json",
+          "sha256": "e4442a06535a57f0456fabac572e03ce3adf7b5fe28d14eae5d395e6fe29115f"
+        },
+        {
+          "name": "cold-source-visual-report.json",
+          "sha256": "fd963acbd088e1b7625d2e25e817f45255a759fe02dd353ee40204341032bc00"
+        },
+        {
+          "name": "health-warm-boot.json",
+          "sha256": "a29bf8f6d4d71388a5aa183fdec91b98058c7a269047c611b19085563d02dc9c"
+        },
+        {
+          "name": "health-warm-complementary@-1900,7,5746-before.json",
+          "sha256": "1db9f793b2b09ea6bdef7adef29133f275a962519f28c7e7f2b367dabe537140"
+        },
+        {
+          "name": "health-warm-complementary@-1900,7,5746-after.json",
+          "sha256": "4be67b62c95745282f95a096d8891862b5d17dda9b96d90e90d138bb53649c18"
+        },
+        {
+          "name": "health-warm-complementary@-1891,7,5777-before.json",
+          "sha256": "d5d01b696c911d83ab1fa56bd7c3f770a73b843916459ab02db0896b68f1df93"
+        },
+        {
+          "name": "health-warm-complementary@-1891,7,5777-after.json",
+          "sha256": "b7b1262f744dc39c186864b72694db403dbc4c1c27a6545f9310d09e388607d8"
+        },
+        {
+          "name": "health-warm-front-0.json",
+          "sha256": "f6145ce33db05b8136ef4d909df029606b420e0e9ac11f6c02d21b5bdb13a7a5"
+        },
+        {
+          "name": "health-warm-front-1.json",
+          "sha256": "e7c6d2e9d303d2499d6cfb479ddadbe4d0e158cf0797cc8dd67a44a260d3edcd"
+        },
+        {
+          "name": "health-route-start.json",
+          "sha256": "e081d81525b8ff000b151bfb630020b8ef1679fdc296e860567d47bbf9d4089b"
+        },
+        {
+          "name": "health-room-0.json",
+          "sha256": "144e003d7e82b2882831f5f5b6da8ad807294e594587d02be632702d8b754ab8"
+        },
+        {
+          "name": "health-room-1.json",
+          "sha256": "c0fcf5edfe205bcd428cd372bcc7e7c6eb01cf61a8816f2136f5f71dacae59d3"
+        },
+        {
+          "name": "health-room-2.json",
+          "sha256": "6e82240984ff1740d91be0925174f739bd88bf8db46b127de6c02a1826119749"
+        },
+        {
+          "name": "health-return.json",
+          "sha256": "269702b754012d0a289ef3905a3760547060e13e2ea41113c857ae5dd659e39b"
+        },
+        {
+          "name": "health-warm-return-setup.json",
+          "sha256": "7c2db03fdde03d5dc56d8e3c0ea2b5eb6215e3c6825b2e50d3750f94a47e0a42"
+        },
+        {
+          "name": "health-saved.json",
+          "sha256": "85e13a13b53cd1c262abdcce7dc64d9a5b292e10fbf3ef23abf6926ca831b901"
+        },
+        {
+          "name": "health-cold-boot.json",
+          "sha256": "cd1aec9ce16a734400d5bc34297feeb807d80acd5e2c23960d1491dd34ab3c26"
+        },
+        {
+          "name": "health-cold-complementary@-1900,7,5746-before.json",
+          "sha256": "4ba5c7e8c284586d68c48dc2f5e3b47715026160285432f4f27485640a994b0c"
+        },
+        {
+          "name": "health-cold-complementary@-1900,7,5746-after.json",
+          "sha256": "867f66cd0dca017c41508d80900fe575cd14ac6ae5b8359ab984f5b05a9549c7"
+        },
+        {
+          "name": "health-cold-complementary@-1891,7,5777-before.json",
+          "sha256": "afd08225530b13a20070856a01261bc4ffedb0608356c336bd1ae323f07faf27"
+        },
+        {
+          "name": "health-cold-complementary@-1891,7,5777-after.json",
+          "sha256": "39b0fffad8feda415fda8042e07424b746b5a3fc02bc787a16097bb5e372fe6b"
+        },
+        {
+          "name": "health-cold-front-0.json",
+          "sha256": "381bb1cb8a87eadefafda21264d31a44cb2e9962300efbdad325b7f2756fae36"
+        },
+        {
+          "name": "health-cold-front-1.json",
+          "sha256": "8b7d9d4be2a5d77e25cc3489e9e6249cee6dd457349ebcb7e149913c643cd1e9"
+        },
+        {
+          "name": "health-cold-room-setup.json",
+          "sha256": "f9d95c37281478916493468e8fd9c47db89b3a5118021347bc53f6848746175a"
+        },
+        {
+          "name": "health-cold-room.json",
+          "sha256": "5e83172ac5e258704de22b9399efa3769d65d990c9fa9cfd273b365d4a730bec"
+        },
+        {
+          "name": "cold-custody.json",
+          "sha256": "93f8e44108d7e0672083cf4fbd419132321dee6f4cb74963950244c25032409b"
+        },
+        {
+          "name": "warm-source-exterior-0.png",
+          "sha256": "63a85d703064260777e7eac34696ea6ab8a6c7396722f4b30133b905aa7a6156"
+        },
+        {
+          "name": "warm-source-exterior-1.png",
+          "sha256": "daead425574ea911d79144f3aab8760a99b73388de10d661afe57b55d2605d30"
+        },
+        {
+          "name": "cold-source-exterior-0.png",
+          "sha256": "e032afa74189c733d4331e9232539fcad4c2621ebb5be36834282eade70ae215"
+        },
+        {
+          "name": "cold-source-exterior-1.png",
+          "sha256": "485c1bf6f649dabcf03b7ada71e01cc38b21c96ba687dc350fdcb99d4420e0a4"
+        },
+        {
+          "name": "room-0.png",
+          "sha256": "fa99bb1f1f51618ba57fc1a2c6877ad790b02e9147381716e340c3ea8e67e396"
+        },
+        {
+          "name": "room-1.png",
+          "sha256": "7585b9d3dfc22fce28073a9b5bc088b896f792ab2f54f153e747df2cd3e01ac6"
+        },
+        {
+          "name": "room-2.png",
+          "sha256": "6ae4e59bb0acd22378d718ed6284458e74dc63dd886e9d2956f01c36bcca216e"
+        },
+        {
+          "name": "room-warm-front-0.png",
+          "sha256": "1d5794b8138f8def83cdbc10857c416dab2209e09b8b1342a66340adf5d956b8"
+        },
+        {
+          "name": "room-warm-front-1.png",
+          "sha256": "fb3c602d5acc5e3eaf14dde5525109f15f17950a92579329e98e08f937dbecc8"
+        },
+        {
+          "name": "room-cold-front-0.png",
+          "sha256": "a09c1ab8f3a0f6a3890e7a14f7a9d4bc44b45d8f4a95e210359e9ca0b2291779"
+        },
+        {
+          "name": "room-cold-front-1.png",
+          "sha256": "0ce26524fc175ec96b55d1fd5dd943b2ba1a845d81f7c1a7d7611373fba930c5"
+        },
+        {
+          "name": "room-cold.png",
+          "sha256": "91ef3a5b539e7316923b122be9dae708331ccc327fa2913eadcec2c65bf9c79d"
+        },
+        {
+          "name": "inside.png",
+          "sha256": "6ae4e59bb0acd22378d718ed6284458e74dc63dd886e9d2956f01c36bcca216e"
+        },
+        {
+          "name": "returned.png",
+          "sha256": "726a02e83e6106e3f2c5691d4fa24f6636239ed5f6adb1e4c16756d9d31839aa"
+        },
+        {
+          "name": "settings-save.png",
+          "sha256": "8bfdacacf5aeb0883297337e1754d3ad7a1238c6cd415ea99ec10933c51b1dca"
+        }
+      ]
+    }
+  ],
+  "earliestAuthenticatedCurrentAtlasUtc": "2027-01-01T17:20:09.912Z",
+  "earliestCurrentArtifactSha256": "4f600b1f5e6033d093dce213ecc450f560661e6cdee5c87f5a91b929d41cb375",
+  "timingBasis": "Current first actual source-bound terrain prospect completion mtime (lower bound); older original 3 road refusals and source-only registration separately historical. No deductions.",
+  "nativeReplays": 0,
+  "priorRefusalsPreserved": true,
+  "writerStillRequired": true
+}

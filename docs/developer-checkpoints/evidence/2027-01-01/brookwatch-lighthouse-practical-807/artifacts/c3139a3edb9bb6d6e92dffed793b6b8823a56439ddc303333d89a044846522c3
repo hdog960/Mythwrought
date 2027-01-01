@@ -1,0 +1,453 @@
+{
+  "authority": false,
+  "head": "3326fc5f499a08c7ebdf20a2f1d56a9c02535ebf",
+  "revision": 1917,
+  "pins": [
+    "d246885c0e21772cc81ef2ce7f89bd96132cb03d0310545c26b2205b01e004f2",
+    "e271fa426784f4469b7323d8d0d69b9dd25f708b4a61d2d55ee1a28084ebb60d",
+    "c8c140a458ea604a9cdc9587d25ccda0ab9a5ff2a23ae6c3c996fcc78069ad31",
+    "f5c64270f74b3337329ba97429193c486d6e529de81e6800cd119420e6c5c1ac",
+    "f6178cbccede872e9731375fe7539d242946a79061b1afa09376b0390dc1a77f",
+    "6f8e3889e0016dfba2f6e8efdd7736b259d36734bbf1982fd04717feec6299a1"
+  ],
+  "source": {
+    "id": "r1:lighthouse:temperate:small:001",
+    "version": "6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1",
+    "contract": "761934b92f21206ccd28fef2059f20812f7637dacc7f5a318f80d1647d25eaa9"
+  },
+  "atlasPin": "d60ca287a6ea471d9887ef061649ba53146f6642f37f8d50ba9c974b71e38452",
+  "modulePins": {
+    "src/manual-biomes/mountain-v8-new-world-admission.mjs": "33c2f6a8876c6cb68e40b01553ea4d25e7889741f4ef41e518158cd0d89cebe6",
+    "src/civilization/site-discovery.mjs": "3efc50bd715ce2b6691a5e7c013ab52470518db4eddbb13cffa071ad9e1085e9",
+    "src/civilization/village-plot.mjs": "b8565a388532c9a2e5ba91209829ffa38922910c6c8b235b669a11f4b2c97401",
+    "src/civilization/village-connection.mjs": "298e6d6a6ff4ee860dc6160e613e396f52046b8aa7c461d4622e1d8a75d46260",
+    "src/building-pool/unified/placement.mjs": "7ce2e2292fda0378a7b41e5a7ee38b7afdea91f0eb53d7126c40b0aea3931412",
+    "tools/civilization/prestige-owner-claims.mjs": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f",
+    "src/voxel.mjs": "a6e650f29b7ec2621b774e91286ab85139d519a770020f4252ae38fab2e5b085",
+    "src/physics.mjs": "bdfd703f1aadf19fba9d55c8d5d1082d8d453d09c0f5d8d7dc0f06bf2d1c27e0",
+    "src/world-height-stream.mjs": "68709ebe1ac283f2eca0bf9a7524cbdbcc9203fb6a6c77feb3c1c0c18c62221b",
+    "tools/civilization/approved-visitor-lodges.mjs": "0f0574cf0789fce2154ce9358728e4d7f4f4d598dbd715fe5e082aed4f678684",
+    "src/civilization/ordinary-single-shop-health.mjs": "861c3fa4bfbe1ccf02c30e726b49aeb754c506b96b55a1da59773345f0886cd7",
+    "src/civilization/fitted-bearing-runtime.mjs": "6f7fb5969dc4571ac1f744e3f130724dcd1f28505c29443e33dcc2690360897f"
+  },
+  "side": "A",
+  "windows": [
+    {
+      "file": "q1717-queue.json",
+      "filePin": "4c389c7061ef0369807c1732ff74b26134f78740b440440935d2cdb66c2ef0fb",
+      "owner": "r2:pet-shop:temperate:small:02",
+      "site": "civ:surface-v1:841327:6:-5",
+      "seed": 841327,
+      "region": [
+        6,
+        -5
+      ],
+      "origin": [
+        4953,
+        7,
+        -3493
+      ],
+      "classification": "village",
+      "biome": "temperate",
+      "dimensions": [
+        48,
+        8,
+        45
+      ],
+      "setbackXZ": [
+        4952,
+        -3494,
+        5001,
+        -3448
+      ],
+      "terrain": [
+        3,
+        6
+      ],
+      "maxDepth": 3,
+      "rise": 3,
+      "foundationCells": 788,
+      "road": [
+        [
+          [
+            4971,
+            5,
+            -3498
+          ],
+          [
+            4972,
+            5,
+            -3498
+          ],
+          [
+            4973,
+            5,
+            -3498
+          ],
+          [
+            4974,
+            5,
+            -3498
+          ],
+          [
+            4975,
+            5,
+            -3498
+          ],
+          [
+            4976,
+            6,
+            -3498
+          ],
+          [
+            4977,
+            6,
+            -3498
+          ],
+          [
+            4978,
+            6,
+            -3498
+          ],
+          [
+            4979,
+            7,
+            -3498
+          ],
+          [
+            4980,
+            7,
+            -3498
+          ],
+          [
+            4981,
+            7,
+            -3498
+          ],
+          [
+            4982,
+            7,
+            -3498
+          ],
+          [
+            4983,
+            7,
+            -3498
+          ],
+          [
+            4984,
+            7,
+            -3498
+          ]
+        ],
+        [
+          [
+            4976,
+            6,
+            -3497
+          ],
+          [
+            4976,
+            6,
+            -3498
+          ],
+          [
+            4977,
+            6,
+            -3498
+          ]
+        ],
+        [
+          [
+            4977,
+            6,
+            -3497
+          ],
+          [
+            4977,
+            6,
+            -3498
+          ],
+          [
+            4978,
+            6,
+            -3498
+          ]
+        ]
+      ],
+      "lanes": [
+        {
+          "at": [
+            4976,
+            9,
+            -3490
+          ],
+          "facing": "north",
+          "route": [
+            [
+              4976,
+              8,
+              -3491
+            ],
+            [
+              4976,
+              7,
+              -3492
+            ],
+            [
+              4976,
+              6,
+              -3493
+            ],
+            [
+              4976,
+              6,
+              -3494
+            ],
+            [
+              4976,
+              6,
+              -3495
+            ],
+            [
+              4976,
+              6,
+              -3496
+            ],
+            [
+              4976,
+              6,
+              -3497
+            ]
+          ],
+          "fill": [
+            {
+              "x": 4976,
+              "z": -3491,
+              "fromY": 6,
+              "toYExclusive": 8
+            },
+            {
+              "x": 4976,
+              "z": -3492,
+              "fromY": 6,
+              "toYExclusive": 7
+            }
+          ]
+        },
+        {
+          "at": [
+            4977,
+            9,
+            -3490
+          ],
+          "facing": "north",
+          "route": [
+            [
+              4977,
+              8,
+              -3491
+            ],
+            [
+              4977,
+              7,
+              -3492
+            ],
+            [
+              4977,
+              6,
+              -3493
+            ],
+            [
+              4977,
+              6,
+              -3494
+            ],
+            [
+              4977,
+              6,
+              -3495
+            ],
+            [
+              4977,
+              6,
+              -3496
+            ],
+            [
+              4977,
+              6,
+              -3497
+            ]
+          ],
+          "fill": [
+            {
+              "x": 4977,
+              "z": -3491,
+              "fromY": 6,
+              "toYExclusive": 8
+            },
+            {
+              "x": 4977,
+              "z": -3492,
+              "fromY": 6,
+              "toYExclusive": 7
+            }
+          ]
+        }
+      ],
+      "placementMode": "flat",
+      "priorPhysicalProof": {
+        "key": "mossfin",
+        "occupation": "shopkeeper",
+        "item": "artifice:material:livestock-feed",
+        "doors": 10
+      },
+      "sourcePin": "9f3e1a5852fc1668dfdb028f6f377a1e8afe84a79d9804d31fcad55a4971341f",
+      "contractPin": "1d9926155982a83133506d5400873f3405aa83594c036324f727edf958d0d038"
+    }
+  ],
+  "checks": [
+    {
+      "seed": 841327,
+      "region": [
+        6,
+        -5
+      ],
+      "origin": [
+        4956,
+        7,
+        -3487
+      ],
+      "roadAttempts": [
+        {
+          "startPoint": [
+            4962,
+            7,
+            -3491
+          ],
+          "x": 4962,
+          "z": -3495,
+          "ok": true
+        },
+        {
+          "startPoint": [
+            4973,
+            6,
+            -3483
+          ],
+          "end": [
+            4962,
+            4,
+            -3495
+          ],
+          "shared": true,
+          "ok": false
+        }
+      ],
+      "reason": "Actual new NORTH dual ordinary terrain road preflight refused"
+    },
+    {
+      "seed": 841327,
+      "region": [
+        6,
+        -5
+      ],
+      "origin": [
+        4954,
+        7,
+        -3487
+      ],
+      "roadAttempts": [
+        {
+          "startPoint": [
+            4960,
+            7,
+            -3491
+          ],
+          "x": 4960,
+          "z": -3495,
+          "ok": true
+        },
+        {
+          "startPoint": [
+            4971,
+            6,
+            -3483
+          ],
+          "end": [
+            4960,
+            4,
+            -3495
+          ],
+          "shared": true,
+          "ok": false
+        }
+      ],
+      "reason": "Actual new NORTH dual ordinary terrain road preflight refused"
+    },
+    {
+      "seed": 841327,
+      "region": [
+        6,
+        -5
+      ],
+      "origin": [
+        4958,
+        7,
+        -3493
+      ],
+      "roadAttempts": [
+        {
+          "startPoint": [
+            4964,
+            6,
+            -3497
+          ],
+          "x": 4964,
+          "z": -3501,
+          "ok": false
+        },
+        {
+          "startPoint": [
+            4964,
+            6,
+            -3497
+          ],
+          "x": 4968,
+          "z": -3497,
+          "ok": true
+        },
+        {
+          "startPoint": [
+            4975,
+            7,
+            -3489
+          ],
+          "end": [
+            4968,
+            5,
+            -3497
+          ],
+          "shared": true,
+          "ok": false
+        }
+      ],
+      "reason": "Actual new NORTH dual ordinary terrain road preflight refused"
+    },
+    {
+      "seed": 841327,
+      "region": [
+        6,
+        -5
+      ],
+      "stockResult": null
+    }
+  ],
+  "approved": [],
+  "lots": 3,
+  "terrainRoadSiteReady": false,
+  "candidateOnly": true,
+  "noNativeOrRoleOrSave": true,
+  "worldAndStorageUnchanged": true,
+  "wallSeconds": 11.382912900000001
+}

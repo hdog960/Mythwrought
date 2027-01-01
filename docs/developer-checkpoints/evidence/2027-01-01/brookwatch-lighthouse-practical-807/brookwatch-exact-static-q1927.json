@@ -1,0 +1,227 @@
+{
+  "authority": false,
+  "head": "d522924b934d343a0e8beb95521ecbe9c2a6704d",
+  "revision": 1927,
+  "pins": [
+    "c91d9dc18b84cc5dbd94230243a59cb875f14f708c6771fa132c40b8237c9d5b",
+    "c4fe2881ded45a168b9d1af08d5b4405a8d255759dd4ae7e343382bdff3f1585",
+    "c54bcefb2704417b2158e2d863ed848b26c1eacf2529e3a56683ad263017d290",
+    "93b2d6defd93b8a8f78de0542733d10eb85188ae41efa15eed878b0765aabd2d",
+    "46e51460169ebfbffa62b8b978664501c2a4efca2533301f27f6efe46e80b8a0",
+    "b23fdcaebbf307cf169d9621a5385f9a78c374700d91f7c098e0ddbd5a73f900"
+  ],
+  "source": "r1:lighthouse:temperate:small:001",
+  "version": "6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1",
+  "contract": "761934b92f21206ccd28fef2059f20812f7637dacc7f5a318f80d1647d25eaa9",
+  "rows": 1954,
+  "roof": 495,
+  "role": "passive-public-access",
+  "roleEvidenceSha256": "dfaeed1ab36a0466087e52913b4eff20ba56c02abfa73271e8d2a153ba91bb74",
+  "sourceProofSha256": "922e8dafd99d485a4e78efd8a0db4b2611d2a0e7b12024f370f260361de1bfb0",
+  "profileSha256": "0e091b6e1ada2743e52514ceeb014531ca192be6359967e6631440082bb93641",
+  "priorVillagePlotSha256": "157cd4a13b9e600ad253d6a152159d75331f0a2eeed009dc008c21aad11bd519",
+  "proposalSha256": "fb88ec039b438a0e0ee112c37f30bb0b77dd7eb559421a4d34ad6723aa4d74bb",
+  "positiveProfiles": 2,
+  "windwardUnchanged": true,
+  "negativeSourceTests": [
+    "foreign-source",
+    "wrong-orientation",
+    "wrong-contract",
+    "wrong-role",
+    "unapproved-portal",
+    "authored-block-in-corridor",
+    "authored-foundation-in-corridor",
+    "authored-overhang-at-any-height",
+    "role-entrance-mismatch",
+    "wrong-source-contract-identity"
+  ],
+  "negativeRuntimeProfiles": 5,
+  "priorOriginalRoadFailures": [
+    {
+      "origin": [
+        4956,
+        7,
+        -3487
+      ],
+      "reason": "Actual new NORTH dual ordinary terrain road preflight refused",
+      "roadAttempts": [
+        {
+          "startPoint": [
+            4962,
+            7,
+            -3491
+          ],
+          "x": 4962,
+          "z": -3495,
+          "ok": true
+        },
+        {
+          "startPoint": [
+            4973,
+            6,
+            -3483
+          ],
+          "end": [
+            4962,
+            4,
+            -3495
+          ],
+          "shared": true,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "origin": [
+        4954,
+        7,
+        -3487
+      ],
+      "reason": "Actual new NORTH dual ordinary terrain road preflight refused",
+      "roadAttempts": [
+        {
+          "startPoint": [
+            4960,
+            7,
+            -3491
+          ],
+          "x": 4960,
+          "z": -3495,
+          "ok": true
+        },
+        {
+          "startPoint": [
+            4971,
+            6,
+            -3483
+          ],
+          "end": [
+            4960,
+            4,
+            -3495
+          ],
+          "shared": true,
+          "ok": false
+        }
+      ]
+    },
+    {
+      "origin": [
+        4958,
+        7,
+        -3493
+      ],
+      "reason": "Actual new NORTH dual ordinary terrain road preflight refused",
+      "roadAttempts": [
+        {
+          "startPoint": [
+            4964,
+            6,
+            -3497
+          ],
+          "x": 4964,
+          "z": -3501,
+          "ok": false
+        },
+        {
+          "startPoint": [
+            4964,
+            6,
+            -3497
+          ],
+          "x": 4968,
+          "z": -3497,
+          "ok": true
+        },
+        {
+          "startPoint": [
+            4975,
+            7,
+            -3489
+          ],
+          "end": [
+            4968,
+            5,
+            -3497
+          ],
+          "shared": true,
+          "ok": false
+        }
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "seed": 841327,
+      "region": [
+        6,
+        -5
+      ],
+      "site": "civ:surface-v1:841327:6:-5",
+      "indexedOrigin": [
+        4953,
+        7,
+        -3493
+      ],
+      "bounds": [
+        4952,
+        -3494,
+        5001,
+        -3448
+      ],
+      "outerRise": 3,
+      "localRiseLimit": 4,
+      "windowSha": "4c389c7061ef0369807c1732ff74b26134f78740b440440935d2cdb66c2ef0fb",
+      "sourceFootprintMustBeActual": true
+    },
+    {
+      "seed": 602213,
+      "region": [
+        -3,
+        7
+      ],
+      "site": "civ:surface-v1:602213:-3:7",
+      "indexedOrigin": [
+        -1941,
+        6,
+        5740
+      ],
+      "bounds": [
+        -1942,
+        5739,
+        -1889,
+        5791
+      ],
+      "outerRise": 5,
+      "localRiseLimit": 4,
+      "windowSha": "88b4eba96d7f32f29cd24fa8e0235c21128e48bc309cb874c6d61391d5c1a491",
+      "sourceFootprintMustBeActual": true
+    },
+    {
+      "seed": 657091,
+      "region": [
+        1,
+        5
+      ],
+      "site": "civ:surface-v1:657091:1:5",
+      "indexedOrigin": [
+        1106,
+        6,
+        4132
+      ],
+      "bounds": [
+        1105,
+        4131,
+        1158,
+        4183
+      ],
+      "outerRise": 6,
+      "localRiseLimit": 4,
+      "windowSha": "88b4eba96d7f32f29cd24fa8e0235c21128e48bc309cb874c6d61391d5c1a491",
+      "sourceFootprintMustBeActual": true
+    }
+  ],
+  "noActualTerrainYet": true,
+  "noNative": true,
+  "ready": false
+}
