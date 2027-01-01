@@ -1,0 +1,51 @@
+{
+  "authority": false,
+  "stageMaterialized": true,
+  "stageCorrected": "D:/MW-CIV-GrandOak-Root-Private-q1891/Grand-Oak-B-hardware-stage/",
+  "runnerPath": "tests/civ-finance-clerk-browser.mjs",
+  "runnerSha256": "e070007ac5ed23a701506459d979cbf6708f15dbc02bb7880b72b924369d3de6",
+  "configPath": "D:/MW-CIV-GrandOak-Root-Private-q1891/root-live-B-hardware/dispatch-local.json",
+  "configFileSha256": "0a8f513940cca2a926ece5fbcf9b0f4dd5e2beb5f8406b28ff240ae034b6f3b7",
+  "configSha256": "fa8da91e3eba930dc04d2565110ddb4537c15a04de20729093b485a6602f39ba",
+  "profileRoot": "D:/MW-GO-HB",
+  "dispatchPurpose": "catalog-second-site",
+  "bindingPath": "D:/MW-CIV-GrandOak-Root-Private-q1891/root-live-B-hardware/target-binding.json",
+  "bindingSha256": "ef8964432c9916ae34386e67ad4f3568b89d537ad5a46f0413d0b25601725ad9",
+  "args": [
+    "--native-report",
+    "D:\\MW-CIV-GrandOak-Root-Private-q1891\\root-live-B-hardware\\native-report.json",
+    "d1893b8e818eca1921fd0c7b7f06ab50fd8205ee61e01687d1a4864fcb492c6c"
+  ],
+  "manifestSha256": "fd754ea3d23443f466194dccd26e50e99c216b60d44262b9ef0bfb2a3c3e09b9",
+  "ticketFamily": "business1-two-town-banks-practical-v1",
+  "requiresCommittedActualAJobReady": true,
+  "priorFailedReportSha256": [
+    "7b9ad6f8df7bef6db3f7cfa0748c2a7e3943d103d6d32230a578f9eff2154bc2",
+    "50356ff22ccab98fddca3a3e75cd5384b78b8024147507b1d3af329528622abb",
+    "c22e5b49c52fdee53b60e1c4cef311de870c2e866d3aeb5ebf1c7b3514867fb4",
+    "a19fbaedc855dec47621eef928864b08aa7460362902a054461966ce57be4e97"
+  ],
+  "planSha256": "03e8c9a7327a1a4b2aa0564e8a5e094227b327ca6d9ecd5dfb87abbe2cb2659b",
+  "ownerColumns": 1567,
+  "sourceOwners": 23,
+  "overlayPins": {
+    "tools/civilization/b1-adaptive-actual-union.mjs": "5600c0f9a9e94377cc203e4fee03d1976f7e885476184fc959eb73d46f97d639",
+    "tools/civilization/b1-adaptive-capture.mjs": "9ad2363e9078c368df54f8014bcc2107115c315f10bb0bcfda825716baa62fbf",
+    "tools/civilization/b1-pins.mjs": "bb4e0a09f2665499d733cc043c9a1de823a7351dccb40fa93c5a7e71c2035cad",
+    "tools/civilization/b1-plan.mjs": "c01326e1c2942cf5221216abb5ff23277feb61d785f302b3b617dcfa0c4f005a",
+    "tools/civilization/b1-review.mjs": "1f28015a16f71c1ea4ef42d6497bbf4d2e828cb3f4277dc51f77e8556528c261",
+    "tests/helpers/b1-finance-union.mjs": "f7ebf45d4d9acb2f11e9640f406725e7bf4f397f9054e1efb2070daeecd02f8b",
+    "tools/civilization/b1-adaptive-convergence.mjs": "9a735343d8446f17eeadd6e703bca1b0eca4d2d889aa4343f1498d54288ce7bd"
+  },
+  "closurePin": "2e9c17edcd15716c17a21444db17107320cdafcbe3d3ec9bcb193f2808968354",
+  "closurePath": "D:/MW-CIV-GrandOak-Root-Private-q1891/root-live-B-hardware/runner-closure.json",
+  "stageAssets": 2417,
+  "bankNativeReplayed": false,
+  "convergenceRegressionPath": "D:/MW-CIV-GrandOak-Root-Private-q1891/root-live-B-hardware/convergence-regression.json",
+  "convergenceRegressionSha256": "e1322967192f6bb30bb786526189f4435cc7f4b0d57b8ac282f3be02698a0727",
+  "isolatedCopy": true,
+  "priorStageUnchanged": true,
+  "hardwareOnly": true,
+  "priorWorkingCoppervaultSha256": "df2fbe46a949a8b529bd5ed31520b1f3e75805ae1b29d1a38885a9e0293013e7",
+  "originalRunnerSha256": "b57307b5e999b96f89353585f96fd432b87fd91e4c5e08d893ee0b2943499cea"
+}

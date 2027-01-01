@@ -1,0 +1,128 @@
+{
+  "diagnosticOnly": true,
+  "authority": false,
+  "results": [
+    {
+      "label": "broad-1",
+      "allRecordedEarlyFramesRejected": true,
+      "facts": [
+        {
+          "frame": 71,
+          "sourceReady": 1,
+          "globalPending": 20,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 73,
+          "sourceReady": 1,
+          "globalPending": 20,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 74,
+          "sourceReady": 1,
+          "globalPending": 19,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 76,
+          "sourceReady": 1,
+          "globalPending": 19,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 88,
+          "sourceReady": 3,
+          "globalPending": 15,
+          "reason": "still-converging"
+        }
+      ]
+    },
+    {
+      "label": "broad-2",
+      "allRecordedEarlyFramesRejected": true,
+      "facts": [
+        {
+          "frame": 92,
+          "sourceReady": 1,
+          "globalPending": 23,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 95,
+          "sourceReady": 1,
+          "globalPending": 22,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 98,
+          "sourceReady": 1,
+          "globalPending": 21,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 100,
+          "sourceReady": 1,
+          "globalPending": 21,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 112,
+          "sourceReady": 3,
+          "globalPending": 17,
+          "reason": "still-converging"
+        }
+      ]
+    },
+    {
+      "label": "broad-3",
+      "allRecordedEarlyFramesRejected": true,
+      "facts": [
+        {
+          "frame": 125,
+          "sourceReady": 1,
+          "globalPending": 20,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 127,
+          "sourceReady": 1,
+          "globalPending": 20,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 128,
+          "sourceReady": 1,
+          "globalPending": 19,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 130,
+          "sourceReady": 1,
+          "globalPending": 19,
+          "reason": "still-converging"
+        },
+        {
+          "frame": 142,
+          "sourceReady": 3,
+          "globalPending": 15,
+          "reason": "still-converging"
+        }
+      ]
+    }
+  ],
+  "syntheticSchedulerControls": "PASS",
+  "noActualOrCanonicalCredit": true,
+  "sourcePlanSha256": "03e8c9a7327a1a4b2aa0564e8a5e094227b327ca6d9ecd5dfb87abbe2cb2659b",
+  "testRunnerSha256": "15993e71b00a2a734c1505b700040f5e679d93407083968e98b89fd69b5e620a",
+  "correctionPins": {
+    "b1-adaptive-actual-union.mjs": "5600c0f9a9e94377cc203e4fee03d1976f7e885476184fc959eb73d46f97d639",
+    "b1-adaptive-capture.mjs": "9ad2363e9078c368df54f8014bcc2107115c315f10bb0bcfda825716baa62fbf",
+    "b1-adaptive-convergence.mjs": "9a735343d8446f17eeadd6e703bca1b0eca4d2d889aa4343f1498d54288ce7bd"
+  },
+  "previousThreeFailurePins": [
+    "7b9ad6f8df7bef6db3f7cfa0748c2a7e3943d103d6d32230a578f9eff2154bc2",
+    "50356ff22ccab98fddca3a3e75cd5384b78b8024147507b1d3af329528622abb",
+    "c22e5b49c52fdee53b60e1c4cef311de870c2e866d3aeb5ebf1c7b3514867fb4"
+  ]
+}
