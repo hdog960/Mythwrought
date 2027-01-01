@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-needlepeak-fitted-practical-795';
-const ASSET_RELEASE='20261231-alpha-needlepeak-fitted-practical-795';
+const CACHE_NAME=CACHE_PREFIX+'20261231-alpha-stoneleaf-fitted-practical-796';
+const ASSET_RELEASE='20261231-alpha-stoneleaf-fitted-practical-796';
 const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/7e245589db6538f2687554b9d431eb32e42ae7ef1c0e8fbcd9e5079ecd64e02b.json.gz",
   "./assets/civilization/ordinary-desert-production/services/7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b.json.gz",
@@ -1165,6 +1165,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/original-shop-wares.mjs",
   "./src/civilization/original-arcane-retail.mjs",
   "./src/civilization/original-general-store.mjs",
+  "./src/civilization/bookshop-source-proposals.mjs",
   "./src/civilization/ordinary-single-shop-health.mjs",
   "./src/civilization/original-pet-shops.mjs",
   "./src/civilization/paired-reviewed-store-street.mjs",
@@ -1280,6 +1281,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/desert-shop-lineage.mjs",
   "./assets/civilization/alpha-1515-scope.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/57241157f851bad17817666aea9a791c1a4d451b7268c1213d795e559e606abf.json.gz",
   "./assets/civilization/ordinary-desert-production/services/07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6.json.gz",
   "./assets/civilization/ordinary-desert-production/services/6ccbb17bb0381da85314fc2dd7c01f63d20c2ec1c938817260be0d3603bbf246.json.gz",
   "./assets/civilization/ordinary-desert-production/services/db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41.json.gz",

@@ -1,3 +1,4 @@
+import { proposedBookshops } from './bookshop-source-proposals.mjs';
 import { petShopWares } from './original-pet-shops.mjs';
 import { arcaneWares } from './original-arcane-retail.mjs';
 import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
@@ -128,6 +129,19 @@ export const villageBakeryWares = Object.freeze(villageBakeries.map(({ canonical
   Object.freeze({ canonicalId, policy: stockPolicyRevision, item: bread, capacity: 8, recurringLot: true })));
 
 // Each original shop or stall owns its workday stock. Both bookshops have travel shelves.
+// Only the exact independently qualified Stoneleaf bookseller may use this mapping. No default edition.
+const travelVolumes = Object.freeze({
+  'mountain': Object.freeze({ id: 'artifice:material:mountain-pass-travel-volume', name: 'Mountain Pass Travel Volume', stackMax: 16 }),
+});
+const regionalBookshopWares = proposedBookshops.map(source => {
+  const { canonicalId, biome, key, stockPolicyRevision: policy } = source;
+  const item = travelVolumes[biome];
+  if (!item || source.itemId !== item.id || !canonicalId.startsWith('r2:bookshop:' + biome + ':') ||
+      source.category !== 'bookshop' || source.occupation !== 'bookseller' || source.dailyTopUp !== false ||
+      policy !== 'adventure:ad6:' + key + '-workday-v1') throw Error('Unbound regional bookshop ware');
+  return Object.freeze({ canonicalId, policy, item, capacity: 8 });
+});
+
 export const originalShopWares = Object.freeze([
   Object.freeze({ canonicalId: 'r2:bookshop:desert:large:04', policy: 'adventure:ad6:sunchalk-workday-v1',
     item: desertTravelVolume, capacity: 8 }),
@@ -163,4 +177,5 @@ export const originalShopWares = Object.freeze([
   ...arcaneWares,
   ...petShopWares,
   ...villageBakeryWares,
+  ...regionalBookshopWares,
 ]);

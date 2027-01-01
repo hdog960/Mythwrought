@@ -1,3 +1,4 @@
+import {proposedBookshops,prepareBookshopRole} from './bookshop-source-proposals.mjs';
 import {petShopSources} from './original-pet-shops.mjs';
 import {readTradeShopFixtures} from './original-trade-shop-fixtures.mjs';
 import { getCivicInterior } from '../block-packs/pack-5/civic-interiors.mjs';
@@ -80,7 +81,7 @@ const historicalGeneralStoreSources=Object.freeze([
 // Only these two frozen, previously verified Town clothiers have this receiving lane.
 const exactTownTailorPins=[["r2:tailor:snow:large:02","b4451cfa2ccaaee37b9835bfd9c8d215341c7fa2cd3c8ec03c010ed73baf8ea1","92ab0b5d1248d78007c49e42e5d41f24033272402c076abc843f339e51cb6337"],["r2:tailor:enchanted-forest:large:01","4069c2fbd7b5528b4a449a63a88d0b2457513fbb48d66a45e3f5b3c0d6648500","734a4794b0e5a3057b79bf1d550c89dcabe3b0ec477d257cce468cf75620240f"]];
 const fittedTradeRolePins=Object.freeze([{"id":"r2:tailor:mountain:small:01","old":"dcbe30231bd5896946e2e87170c20a3577485305070de1576d962f87153810e6","oldContract":"092b52b884534ff42e5e7ed1007c24b13604a433539846d0e87e126ad9475571","sourceVersion":"07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6","placementSha256":"a49f1ff52b1aed3c220fe3e2f034a22bad413a6be1658cc434c610f04339bda6"},{"id":"r2:butcher:enchanted-forest:large:02","old":"a9f527775f7595ca95b1f9aa1e5d91615aac0857106f2b072d6dc95e88618f7e","oldContract":"ab3d27dc647ba4267114cff0883314006d8c9ccee5a8a391cbca76c730578418","sourceVersion":"3d34caae8cdf5c160d838194ed1468086f9a2f377060228220eb46e3906e738a","placementSha256":"4aacaf5f747b232d920a1488d42bbbb9382a40b2a9934a23089701b8e63c5f8a"}]);
-export const generalStoreSources=Object.freeze([...historicalGeneralStoreSources,...fittedTradeRolePins.map(p=>{const row=historicalGeneralStoreSources.find(r=>r.canonicalId===p.id&&r.sourceVersion===p.old&&r.placementSha256===p.oldContract);if(!row||row.paired||row.payloadSha256!==undefined)throw Error('Wrong exact fitted trade predecessor role');return Object.freeze({...row,sourceVersion:p.sourceVersion,placementSha256:p.placementSha256,priorRoleCredit:false,priorPlacementCredit:false});})]);
+export const generalStoreSources=Object.freeze([...historicalGeneralStoreSources,...fittedTradeRolePins.map(p=>{const row=historicalGeneralStoreSources.find(r=>r.canonicalId===p.id&&r.sourceVersion===p.old&&r.placementSha256===p.oldContract);if(!row||row.paired||row.payloadSha256!==undefined)throw Error('Wrong exact fitted trade predecessor role');return Object.freeze({...row,sourceVersion:p.sourceVersion,placementSha256:p.placementSha256,priorRoleCredit:false,priorPlacementCredit:false});}),...proposedBookshops]);
 export function registeredTownTailorSource(subject){
  const exact=exactTownTailorPins.find(([id,version])=>id===subject?.canonicalId&&version===subject?.sourceVersion);if(!exact)return null;
  return generalStoreSources.find(s=>s.canonicalId===exact[0]&&s.sourceVersion===exact[1]&&s.placementSha256===exact[2]&&s.category==='tailor'&&s.size==='large'&&s.settlement==='town')??null;
@@ -106,6 +107,12 @@ export async function prepareReviewedGeneralStore(blueprint,sourceVersion){
  const floors=[].concat(source.floorSymbol),clear=p=>floors.includes(cells.get(atKey([p[0],p[1]-1,p[2]]))?.material)&&
   !cells.has(atKey(p))&&!cells.has(atKey([p[0],p[1]+1,p[2]]));
  if(!source.route.every(clear)||!clear(source.publicCell)||source.route.slice(1).some((p,i)=>p.reduce((a,n,j)=>a+Math.abs(n-source.route[i][j]),0)!==1))return null;
+ if(proposedBookshops.includes(source)){
+  const result=await prepareBookshopRole(source,blueprint,resolveManualFivePackAsset);
+  if(!result)return null;
+  prepared.set(blueprint,{sourceVersion,serialized,result:structuredClone(result)});
+  return structuredClone(result);
+ }
  if(source.exactSundriedFittedRole){
   if(source.canonicalId!=='r2:potion-shop:desert:small:01'||sourceVersion!=='4fd75b85e1a394425dc1c17df37498afe569366025da4ecf012a513666084f4e'||source.placementSha256!=='4e02fc1c0067b42feb8ab671b34c60f35786c2b38e35d5152adbb58a60127d96'||blueprint.voxels.length!==1270||blueprint.localBearings?.source!=='985e283774d3a9896b529fdec4d320689d1c75c615a5717083fbc1e67e0f58c6'||source.customerCourse.some((p,i)=>!clear(p)||i&&p.reduce((n,x,k)=>n+Math.abs(x-source.customerCourse[i-1][k]),0)!==1)||atKey(source.customerCourse[0])!=='8,2,0'||atKey(source.customerCourse.at(-1))!==atKey(source.publicCell))return null;
   const choices=blueprint.localBearings.scout4Choices,work=choices.filter(c=>['pack5:086','pack5:087','pack5:089'].includes(c.asset)),lamp=choices.find(c=>c.asset==='pack4:035'),crate=cells.get('13,2,13'),floor=blueprint.voxels.filter(v=>v.material==='pack5:081');
@@ -332,7 +339,7 @@ export async function reviewedGeneralStorePlacement(blueprint,sourceVersion,stoc
  const source=generalStoreSources.find(s=>s.canonicalId===blueprint?.id&&s.sourceVersion===sourceVersion);
  if(!source||!readPreparedGeneralStore(blueprint,sourceVersion))return null;
  const sha=async x=>digest(JSON.stringify(x));
- if(!source.paired)return await sha(stock)===source.placementSha256?stock:null;
+ if(!source.paired||proposedBookshops.includes(source))return await sha(stock)===source.placementSha256?stock:null;
  if(await sha(stock)!==source.originalPlacementSha256||typeof createPlacementContract!=='function')return null;
  const fixed=createPlacementContract({...stock,entrances:source.paired.entrances});return await sha(fixed)===source.placementSha256?fixed:null;
 }

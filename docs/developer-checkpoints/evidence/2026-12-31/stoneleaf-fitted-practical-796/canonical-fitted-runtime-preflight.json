@@ -1,0 +1,37 @@
+{
+  "authority": false,
+  "actualLaunched": false,
+  "stage": "D:/MW-CIV-Stoneleaf-Fitted-Private-q1899/stage/",
+  "head": "108e50efdf2e931956d5b27c4262fec83c4932b4",
+  "manifestSha256": "85999e2c09efefc283e7a575a72ee48ee94bcffeaaeaf7bf31c0949384edba69",
+  "release": "20270101-alpha-stoneleaf-fitted-q1899",
+  "version": "20270101-v1899901",
+  "oldManifestSha256": "539911a7a0b985cf0023ae1ebd45491ff29fd384e68d0f27d615deec637bc51b",
+  "changed": [
+    "./src/civilization/fitted-bearing-runtime.mjs",
+    "./src/civilization/authenticated-fitted-pack5-restore.mjs",
+    "./",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./src/pack5-integration/construction-layer.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js"
+  ],
+  "patch": [
+    [
+      "src/civilization/authenticated-fitted-pack5-restore.mjs",
+      "88f41288a2a9e96008726d8fbb8a81300a39bfda67a8c000949af59f53ff3565"
+    ],
+    [
+      "src/civilization/fitted-bearing-runtime.mjs",
+      "0536db9879997122f78211b17eefc70d20efadad27f68c2939a3c79af2da43a1"
+    ],
+    [
+      "src/pack5-integration/construction-layer.mjs",
+      "41a030896ba98c8d25ec6e4ec109f8bdd48d23936e208f8d4e4989e2bde666b9"
+    ]
+  ],
+  "assetCount": 2419,
+  "noSourceOrPlacementMutation": true,
+  "noBudgetChange": true
+}
