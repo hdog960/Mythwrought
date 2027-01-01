@@ -2,43 +2,45 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 807,
+  "priorProductionVersions": 808,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r3a:mining-workshop:enchanted-forest:small:1",
-      "sourceVersion": "015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead",
+      "canonicalId": "r1:lighthouse:enchanted-forest:small:001",
+      "sourceVersion": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
       "source": {
-        "path": "docs/developer-checkpoints/evidence/2027-01-01/lucentore-structural-bearing-source-only/successor-source.json",
-        "blob": "eae9f68d947e5aa22d5f35e20a3587697b5f5965"
+        "path": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-lighthouse3-source-only/r1_lighthouse_enchanted-forest_small_001/successor-source.json",
+        "blob": "d65367bca545b7edf7d40b3497423257cab27ea4"
       },
-      "role": "mining-workshop",
+      "role": "passive-public-access",
       "classes": [
         "village"
       ],
       "turns": 0,
       "biome": "enchanted-forest",
-      "prefabDependenciesSha256": "9243a5c90ffd72384aeb5927873247902e4b5d9c5cfa473631ffb0649727dfdc",
-      "placementContractSha256": "096d0f4bd44b5ed587f0d36d6bf027321cf10f4afcedce6b832d3c4447ac1458",
-      "native": "sha256:9243a5c90ffd72384aeb5927873247902e4b5d9c5cfa473631ffb0649727dfdc#r3a:mining-workshop:enchanted-forest:small:1",
-      "originalVisual": "sha256:9243a5c90ffd72384aeb5927873247902e4b5d9c5cfa473631ffb0649727dfdc#r3a:mining-workshop:enchanted-forest:small:1",
-      "functional": "sha256:162831a2ed2b985e2bf2cf84562af0cf70d728a8da67aba2250f92b7d9f77e27#r3a:mining-workshop:enchanted-forest:small:1",
-      "placementReceipt": "sha256:c21b5c97477f6f9e054e5da33edb9443de693dc12bc3e06c1c4c0d2d19fdcffa#r3a:mining-workshop:enchanted-forest:small:1",
-      "prefabQualificationReceiptSha256": "9d63697b31aad22e1af2a34b6d8fe074ec9937364ec9bb25df6c521d35ea3a6d",
+      "prefabDependenciesSha256": "27879b4d0eddc56a0dc42a5eadae6962e50b179d8d3f9e31626802265b22d162",
+      "placementContractSha256": "387ba0a8a9659ea148a8e890acd4a9164c3932d11fd726c450c5651017e8df1d",
+      "native": "sha256:27879b4d0eddc56a0dc42a5eadae6962e50b179d8d3f9e31626802265b22d162#r1:lighthouse:enchanted-forest:small:001",
+      "originalVisual": "sha256:27879b4d0eddc56a0dc42a5eadae6962e50b179d8d3f9e31626802265b22d162#r1:lighthouse:enchanted-forest:small:001",
+      "functional": "sha256:62620e2b1e13e9148f560855778d395e3cdbce264938b0c30d8d27851b523a27#r1:lighthouse:enchanted-forest:small:001",
+      "placementReceipt": "sha256:df0b04ba1ca21d3aec7c8bdac49ada26bc7c256b8274329b374bcb107fa7787a#r1:lighthouse:enchanted-forest:small:001",
+      "prefabQualificationReceiptSha256": "5cd80b9614046595a76002f160e01ce66c13952ee48202db5e641c76071abe66",
       "siteQualificationReceiptsSha256": [
-        "c21b5c97477f6f9e054e5da33edb9443de693dc12bc3e06c1c4c0d2d19fdcffa",
-        "ff62132856d0625efd81967a25210fd67eebcb6e183b383f3ded172204400e18"
+        "df0b04ba1ca21d3aec7c8bdac49ada26bc7c256b8274329b374bcb107fa7787a",
+        "518d10ce598b07547d61b6b765ad87e9bb9f9c9f3afcc91d981f4e052e531d5d"
       ],
-      "staffedJobEvidenceSha256": [
-        "162831a2ed2b985e2bf2cf84562af0cf70d728a8da67aba2250f92b7d9f77e27",
-        "767d7e030a2a5820147356f833dfa1446350c04b0f5bba5069b579ca32c43737",
-        "a3a2ea1fe11ee9072514f808b1934ece76267d3c25b03be5f309bfe881ef593d",
-        "5f4cf368e771ba8f30c24bcc42dcd66362393f92e516a10d275c24b712591a49",
-        "78a09fd473042da8938fd0cb5bc6b9d62af7147ae9a2afa0cc5d95afc704b821",
-        "6cc60df7adcd9d39678d76a8630fbcb9469d085115309f769d7ff4a3b5146e5c",
-        "62f77793254640dd5f2c037a94d8ecd2524a2d8fecc031cad6d967932b234e25",
-        "1eac6b1f9274c10fe1e8ad94a56a9c701ab4f61c3c0586c02ad5f73e54f752ce"
-      ]
+      "productionReceivingParity": {
+        "canonicalId": "r1:lighthouse:enchanted-forest:small:001",
+        "sourceVersion": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
+        "classes": [
+          "village"
+        ],
+        "turns": [
+          0
+        ],
+        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "overlaySha256": "eaf6fd02a025ae8e721aee76aa4bdd611cb79a640e5806a5461e121cd8b39797"
+      }
     }
   ]
 }

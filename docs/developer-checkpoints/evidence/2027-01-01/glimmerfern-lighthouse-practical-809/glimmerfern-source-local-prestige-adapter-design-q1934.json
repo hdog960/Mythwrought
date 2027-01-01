@@ -1,0 +1,51 @@
+{
+  "authority": false,
+  "head": "2d8e186e93357f6ba53181e87411f522efb2de89",
+  "revision": 1934,
+  "source": "r1:lighthouse:enchanted-forest:small:001",
+  "version": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
+  "contract": "387ba0a8a9659ea148a8e890acd4a9164c3932d11fd726c450c5651017e8df1d",
+  "refusalReceiptSha256": "0e4914e06e58328490e42e34c3841dd1810923b383a987784c78acaf2bd8fd83",
+  "canonicalDeps": {
+    "tools/civilization/plan-initial-prestige-frontage.mjs": "630e9f9f3e48b5dd1f411fdb10b74128b23230e068535ecfa9091047c2c78400",
+    "src/civilization/settlement-prestige.mjs": "be91f94d929eadd3e59d8552396f39fe514762b0ec44499d1671060e183267b5",
+    "src/civilization/settlement-materializer.mjs": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16",
+    "src/civilization/settlement-hillside.mjs": "146776c1c92bc89655fa8d022906c2476833d1daecf0e5f94139be018da95cf4",
+    "src/civilization/combined-source-local-registry.mjs": "78ec708857a3c9d5e403b0b007acfcc1008f924020a55d33d51d7299e1b6cd28",
+    "src/civilization/manual14-expanded-world.mjs": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b",
+    "src/civilization/combined-settlement-region.mjs": "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13",
+    "src/civilization/road-placement.mjs": "67c5bf7e7e3cfc0b308d754024d30c0521b0479088cdb08d3ad16cdc48e260fb",
+    "src/civilization/placement-stage.mjs": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde",
+    "src/civilization/placement-save-repair.mjs": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16",
+    "src/civilization/prestige-generated-trees.mjs": "e38413fbc4af97e3d79e50fe2dde61033adc1c2aaff1ff9cb9cabde5a18e26db",
+    "src/civilization/prestige-bearing-gap.mjs": "47679a7a35017489b9a95a485aaa9bf5ce54e7bba8c9cd85e2ae40ebcfa00dca"
+  },
+  "proposedFiles": [
+    "src/civilization/settlement-prestige.mjs (new dedicated source-local detached route or sibling)",
+    "src/civilization/settlement-materializer.mjs (new dedicated exact source-local prestige method, shared deferred-road phase only)",
+    "tools/civilization/plan-initial-prestige-frontage.mjs (explicit selection for exact registered source-local; preserve legacy default)"
+  ],
+  "noProductionEditsYet": true,
+  "preserveExistingLegacyStageGuard": true,
+  "preserveExistingStageForWorldDeferredRoadRefusalByDefault": true,
+  "preferredAdapter": "Dedicated scoped source-local prestige detached method retaining exact issued full candidate, not stripping road or secondary candidate; existing expanded owner resolves exact profile and stages all authenticated terrain before paving. Share existing authenticated deferred-road reconstruction with expanded reopened port, never accept proposed rows directly.",
+  "requires": [
+    "Capture exact stock proposal BEFORE invoking legacy receiver on any future authorized ranking: source/contract/site/current six pins/before image/pose/approach/road/tree probes/cave columns, SHA and original stock plan/closure. Previous process threw before writing proposal, cannot reconstruct its coords.",
+    "Re-derive authentic candidate using prepareHillsideReceiver on original unedited world with entire same proposal including deferredRoad; require readHillsideTerrainPlan and hillsideDeferredRoad exact immutable issuer, owner/water/protection and one source-local pristine Village. Preserve complete group/cave/terrain and relation to road.",
+    "Dedicated stageSourceLocalPrestigeForWorld opt-in permit from stock issuer and exact sourceLocalProfile; legacy stage() and ordinary stageForWorld() deferred-road guards unchanged. Require exact source recipe/profile hash and four Manual14 rows, count/permissions/pristine expanded bank, no old source role or owner credit.",
+    "Expanded stage verifies exact seven-bank before/staged, including real construction fence. Match old six bank before by comparing exact six named fields; do not ignore extra fence. Preserve expanded primary+previous and source metadata; detach placement only.",
+    "Reopen fenced expanded placement using existing openManual14ExpandedStore + constructionWorldStorage, stock prepareVillageRoadPlacement/prepareSurveyedRoadPlacement with expanded owner and authentic deferred route, require byte-exact road cell rows, exact staged before, consecutive placement+paving, both navigation directions, no unauthorized edits/protection/water/owner collision. Do not rebuild source through legacy compact owner.",
+    "Independent fenced cold reopen after actual paved pair: verifyMountedHillsideReceiver, exact source2709 physical/full profile/four windows16 sides/54 parts, passive role five fixtures/three rooms routes, actual grounded entrance and broad complementary full owner union. Final installed warm/cold Save/offline remains independent Root-only GL."
+  ],
+  "negativeControls": [
+    "legacy stage and ordinary expanded deferred branch still refuse",
+    "wrong exact source/version/contract/profile/fence/count/recipe",
+    "changed before bank or tree group or cave fill or owner mask",
+    "tree water halo/protected/edited/foreign owner fails unchanged",
+    "different or omitted deferred road/cell rows, no bidirectional route, nonconsecutive bank pairs",
+    "road-only tree/cave edits lost: fail, do not split by deleting deferredRoad",
+    "actual positive earlier fitted source-local flat stage remains unchanged"
+  ],
+  "noNativeUntilRootGO": true,
+  "noSourceOrAuthorityCredit": true
+}

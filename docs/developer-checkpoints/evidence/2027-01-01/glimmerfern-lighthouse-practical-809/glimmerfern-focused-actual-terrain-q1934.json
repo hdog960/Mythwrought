@@ -1,0 +1,568 @@
+{
+  "authority": false,
+  "head": "2d8e186e93357f6ba53181e87411f522efb2de89",
+  "revision": 1934,
+  "pins": [
+    "2bad60260995b873cfc63f301c54dd2edd74d4100a7dbe205498a7cfd9308ebd",
+    "7e8e60ea709a4ae51f998c5e8afb028b28ef8508889242cb1da7b54bf853879e",
+    "b31475f713208d6d1d62e5fad311e1535434dd62764259237f22b9fbe69e2f18",
+    "22a37fe96ee0b47c3949cc2c9e35d8989ca3c47bf10224447b47a93f3e1b4b91",
+    "4d6f08db2f3b0ec26d509b2da80466fcd6a0035f2d2616e620de6a43f17b151e",
+    "a25438fdc034ce5178e91aa1da490de7110854d7ecaca4df73e263f7c3574510"
+  ],
+  "patchSha256": "fb88ec039b438a0e0ee112c37f30bb0b77dd7eb559421a4d34ad6723aa4d74bb",
+  "staticSha256": "86c2f14f346feafcab34396687e60c2cb37f8aeb3001387dd61bbb140953df71",
+  "windows": [
+    {
+      "seed": 354319,
+      "region": [
+        15,
+        -112
+      ],
+      "oldAtlasOrigin": [
+        12016,
+        7,
+        -85660
+      ],
+      "rise": 2,
+      "oldRectangle": [
+        25,
+        31
+      ],
+      "centers": [
+        [
+          12016,
+          -85660
+        ]
+      ],
+      "deriveFromStockSiteCenter": true,
+      "exactPriorNeighborhoodOnly": true,
+      "leg": "A"
+    },
+    {
+      "seed": 354319,
+      "region": [
+        13,
+        -114
+      ],
+      "centers": [],
+      "deriveFromStockSiteCenter": true,
+      "neighborOnly": true,
+      "leg": "A"
+    },
+    {
+      "seed": 483343,
+      "region": [
+        73,
+        -65
+      ],
+      "oldAtlasOrigin": [
+        56409,
+        8,
+        -49443
+      ],
+      "rise": 3,
+      "oldRectangle": [
+        33,
+        29
+      ],
+      "centers": [
+        [
+          56409,
+          -49443
+        ]
+      ],
+      "deriveFromStockSiteCenter": true,
+      "exactPriorNeighborhoodOnly": true,
+      "leg": "A"
+    },
+    {
+      "seed": 483343,
+      "region": [
+        72,
+        -66
+      ],
+      "centers": [],
+      "deriveFromStockSiteCenter": true,
+      "neighborOnly": true,
+      "leg": "A"
+    },
+    {
+      "seed": 841327,
+      "region": [
+        -56,
+        -38
+      ],
+      "centers": [],
+      "deriveFromStockSiteCenter": true,
+      "neighborOnly": true,
+      "leg": "A"
+    }
+  ],
+  "results": [
+    {
+      "leg": "A",
+      "seed": 354319,
+      "region": [
+        15,
+        -112
+      ],
+      "ranked": 6,
+      "candidates": [
+        {
+          "ox": 12016,
+          "oz": -85660,
+          "exactLocationIntent": true
+        },
+        {
+          "ox": 11984,
+          "oz": -85601,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 11984,
+          "oz": -85595,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 11990,
+          "oz": -85601,
+          "exactLocationIntent": false
+        }
+      ],
+      "attempts": [
+        {
+          "ox": 12016,
+          "oz": -85660,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 11984,
+          "oz": -85601,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 11984,
+          "oz": -85595,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 11990,
+          "oz": -85601,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        }
+      ],
+      "positive": false,
+      "actualTerrainNoMount": true,
+      "stockRiseLimit": 4
+    },
+    {
+      "leg": "A",
+      "seed": 354319,
+      "region": [
+        13,
+        -114
+      ],
+      "ranked": 5,
+      "candidates": [
+        {
+          "ox": 10397,
+          "oz": -87278,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 10397,
+          "oz": -87272,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 10403,
+          "oz": -87278,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 10391,
+          "oz": -87278,
+          "exactLocationIntent": false
+        }
+      ],
+      "attempts": [
+        {
+          "ox": 10397,
+          "oz": -87278,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 10397,
+          "oz": -87272,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 10403,
+          "oz": -87278,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 10391,
+          "oz": -87278,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        }
+      ],
+      "positive": false,
+      "actualTerrainNoMount": true,
+      "stockRiseLimit": 4
+    },
+    {
+      "leg": "A",
+      "seed": 483343,
+      "region": [
+        73,
+        -65
+      ],
+      "ranked": 6,
+      "candidates": [
+        {
+          "ox": 56409,
+          "oz": -49443,
+          "exactLocationIntent": true
+        },
+        {
+          "ox": 56455,
+          "oz": -49475,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 56455,
+          "oz": -49469,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 56461,
+          "oz": -49475,
+          "exactLocationIntent": false
+        }
+      ],
+      "attempts": [
+        {
+          "ox": 56409,
+          "oz": -49443,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 56455,
+          "oz": -49475,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 56455,
+          "oz": -49469,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 56461,
+          "oz": -49475,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        }
+      ],
+      "positive": false,
+      "actualTerrainNoMount": true,
+      "stockRiseLimit": 4
+    },
+    {
+      "leg": "A",
+      "seed": 483343,
+      "region": [
+        72,
+        -66
+      ],
+      "ranked": 5,
+      "candidates": [
+        {
+          "ox": 55601,
+          "oz": -50356,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 55601,
+          "oz": -50350,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 55607,
+          "oz": -50356,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": 55595,
+          "oz": -50356,
+          "exactLocationIntent": false
+        }
+      ],
+      "attempts": [
+        {
+          "ox": 55601,
+          "oz": -50356,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 55601,
+          "oz": -50350,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 55607,
+          "oz": -50356,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": 55595,
+          "oz": -50356,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        }
+      ],
+      "positive": false,
+      "actualTerrainNoMount": true,
+      "stockRiseLimit": 4
+    },
+    {
+      "leg": "A",
+      "seed": 841327,
+      "region": [
+        -56,
+        -38
+      ],
+      "ranked": 5,
+      "candidates": [
+        {
+          "ox": -42641,
+          "oz": -28882,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": -42641,
+          "oz": -28876,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": -42635,
+          "oz": -28882,
+          "exactLocationIntent": false
+        },
+        {
+          "ox": -42647,
+          "oz": -28882,
+          "exactLocationIntent": false
+        }
+      ],
+      "attempts": [
+        {
+          "ox": -42641,
+          "oz": -28882,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": -42641,
+          "oz": -28876,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": -42635,
+          "oz": -28882,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        },
+        {
+          "ox": -42647,
+          "oz": -28882,
+          "reason": "stock-terrain-refusal",
+          "stock": {
+            "attempts": 9,
+            "refusals": {
+              "plot-surface": 1,
+              "outside-fixed-indexed-source-subwindow": 8
+            },
+            "candidate": null,
+            "indexedRefusals": 8
+          }
+        }
+      ],
+      "positive": false,
+      "actualTerrainNoMount": true,
+      "stockRiseLimit": 4
+    }
+  ],
+  "wallSeconds": 31.4975157,
+  "terrainPairReady": false,
+  "noNative": true,
+  "noGLNoMountNoSave": true
+}

@@ -1,0 +1,57 @@
+{
+  "authority": false,
+  "head": "2d8e186e93357f6ba53181e87411f522efb2de89",
+  "revision": 1934,
+  "source": "r1:lighthouse:enchanted-forest:small:001",
+  "version": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
+  "contract": "387ba0a8a9659ea148a8e890acd4a9164c3932d11fd726c450c5651017e8df1d",
+  "seed": 841327,
+  "region": [
+    -27,
+    40
+  ],
+  "site": "civ:surface-v1:841327:-27:40",
+  "runner": "D:/MW-CIV-Glimmerfern-Current-Private-q1934/run-stock-frontage-B-q1934.mjs",
+  "runnerSha256": "1fb5558fb4aa120a97a356d04ce848fc8ca564de27b346c56f766d0907a8184d",
+  "actualDiagnosticSha256": "44ec08002a702c2db66b1839f8bfa3c28fe61e1e9c387d2fdb8e5b19bbf83519",
+  "retainedAPin": "a9a886e69f233443c63fcd1bab65d2582bdd0b4dfd4352f0e7e28cdb12c019dd",
+  "observedExitCode": 1,
+  "observedPhases": [
+    {
+      "name": "rank-frontage-ground",
+      "elapsedMs": 12675
+    },
+    {
+      "name": "check-ranked-frontage",
+      "elapsedMs": 13707
+    },
+    {
+      "name": "stock-materializer-and-road",
+      "elapsedMs": 14597
+    }
+  ],
+  "observedExactRefusal": "Archive518 detached source-backed construction only",
+  "observedStack": [
+    "settlement-materializer.mjs:938:68",
+    "settlement-prestige.mjs:113:33",
+    "plan-initial-prestige-frontage.mjs:804:20"
+  ],
+  "exactProposalNotSerializedDueThrow": true,
+  "sourceNativePairNotProduced": true,
+  "rootMustNotClaimRankedFitCoordinatesOrRoadReceiptFromThisAttempt": true,
+  "canonicalDeps": {
+    "tools/civilization/plan-initial-prestige-frontage.mjs": "630e9f9f3e48b5dd1f411fdb10b74128b23230e068535ecfa9091047c2c78400",
+    "src/civilization/settlement-prestige.mjs": "be91f94d929eadd3e59d8552396f39fe514762b0ec44499d1671060e183267b5",
+    "src/civilization/settlement-materializer.mjs": "d7be27bb3f6509cce375cf5ec17bff7626c0f72d8a66487783772b47ed448a16",
+    "src/civilization/settlement-hillside.mjs": "146776c1c92bc89655fa8d022906c2476833d1daecf0e5f94139be018da95cf4",
+    "src/civilization/combined-source-local-registry.mjs": "78ec708857a3c9d5e403b0b007acfcc1008f924020a55d33d51d7299e1b6cd28",
+    "src/civilization/manual14-expanded-world.mjs": "9fe93dacd760643cf0a671cad079ae5654290b719dda974cf19445a16b6f962b",
+    "src/civilization/combined-settlement-region.mjs": "1c08296bb4403ecccfaecea0a3284b896a2b8a65463d1917ef660de7a7985c13",
+    "src/civilization/road-placement.mjs": "67c5bf7e7e3cfc0b308d754024d30c0521b0479088cdb08d3ad16cdc48e260fb",
+    "src/civilization/placement-stage.mjs": "aaa90baf5331d57dbaf60796815ae6ff52347ec2d78dde023941caa6e970ecde",
+    "src/civilization/placement-save-repair.mjs": "170bbca28b1c972a51333674f2b6ca2e3e9ef489ba3e80c09b6a76119380ee16",
+    "src/civilization/prestige-generated-trees.mjs": "e38413fbc4af97e3d79e50fe2dde61033adc1c2aaff1ff9cb9cabde5a18e26db",
+    "src/civilization/prestige-bearing-gap.mjs": "47679a7a35017489b9a95a485aaa9bf5ce54e7bba8c9cd85e2ae40ebcfa00dca"
+  },
+  "method": "Actual process stdout and exit only; non-reconstructed refusal record, no native/admission credit."
+}

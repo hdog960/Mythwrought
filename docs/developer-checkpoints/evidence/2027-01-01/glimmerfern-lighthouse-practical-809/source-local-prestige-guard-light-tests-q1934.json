@@ -1,0 +1,55 @@
+{
+  "authority": false,
+  "source": "r1:lighthouse:enchanted-forest:small:001",
+  "version": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
+  "contract": "387ba0a8a9659ea148a8e890acd4a9164c3932d11fd726c450c5651017e8df1d",
+  "syntheticGuardTestsOnly": true,
+  "tests": [
+    "positive exact synthetic shape no placement claim",
+    "foreign-source",
+    "wrong-version",
+    "wrong-contract",
+    "wrong-profile",
+    "manual-count",
+    "foreign-world-site",
+    "stale-before",
+    "changed-road",
+    "changed-original-proposal",
+    "untrusted-mode",
+    "foreign-candidate",
+    "changed-pose",
+    "changed-tree-terrain",
+    "changed-cave-terrain",
+    "changed-road-after-issue",
+    "stale-owner-before",
+    "wrong-world-scope",
+    "forged token",
+    "actual legacy refusal retained and source guards unchanged"
+  ],
+  "testsPassed": 20,
+  "actualPriorLegacyRefusalSha256": "0e4914e06e58328490e42e34c3841dd1810923b383a987784c78acaf2bd8fd83",
+  "overlayPins": [
+    {
+      "path": "src/civilization/source-local-prestige-guard-DOT.mjs",
+      "privateFile": "source-local-prestige-guard-DOT-v2.mjs",
+      "sha256": "5f57a2c29209ed5ff89d9f421eeea3f981dc8c6a3ef859e3f13d417398bbe822"
+    },
+    {
+      "path": "src/civilization/settlement-materializer.mjs",
+      "privateFile": "settlement-materializer-source-local-private-DOT-v2.mjs",
+      "sha256": "22f5d9340beaa9c1c65e853c0bafbbc1ba02b6039f3dbeb385ed2be25947d070"
+    },
+    {
+      "path": "src/civilization/settlement-prestige.mjs",
+      "privateFile": "settlement-prestige-source-local-private-DOT.mjs",
+      "sha256": "49ccb45889c6fffcec65bf1639ccfa55e30472922a6995b13eb47b676f0be2a1"
+    },
+    {
+      "path": "tools/civilization/plan-initial-prestige-frontage.mjs",
+      "privateFile": "plan-initial-prestige-frontage-source-local-private-DOT.mjs",
+      "sha256": "ee0b6454a096e243d2eb6ac08a8b3c06e576621188ab2f0427163e7c374b6cbe"
+    }
+  ],
+  "actualStockIssuerAndDetachedNativeNotYetTested": true,
+  "allProductionFilesUntouched": true
+}

@@ -1,0 +1,252 @@
+{
+  "authority": false,
+  "head": "2d8e186e93357f6ba53181e87411f522efb2de89",
+  "revision": 1934,
+  "pins": [
+    "2bad60260995b873cfc63f301c54dd2edd74d4100a7dbe205498a7cfd9308ebd",
+    "7e8e60ea709a4ae51f998c5e8afb028b28ef8508889242cb1da7b54bf853879e",
+    "b31475f713208d6d1d62e5fad311e1535434dd62764259237f22b9fbe69e2f18",
+    "22a37fe96ee0b47c3949cc2c9e35d8989ca3c47bf10224447b47a93f3e1b4b91",
+    "4d6f08db2f3b0ec26d509b2da80466fcd6a0035f2d2616e620de6a43f17b151e",
+    "a25438fdc034ce5178e91aa1da490de7110854d7ecaca4df73e263f7c3574510"
+  ],
+  "source": "r1:lighthouse:enchanted-forest:small:001",
+  "version": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
+  "contract": "387ba0a8a9659ea148a8e890acd4a9164c3932d11fd726c450c5651017e8df1d",
+  "intentSha256": "544b93f1c807ee0be59c28c326f083572fd3814199b31e41bb631809aacdd0fa",
+  "retainedAProofSha256": "a9a886e69f233443c63fcd1bab65d2582bdd0b4dfd4352f0e7e28cdb12c019dd",
+  "retainedA": {
+    "seed": 483343,
+    "region": [
+      73,
+      -65
+    ],
+    "origin": [
+      56428,
+      11,
+      -49469
+    ],
+    "noReplay": true
+  },
+  "nominations": [
+    {
+      "seed": 811921,
+      "region": [
+        -106,
+        173
+      ],
+      "site": "civ:surface-v1:811921:-106:173",
+      "anchor": "civ:surface-v1:811921:-107:174",
+      "rank": 1,
+      "oldIntentNotCredited": true
+    },
+    {
+      "seed": 841327,
+      "region": [
+        -27,
+        40
+      ],
+      "site": "civ:surface-v1:841327:-27:40",
+      "anchor": "civ:surface-v1:841327:-28:41",
+      "rank": 2,
+      "oldIntentNotCredited": true
+    },
+    {
+      "seed": 77651,
+      "region": [
+        11,
+        -53
+      ],
+      "site": "civ:surface-v1:77651:11:-53",
+      "anchor": "civ:surface-v1:77651:14:-53",
+      "rank": 3,
+      "oldIntentNotCredited": true
+    }
+  ],
+  "results": [
+    {
+      "seed": 811921,
+      "region": [
+        -106,
+        173
+      ],
+      "site": "civ:surface-v1:811921:-106:173",
+      "anchor": "civ:surface-v1:811921:-107:174",
+      "rank": 1,
+      "oldIntentNotCredited": true,
+      "actualSite": {
+        "id": "civ:surface-v1:811921:-106:173",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "center": [
+          -80917,
+          12,
+          133270
+        ],
+        "radius": 16,
+        "minY": 9,
+        "maxY": 11,
+        "bearingSamples": 24,
+        "surfaceMaterials": [
+          403,
+          404,
+          405
+        ],
+        "waterSamples": 0
+      },
+      "sampled": 3465,
+      "rectangleBounds": [
+        -80945,
+        133238,
+        -80891,
+        133300
+      ],
+      "counts": {
+        "origins": 625,
+        "zeroInvalid": 0,
+        "noCutFoundation": 0,
+        "gradeDependent": 0,
+        "water": 0,
+        "missingBearing": 24357,
+        "wrongBiome": 0,
+        "ownerOrOutside": 0,
+        "invalidSurface": 24357,
+        "invalidAny": 24357,
+        "clearanceClean": 0,
+        "clearanceBlocked": 0
+      },
+      "clearanceResults": [],
+      "clearanceCache": {
+        "checkedColumns": 0,
+        "stockCalls": 0,
+        "memoEntries": 0
+      },
+      "attempts": [],
+      "positive": false,
+      "nativeCredit": false
+    },
+    {
+      "seed": 841327,
+      "region": [
+        -27,
+        40
+      ],
+      "site": "civ:surface-v1:841327:-27:40",
+      "anchor": "civ:surface-v1:841327:-28:41",
+      "rank": 2,
+      "oldIntentNotCredited": true,
+      "actualSite": {
+        "id": "civ:surface-v1:841327:-27:40",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "center": [
+          -20397,
+          10,
+          31116
+        ],
+        "radius": 16,
+        "minY": 7,
+        "maxY": 10,
+        "bearingSamples": 21,
+        "surfaceMaterials": [
+          405
+        ],
+        "waterSamples": 0
+      },
+      "sampled": 3465,
+      "rectangleBounds": [
+        -20425,
+        31084,
+        -20371,
+        31146
+      ],
+      "counts": {
+        "origins": 625,
+        "zeroInvalid": 0,
+        "noCutFoundation": 0,
+        "gradeDependent": 0,
+        "water": 0,
+        "missingBearing": 18387,
+        "wrongBiome": 0,
+        "ownerOrOutside": 0,
+        "invalidSurface": 18387,
+        "invalidAny": 18387,
+        "clearanceClean": 0,
+        "clearanceBlocked": 0
+      },
+      "clearanceResults": [],
+      "clearanceCache": {
+        "checkedColumns": 0,
+        "stockCalls": 0,
+        "memoEntries": 0
+      },
+      "attempts": [],
+      "positive": false,
+      "nativeCredit": false
+    },
+    {
+      "seed": 77651,
+      "region": [
+        11,
+        -53
+      ],
+      "site": "civ:surface-v1:77651:11:-53",
+      "anchor": "civ:surface-v1:77651:14:-53",
+      "rank": 3,
+      "oldIntentNotCredited": true,
+      "actualSite": {
+        "id": "civ:surface-v1:77651:11:-53",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "center": [
+          8893,
+          13,
+          -40341
+        ],
+        "radius": 16,
+        "minY": 9,
+        "maxY": 12,
+        "bearingSamples": 19,
+        "surfaceMaterials": [
+          403,
+          405
+        ],
+        "waterSamples": 0
+      },
+      "sampled": 3465,
+      "rectangleBounds": [
+        8865,
+        -40373,
+        8919,
+        -40311
+      ],
+      "counts": {
+        "origins": 625,
+        "zeroInvalid": 0,
+        "noCutFoundation": 0,
+        "gradeDependent": 0,
+        "water": 0,
+        "missingBearing": 34281,
+        "wrongBiome": 0,
+        "ownerOrOutside": 0,
+        "invalidSurface": 34281,
+        "invalidAny": 34281,
+        "clearanceClean": 0,
+        "clearanceBlocked": 0
+      },
+      "clearanceResults": [],
+      "clearanceCache": {
+        "checkedColumns": 0,
+        "stockCalls": 0,
+        "memoEntries": 0
+      },
+      "attempts": [],
+      "positive": false,
+      "nativeCredit": false
+    }
+  ],
+  "actualTerrainPairReady": false,
+  "wallSeconds": 26.098662800000003,
+  "noNativeNoGLNoSave": true,
+  "notQualificationCredit": true
+}

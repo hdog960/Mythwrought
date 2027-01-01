@@ -1,0 +1,566 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "actualInstalled": false,
+  "noNativeReplay": true,
+  "admitted": false,
+  "seed": 483343,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:483343:73:-65",
+    "classification": "village",
+    "biome": "enchanted-forest",
+    "center": [
+      56470,
+      9,
+      -49456
+    ],
+    "radius": 16,
+    "minY": 6,
+    "maxY": 11,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      1,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "results": [
+    {
+      "canonicalId": "r1:lighthouse:enchanted-forest:small:001",
+      "sourceVersion": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          56428,
+          11,
+          -49469
+        ],
+        "turns": 0,
+        "stageSha256": "26788c95fdaed2fe99299dedccc7d72987ba01883027333af9220ad181d334e0",
+        "pavedStageSha256": "4ac81bb926c4b0e423b1c7387b692812b9787d4e9566b5c52b7d66328c8e06bf",
+        "publicApproachCourse": {
+          "kind": "source-bound actual mounted stock entrance course",
+          "version": 1,
+          "scope": {
+            "seed": 483343,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:483343:73:-65"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r1:lighthouse:enchanted-forest:small:001",
+            "sourceVersion": "66dc3ccacbed3b1d904d337c1e11f80690b4bdfaaa3bf50b489e63299d385242",
+            "origin": [
+              56428,
+              11,
+              -49469
+            ],
+            "turns": 0
+          },
+          "contractSha256": "387ba0a8a9659ea148a8e890acd4a9164c3932d11fd726c450c5651017e8df1d",
+          "placementSha256": "26788c95fdaed2fe99299dedccc7d72987ba01883027333af9220ad181d334e0",
+          "mountedImageSha256": "c20a306a4e1be8011aec5da2869462d78bf605839a927fb9e0c58ec6de14b66c",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                56435,
+                12,
+                -49468
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 56435,
+              "feet": 11,
+              "z": -49473
+            },
+            "approachRoadEnd": {
+              "x": 56435,
+              "feet": 11,
+              "z": -49473
+            },
+            "course": [
+              {
+                "x": 56435,
+                "feet": 11,
+                "z": -49473
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49473
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49472
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49471
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49470
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49469
+              },
+              {
+                "x": 56435.1,
+                "feet": 12,
+                "z": -49468
+              },
+              {
+                "x": 56435,
+                "feet": 12,
+                "z": -49467
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "actual": {
+            "state": "native-stock-route-only",
+            "ok": true,
+            "dt": 0.016666666666666666,
+            "frames": 337,
+            "steps": 8,
+            "hitWallFrames": 0,
+            "routeSha256": "f36ebf1c6d0190cc3b5934ee2c8c33badaa241dad077e614e4e1fdb7a693f8eb",
+            "inward": {
+              "ok": true,
+              "completed": [
+                {
+                  "point": [
+                    56435.5,
+                    10,
+                    -49476.5
+                  ],
+                  "reached": [
+                    56435.5,
+                    10,
+                    -49476.5
+                  ],
+                  "frames": 0
+                },
+                {
+                  "point": [
+                    56435.5,
+                    9.93017578125,
+                    -49475.5
+                  ],
+                  "reached": [
+                    56435.5,
+                    9.929990090264216,
+                    -49475.416467695686
+                  ],
+                  "frames": 19
+                },
+                {
+                  "point": [
+                    56435.5,
+                    10.93017578125,
+                    -49474.5
+                  ],
+                  "reached": [
+                    56435.5,
+                    10.930640480889217,
+                    -49474.55099389694
+                  ],
+                  "frames": 15
+                },
+                {
+                  "point": [
+                    56435.5,
+                    10.93017578125,
+                    -49473.5
+                  ],
+                  "reached": [
+                    56435.5,
+                    10.930943540785051,
+                    -49473.56139901354
+                  ],
+                  "frames": 14
+                },
+                {
+                  "point": [
+                    56435.5,
+                    11,
+                    -49472.5
+                  ],
+                  "reached": [
+                    56435.5,
+                    11.000979673597552,
+                    -49472.5697712951
+                  ],
+                  "frames": 14
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49472.5
+                  ],
+                  "reached": [
+                    56435.51176146624,
+                    11.000979673597552,
+                    -49472.505073269276
+                  ],
+                  "frames": 1
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49471.5
+                  ],
+                  "reached": [
+                    56435.59867762672,
+                    11.000979673597552,
+                    -49471.609266468025
+                  ],
+                  "frames": 13
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49470.5
+                  ],
+                  "reached": [
+                    56435.60204451907,
+                    11.000979673597552,
+                    -49470.618231396766
+                  ],
+                  "frames": 14
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49469.5
+                  ],
+                  "reached": [
+                    56435.59978296862,
+                    11.000979673597552,
+                    -49469.55575645502
+                  ],
+                  "frames": 15
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49468.5
+                  ],
+                  "reached": [
+                    56435.59999952422,
+                    11.000979673597552,
+                    -49468.56409038811
+                  ],
+                  "frames": 14
+                },
+                {
+                  "point": [
+                    56435.6,
+                    12,
+                    -49467.5
+                  ],
+                  "reached": [
+                    56435.5999999702,
+                    12.000630064222552,
+                    -49467.572423729776
+                  ],
+                  "frames": 14
+                },
+                {
+                  "point": [
+                    56435.5,
+                    12,
+                    -49466.5
+                  ],
+                  "reached": [
+                    56435.512454256146,
+                    12.000630064222552,
+                    -49466.585733340726
+                  ],
+                  "frames": 14
+                }
+              ]
+            },
+            "outward": {
+              "ok": true,
+              "completed": [
+                {
+                  "point": [
+                    56435.5,
+                    12,
+                    -49466.5
+                  ],
+                  "reached": [
+                    56435.512454256146,
+                    12.000630064222552,
+                    -49466.585733340726
+                  ],
+                  "frames": 0
+                },
+                {
+                  "point": [
+                    56435.6,
+                    12,
+                    -49467.5
+                  ],
+                  "reached": [
+                    56435.59257609203,
+                    12.000630064222552,
+                    -49467.42963325796
+                  ],
+                  "frames": 18
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49468.5
+                  ],
+                  "reached": [
+                    56435.60588882661,
+                    10.999990214877664,
+                    -49468.40739111562
+                  ],
+                  "frames": 31
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49469.5
+                  ],
+                  "reached": [
+                    56435.60104227577,
+                    10.999990214877664,
+                    -49469.412131120676
+                  ],
+                  "frames": 18
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49470.5
+                  ],
+                  "reached": [
+                    56435.59960711134,
+                    10.999990214877664,
+                    -49470.402690800875
+                  ],
+                  "frames": 14
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49471.5
+                  ],
+                  "reached": [
+                    56435.59999845257,
+                    10.999990214877664,
+                    -49471.39434141697
+                  ],
+                  "frames": 14
+                },
+                {
+                  "point": [
+                    56435.6,
+                    11,
+                    -49472.5
+                  ],
+                  "reached": [
+                    56435.59999984789,
+                    10.999990214877664,
+                    -49472.386007860805
+                  ],
+                  "frames": 14
+                },
+                {
+                  "point": [
+                    56435.5,
+                    11,
+                    -49472.5
+                  ],
+                  "reached": [
+                    56435.59054237353,
+                    10.999990214877664,
+                    -49472.453280782465
+                  ],
+                  "frames": 1
+                },
+                {
+                  "point": [
+                    56435.5,
+                    10.93017578125,
+                    -49473.5
+                  ],
+                  "reached": [
+                    56435.49589217318,
+                    10.929990066528328,
+                    -49473.540480629235
+                  ],
+                  "frames": 17
+                },
+                {
+                  "point": [
+                    56435.5,
+                    10.93017578125,
+                    -49474.5
+                  ],
+                  "reached": [
+                    56435.49946120169,
+                    10.930709750705304,
+                    -49474.39095008187
+                  ],
+                  "frames": 15
+                },
+                {
+                  "point": [
+                    56435.5,
+                    9.93017578125,
+                    -49475.5
+                  ],
+                  "reached": [
+                    56435.50024783651,
+                    9.929990605672211,
+                    -49475.41395032151
+                  ],
+                  "frames": 31
+                },
+                {
+                  "point": [
+                    56435.5,
+                    10,
+                    -49476.5
+                  ],
+                  "reached": [
+                    56435.50004288648,
+                    10.000519902547211,
+                    -49476.38985868328
+                  ],
+                  "frames": 17
+                }
+              ]
+            },
+            "elapsedMs": 70.53219999999783,
+            "installed": false,
+            "settingsSave": false,
+            "offlineRecovery": false,
+            "admitted": false
+          },
+          "walk": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                56435,
+                12,
+                -49468
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 56435,
+              "feet": 11,
+              "z": -49473
+            },
+            "approachRoadEnd": {
+              "x": 56435,
+              "feet": 11,
+              "z": -49473
+            },
+            "course": [
+              {
+                "x": 56435,
+                "feet": 11,
+                "z": -49473
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49473
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49472
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49471
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49470
+              },
+              {
+                "x": 56435.1,
+                "feet": 11,
+                "z": -49469
+              },
+              {
+                "x": 56435.1,
+                "feet": 12,
+                "z": -49468
+              },
+              {
+                "x": 56435,
+                "feet": 12,
+                "z": -49467
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 106,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "4ac81bb926c4b0e423b1c7387b692812b9787d4e9566b5c52b7d66328c8e06bf",
+          "actualApproachProof": {
+            "path": "D:/MW-CIV-Glimmerfern-Current-Private-q1934/glimmerfern-A-practical-plan-q1934.json",
+            "sha256": "2092bf9e8c7db47c09bcfd568b62af2f2a80e6e35f17723f984e1745d64f5d50",
+            "bankPath": "D:/MW-CIV-Glimmerfern-Current-Private-q1934/glimmerfern-A-native-bank.json",
+            "bankSha256": "645c110df2a7efadb3d682ea48593fbb3426a34d20508e1394b7f25d40ce9599"
+          }
+        }
+      }
+    }
+  ]
+}
