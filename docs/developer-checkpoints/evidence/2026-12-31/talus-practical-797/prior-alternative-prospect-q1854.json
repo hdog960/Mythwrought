@@ -1,0 +1,225 @@
+{
+  "authority": false,
+  "head": "34de6e293e8fe4c3bb855753c636e691bfe77051",
+  "revision": 1854,
+  "pins": [
+    "43e74980b90cc121893433152c59b151fc17ca67af05939afb6bc7b91b4b3938",
+    "e654b29d9591d6133ebb1950f8e8e866cf0a27e5f9d5774e89626038fd2a6d12",
+    "99ab6bb1233d268eb6975619da9e48f45ab7cbc7ac879b876bf62cca535e60e5",
+    "85c96ea46451400f25d6bfd1a2132d0e4d2c5a906aa9516a4bcde6c584ef7608",
+    "aabf11f03f0b7cab3a31f6d2fad86d8a9febd7016ccad2a26462e388888fc37a",
+    "6d9b331fc15bad1b7ed105417b247411750c95a50b188d5a062e0f525c5b6d17"
+  ],
+  "source": {
+    "id": "r2:potion-shop:mountain:medium:02",
+    "version": "588ecca706200bf3e473ace57e03eedc0da3c9526c537127caef1712899b708d",
+    "contract": "27715b247a5d856ceb32898c43a59b10d2f1b57668c78f9608fdd57f63dce8e6"
+  },
+  "atlasPin": "ccdad27a4fccda290da534a0ce31e4357c2e8040583da6a97684744388804bbf",
+  "broadPin": "0b7357e7cee08d25c79b187407d91217e7877a0053c5dcd62c81d8ad045ae84f",
+  "prefilterPin": "bdaff829237174423e05affaf9ddfe304f59810285dab2c3ece199255670fed7",
+  "aimParityPin": "eb1710fea3c37b4a48439c40bec46de43eb52be22fab725f36f238ce462623b6",
+  "windows": [
+    {
+      "file": "q1719-queue.json",
+      "filePin": "05b46e89fe88037afa0f9d54a131928dd8fc33ffc271a0614ff1eb16eac827c2",
+      "owner": "r3a:carpenter:mountain:medium:1",
+      "site": "civ:surface-v1:354319:101:131",
+      "seed": 354319,
+      "region": [
+        101,
+        131
+      ],
+      "origin": [
+        78053,
+        10,
+        101078
+      ],
+      "classification": "village",
+      "biome": "mountain",
+      "dimensions": [
+        31,
+        25,
+        30
+      ],
+      "setbackXZ": [
+        78052,
+        101077,
+        78084,
+        101108
+      ],
+      "terrain": [
+        5,
+        9
+      ],
+      "maxDepth": 4,
+      "rise": 4,
+      "foundationCells": 1830,
+      "road": [
+        [
+          [
+            78062,
+            11,
+            101113
+          ],
+          [
+            78063,
+            11,
+            101113
+          ],
+          [
+            78064,
+            11,
+            101113
+          ],
+          [
+            78065,
+            11,
+            101113
+          ],
+          [
+            78066,
+            11,
+            101113
+          ],
+          [
+            78067,
+            12,
+            101113
+          ],
+          [
+            78068,
+            12,
+            101113
+          ],
+          [
+            78069,
+            12,
+            101113
+          ],
+          [
+            78070,
+            12,
+            101113
+          ],
+          [
+            78071,
+            12,
+            101113
+          ],
+          [
+            78072,
+            12,
+            101113
+          ],
+          [
+            78073,
+            11,
+            101113
+          ],
+          [
+            78074,
+            11,
+            101113
+          ],
+          [
+            78075,
+            11,
+            101113
+          ]
+        ],
+        [
+          [
+            78067,
+            11,
+            101112
+          ],
+          [
+            78067,
+            12,
+            101113
+          ],
+          [
+            78068,
+            12,
+            101113
+          ]
+        ]
+      ],
+      "lanes": [
+        {
+          "at": [
+            78067,
+            12,
+            101107
+          ],
+          "facing": "south",
+          "route": [
+            [
+              78067,
+              11,
+              101108
+            ],
+            [
+              78067,
+              10,
+              101109
+            ],
+            [
+              78067,
+              10,
+              101110
+            ],
+            [
+              78067,
+              10,
+              101111
+            ],
+            [
+              78067,
+              11,
+              101112
+            ]
+          ],
+          "fill": [
+            {
+              "x": 78067,
+              "z": 101108,
+              "fromY": 10,
+              "toYExclusive": 11
+            }
+          ]
+        }
+      ],
+      "placementMode": "flat",
+      "priorPhysicalProof": null,
+      "sourcePin": "02482ba53ba177397519c2de6d70e4ee3fe7cdcea3fa7b0f2c78008dcc26d675",
+      "contractPin": "df9ad4ba84096380def8f02ee78e9de973998767590a54573f8cc322e79c7db9"
+    }
+  ],
+  "checks": [
+    {
+      "seed": 354319,
+      "region": [
+        101,
+        131
+      ],
+      "stockResult": {
+        "attempts": 44,
+        "refusals": {
+          "road": 3,
+          "outside-exact-prior-checked-envelope": 41
+        },
+        "candidate": null,
+        "indexedRefusals": 41
+      }
+    }
+  ],
+  "approved": [],
+  "lots": 0,
+  "terrainRoadPairReady": false,
+  "candidateOnly": true,
+  "noNativeOrRoleOrSave": true,
+  "worldAndStorageUnchanged": true,
+  "wallSeconds": 8.220180599999999
+}
