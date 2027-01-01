@@ -1,0 +1,21 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'D:\\MW-CIV-Stonecrest-Root-Private-q1887\\Stonecrest-B-corrected-stage',
+-   'D:/MW-CIV-Stonecrest-Root-Private-q1887/Stonecrest-B-corrected-stage/',
+    'tests/civ-finance-clerk-browser.mjs',
+    '13dd7d8f8185ff4a969cd5f9d81c56589c4ba5f106705e5ea667e2f6ff86eeab',
+    'D:\\MW-CIV-Stonecrest-Root-Private-q1887\\root-live-B-retry1\\native-report.json',
+    'f5eb23afd6dd60df1ddc4ed5a39cef3f8ea4c461846ee9cd22ff59d1e9c6c98d'
+  ]
+
+    at prepareCatalogSecondSiteDispatch (file:///D:/MW-CIV-Stonecrest-Root-Private-q1887/Stonecrest-B-corrected-stage/tools/civilization/prestige-catalog-second-site-dispatch.mjs:96:3)
+    at async runCatalogSecondSiteCli (file:///D:/MW-CIV-Stonecrest-Root-Private-q1887/Stonecrest-B-corrected-stage/tools/civilization/prestige-catalog-second-site-dispatch.mjs:106:435) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

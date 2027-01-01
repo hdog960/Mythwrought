@@ -1,0 +1,392 @@
+{
+  "schema": "mythwrought.finance-clerk-installed.v1",
+  "scope": {
+    "site": "civ:surface-v1:188502:-3:-2",
+    "seed": 188502,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "site": {
+    "id": "civ:surface-v1:188502:-3:-2",
+    "biome": "mountain",
+    "classification": "town",
+    "name": "Screebridge"
+  },
+  "plot": {
+    "canonicalId": "r2:bank:mountain:large:01",
+    "sourceVersion": "d2fab0f351e51c44038696d8c8f5c8d87be8653ea8a0f73399541b726dcefce8",
+    "origin": [
+      -1802,
+      15,
+      -1258
+    ],
+    "turns": 0
+  },
+  "canonicalId": "r2:bank:mountain:large:01",
+  "sourceVersion": "d2fab0f351e51c44038696d8c8f5c8d87be8653ea8a0f73399541b726dcefce8",
+  "category": "bank",
+  "pairSha256": "472a15db9209db2584472b72362a84576db3ce7d389304777210fb39e4e64f2e",
+  "nativeReportSha256": "060a19182e1970856709b9cc233fc03521b3e9bfd452b2992007541f75f48511",
+  "manifestSha256": "24c8e63305edc1c912e15a47b1cc19cabf926c05d905120416ce3581ea560cb4",
+  "runnerSha256": "c244d0f43ecef963f8a372d7060151190c90a10f39e50d89d19aa76ba268bf91",
+  "version": "20261231-v1884001",
+  "placementContractSha256": "6f1eac5d03a4ca881bd59403fa959fc93187cddb1da4616385a04e84106c4c16",
+  "placementSha256": "59ce81b5689ee78dde6b826262ef34497cbb0b9b3fb10e5018c546cff2e82fe1",
+  "pavingSha256": "b8967621a5ef6ac6f2a3038040b55cf75ed06dc569fe13418b4ff873a65f511b",
+  "workerId": "civ:surface-v1:188502:-3:-2:bank:clerk",
+  "service": {
+    "name": "Check the bank ledger",
+    "title": "Bank ledger",
+    "arrival": "bank-counter",
+    "destination": "bank-ledger",
+    "arrivalLabel": "Bank Counter",
+    "destinationLabel": "Bank Ledger",
+    "instruction": "Check the records with the clerk in the office, then return to the counter.",
+    "recordedMessage": "Ledger visit registered in the Adventure Journal",
+    "intents": {
+      "travel": [
+        "walk-to-ledger",
+        "return-to-counter"
+      ],
+      "rest": [
+        "staff-ledger",
+        "staff-counter"
+      ]
+    }
+  },
+  "route": [
+    [
+      -1792.5,
+      17,
+      -1253.5
+    ],
+    [
+      -1793.5,
+      17,
+      -1253.5
+    ],
+    [
+      -1794.5,
+      17,
+      -1253.5
+    ],
+    [
+      -1795.5,
+      17,
+      -1253.5
+    ],
+    [
+      -1795.5,
+      17,
+      -1252.5
+    ],
+    [
+      -1795.5,
+      17,
+      -1251.5
+    ],
+    [
+      -1795.5,
+      17,
+      -1250.5
+    ],
+    [
+      -1795.5,
+      17,
+      -1249.5
+    ],
+    [
+      -1796.5,
+      17,
+      -1249.5
+    ],
+    [
+      -1797.5,
+      17,
+      -1249.5
+    ],
+    [
+      -1798.5,
+      17,
+      -1249.5
+    ]
+  ],
+  "records": [
+    -1793,
+    17,
+    -1252
+  ],
+  "council": [
+    -1799,
+    17,
+    -1248
+  ],
+  "fixtures": [
+    {
+      "at": [
+        -1793,
+        17,
+        -1253
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1791,
+        17,
+        -1253
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1789,
+        17,
+        -1253
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1787,
+        17,
+        -1253
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1799,
+        17,
+        -1249
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        -1797,
+        17,
+        -1240
+      ],
+      "numericId": 223,
+      "orientation": 0,
+      "variant": "runesworn-stone-altar",
+      "pack5": "pack5:093"
+    },
+    {
+      "at": [
+        -1794,
+        17,
+        -1239
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1783,
+        17,
+        -1239
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1791,
+        24,
+        -1255
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1789,
+        17,
+        -1240
+      ],
+      "numericId": 224,
+      "orientation": 1,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        -1791,
+        17,
+        -1258
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -1791,
+        18,
+        -1258
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "screenshots": {},
+  "elapsedMs": {
+    "mounted": 11011
+  },
+  "errors": [],
+  "candidateOnly": true,
+  "admitted": false,
+  "verified": false,
+  "jobReady": false,
+  "planSha256": "f35f8055ec1a8228e02eb83872c1015d76e717f0a77333bc562dfee4a4f93643",
+  "healthChecks": [],
+  "visualReviewPending": true,
+  "browser": {
+    "version": "1.62.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "ca170ec143a88ed3043ac953eb3b2377b2b97304104f4e1e23316684ce2c35af",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "shellAttempts": [
+    {
+      "profileId": "mw-iXeGZP",
+      "shellRequests": 2414,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20261231-alpha-temperatelarge-carpenter-practical-790",
+      "verified": 2415,
+      "elapsedMs": 5681
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:55381",
+    "profileAbsentMs": 1798769045917,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798769046360,
+        "requests": [
+          {
+            "requestId": "543E0AE09DB5F948987AFE356904A8AD",
+            "method": "GET",
+            "url": "http://127.0.0.1:55381/preboot",
+            "ms": 1798769046370
+          },
+          {
+            "requestId": "55D7157C89B99C78D8121669C56384CB",
+            "method": "GET",
+            "url": "http://127.0.0.1:55381/?alpha-preview",
+            "ms": 1798769056928
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "543E0AE09DB5F948987AFE356904A8AD",
+            "url": "http://127.0.0.1:55381/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798769046375
+          },
+          {
+            "requestId": "55D7157C89B99C78D8121669C56384CB",
+            "url": "http://127.0.0.1:55381/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798769056930
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55381/preboot",
+            "ms": 1798769046377
+          },
+          {
+            "url": "http://127.0.0.1:55381/?alpha-preview",
+            "ms": 1798769056933
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:55381/preboot",
+            "ms": 1798769046364
+          },
+          {
+            "url": "http://127.0.0.1:55381/?alpha-preview",
+            "ms": 1798769056924
+          }
+        ]
+      }
+    ]
+  },
+  "renderPreset": "balanced",
+  "network": [
+    {
+      "online": true,
+      "blocked": true
+    }
+  ],
+  "prestigeQualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:188502:-3:-2",
+      "seed": 188502,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "59ce81b5689ee78dde6b826262ef34497cbb0b9b3fb10e5018c546cff2e82fe1",
+      "pavedStageSha256": "b8967621a5ef6ac6f2a3038040b55cf75ed06dc569fe13418b4ff873a65f511b"
+    }
+  ],
+  "observedPresets": [
+    "balanced"
+  ],
+  "failure": "ReferenceError: Cannot access 'audit' before initialization\n    at file:///D:/MW-CIV-Stonecrest-Root-Private-q1887/Stonecrest-A/stage/tests/civ-finance-clerk-browser.mjs:520:3",
+  "diagnostic": {
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v120",
+      "seed": 188502
+    },
+    "online": true,
+    "sample": null,
+    "pose": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 8,
+      "yaw": 3.141592653589793,
+      "seed": 188502,
+      "creative": false,
+      "onGround": true
+    },
+    "settlement": {
+      "enabled": false,
+      "pack5Ready": true,
+      "saveLease": true,
+      "surveying": false,
+      "deferred": null,
+      "surveyStarts": 0
+    },
+    "status": "Move, look, mine and place · ☰ for help"
+  }
+}

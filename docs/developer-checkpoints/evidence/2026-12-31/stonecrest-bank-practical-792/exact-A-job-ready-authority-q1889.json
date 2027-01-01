@@ -1,0 +1,98 @@
+{
+  "authority": true,
+  "rootOnly": true,
+  "priorRevision": 1888,
+  "revision": 1889,
+  "priorHead": "6721ab25dba89b35478dea7512b175666470cff0",
+  "head": "2c28cb3e9d670d69d2e98bc83ee7634b3e243d70",
+  "priorPins": [
+    "acb0d1087b458c339022396a66fb0883486e7097ce59e876ab624a6dc19213e0",
+    "c9f5814e19ddb8711263d3a025e29144b362708f3f7ef4ce9abd7fcc11c681c4",
+    "fd98e491cad35d4f87967ea0ed92f8ef90fa87732a6079ef177ac35cb0138e3e",
+    "7703f89afd279af7c3283b17d5250a80b6ca99e9da26835fa8c8a0d1a9d263a1",
+    "6052cc69ea71d49e79419875415658f3b864a9cf0b76d26177b7f0d6937f9415",
+    "3e301a76d10522553584ddd13f2df72e837f5e5e0924e220db73c1739b6759c5"
+  ],
+  "nextPins": [
+    "d00747ab1860ccba5b6aac3c14c7d24bf32f878a3da1188e3f480b2d5b954377",
+    "fd253fc5b3a8abaac53e0f0e1603c5215181c468a27719f1500df9fd0422f686",
+    "a9f35bcbabd18d99e258f115b7554bfb1c916d1dbe22a7a357da53e2238e59e5",
+    "e0ad0220edddb74321076ac67ecc5ab0d7ccb659bc929d1fd4c0543f444b20f3",
+    "70c6a86833dc040c7335cd7093b269a1a7c661a9d3a525ef9e5ac49aa9f0612f",
+    "ed3e408a8048178153b796d5cb78f4fd32804a3eed9c7b61b8c2a15fd14a4ea7"
+  ],
+  "official": 791,
+  "officialDelta": 0,
+  "strictDelta": 1,
+  "source": "r2:bank:mountain:large:01",
+  "version": "d2fab0f351e51c44038696d8c8f5c8d87be8653ea8a0f73399541b726dcefce8",
+  "exactFirstSiteReceipt": "docs/developer-checkpoints/evidence/2026-12-31/stonecrest-bank-first-site-q1889/job-ready-receipt.json",
+  "exactFirstSiteReceiptSha256": "a3adaee02008fc1de9e019fcf17205c4fcd44f02d106f71a6418a90940bbb764",
+  "fullStreet": [
+    [
+      -1791,
+      15,
+      -1264
+    ],
+    [
+      -1791,
+      15,
+      -1265
+    ],
+    [
+      -1791,
+      15,
+      -1266
+    ],
+    [
+      -1791,
+      16,
+      -1263
+    ],
+    [
+      -1791,
+      16,
+      -1267
+    ]
+  ],
+  "stockReceiverGate": {
+    "schema": "mythwrought.receiver-current-footprint-discriminator.v1",
+    "authority": false,
+    "mode": "retained-first-site",
+    "currentSiteClear": true,
+    "historicalRolePreserved": true,
+    "newEligibility": false,
+    "readyForExistingTypedSecondSiteGate": true,
+    "needsReplacement": false,
+    "historicalConflictOnly": false,
+    "reason": "geometry-clear",
+    "foreignColumns": [],
+    "unresolvedColumns": [],
+    "review": {
+      "queueRevision": 1889,
+      "snapshotSha256": "a9f35bcbabd18d99e258f115b7554bfb1c916d1dbe22a7a357da53e2238e59e5",
+      "archiveSha256": "e0ad0220edddb74321076ac67ecc5ab0d7ccb659bc929d1fd4c0543f444b20f3",
+      "geometrySha256": "690d7ba461192dae4ad7d8980d3097d0d8611b9a0be0a566a0b635300dc02e6b",
+      "state": "pending-root-reservation",
+      "advanced": false,
+      "conflicts": [],
+      "unresolved": [],
+      "existing": [],
+      "hints": [],
+      "grantsPlacementAuthority": false
+    },
+    "exactSelfExcluded": true,
+    "coverageComplete": true,
+    "uncoveredOwnColumns": [],
+    "scopeSha256": "f5ce8d935f841839171ac121892b7d0c89be6ae36bf4a8796bda57bf727358c7",
+    "source": "r2:bank:mountain:large:01",
+    "version": "d2fab0f351e51c44038696d8c8f5c8d87be8653ea8a0f73399541b726dcefce8"
+  },
+  "allOtherSourceRowsPreserved": true,
+  "previousReservationsExceptExactAUnchanged": true,
+  "packetPath": "D:/MW-CIV-Stonecrest-Root-Private-q1887/A-job-ready-detached-packet.json",
+  "packetPin": "dc99223cf7ec56d1d40719ee77bf162b3dcecef8fb24a23e13aec03fc0e7cf4e",
+  "applied": true,
+  "rootAppliedUTC": "2027-01-01T02:11:44.855Z",
+  "goSha256": "6dbb9710dbe20d08c30970c88fb51e4c9e801ac51e96b31cb5d121fb20b12b47"
+}

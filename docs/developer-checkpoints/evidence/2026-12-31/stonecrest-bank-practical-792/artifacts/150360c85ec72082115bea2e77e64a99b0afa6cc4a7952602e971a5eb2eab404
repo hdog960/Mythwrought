@@ -1,0 +1,67 @@
+{
+  "reviewer": "Root",
+  "site": "civ:surface-v1:27051:-3:3",
+  "sourceVersion": "d2fab0f351e51c44038696d8c8f5c8d87be8653ea8a0f73399541b726dcefce8",
+  "reportSha256": "5682847a87373d2aa76071c07e927fc8c2cf60000a85d67521ba67eef102d689",
+  "accepted": true,
+  "ownerReviewed": true,
+  "wholeShell": true,
+  "roof": true,
+  "grounding": true,
+  "foreground": true,
+  "role": true,
+  "images": [
+    {
+      "name": "front.png",
+      "sha256": "cdeaa7de8b2b0513e0360217d71d67ebfd8c94130495e979a29a226b45d586a6",
+      "accepted": true
+    },
+    {
+      "name": "interior.png",
+      "sha256": "e895ec670f01d1b602f64934e8b2be967691c2ddec19f3ff2199a8d36ab032dd",
+      "accepted": true
+    },
+    {
+      "name": "cold-front.png",
+      "sha256": "f5d6c8a1e440f911180c0f91ef7c492cddd75fd878434bea21d39fcac1c04c69",
+      "accepted": true
+    },
+    {
+      "name": "cold-clerk.png",
+      "sha256": "a78cb524b8a14504e59a478fdf535299580d7204259a2ac3a3441f5d55f58b5d",
+      "accepted": true
+    },
+    {
+      "name": "warm-source-exterior-0.png",
+      "sha256": "0a901465975f5d830ffaa7553e7effa048cbd4eb823c718c1e2130ff32522625",
+      "accepted": true
+    },
+    {
+      "name": "warm-source-exterior-1.png",
+      "sha256": "a2961db825d35bfa1c703a890faa43fdf1fff34a8ac8482dd32557b2679419e1",
+      "accepted": true
+    },
+    {
+      "name": "cold-source-exterior-0.png",
+      "sha256": "ed52466cd9cbfb447d2d30c10054a6fb19a271123bf8e99fbd24c950402531fb",
+      "accepted": true
+    },
+    {
+      "name": "cold-source-exterior-1.png",
+      "sha256": "39260c474dabfea9a42f90ada7c72d1026b93d203c9913f6bc3d446123700b49",
+      "accepted": true
+    },
+    {
+      "name": "journal.png",
+      "sha256": "c6dff9d01ec0d2c8dc517796f2cf0674133e947f9a8d07fa7c7276fb761053b9",
+      "accepted": true
+    },
+    {
+      "name": "settings-save.png",
+      "sha256": "4d06b181066e7bf41326b6c460be7feb08f7685908d8c23bd238242ca9fafd8a",
+      "accepted": true
+    }
+  ],
+  "reviewedUtc": "2027-01-01T02:16:38.4449582Z",
+  "notes": "Root directly reviewed all ten actual warm and cold exterior/front, interior/clerk, journal and save images; complete stable shell, grounded base and real clerk/ledger completion. Dark square in east upper timber is original authored contrast, x23 y11 z2 Pack2:015 amid Pack2:013, world [-2057,28,2795], stock row2543 numeric61 observed in all four actual warm/cold physical reads. All 2621 physical source rows, 662 roof, zero failures; complete union all8 owner groups. No actual missing roof."
+}
