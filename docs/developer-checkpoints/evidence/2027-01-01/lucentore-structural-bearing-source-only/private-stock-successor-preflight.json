@@ -1,0 +1,212 @@
+{
+  "authority": false,
+  "source": "r3a:mining-workshop:enchanted-forest:small:1",
+  "version": "015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead",
+  "contract": "096d0f4bd44b5ed587f0d36d6bf027321cf10f4afcedce6b832d3c4447ac1458",
+  "exactSourceAndContract": true,
+  "stockPlacementRows": 3075,
+  "manualRows": 2283,
+  "changedPhysicalRows": 120,
+  "changedManual": 120,
+  "unchangedPhysicalRows": 2955,
+  "newPaired": 125,
+  "oldInsetUnchanged": 12,
+  "roleRoute": [
+    [
+      7,
+      1.5,
+      7
+    ],
+    [
+      8,
+      1.5,
+      7
+    ],
+    [
+      9,
+      1.5,
+      7
+    ],
+    [
+      10,
+      1.5,
+      7
+    ],
+    [
+      11,
+      1.5,
+      7
+    ],
+    [
+      11,
+      1.5,
+      8
+    ],
+    [
+      11,
+      1.5,
+      9
+    ],
+    [
+      11,
+      1.5,
+      10
+    ],
+    [
+      11,
+      1.5,
+      11
+    ],
+    [
+      11,
+      1.5,
+      12
+    ],
+    [
+      11,
+      1.5,
+      13
+    ],
+    [
+      11,
+      1.5,
+      14
+    ],
+    [
+      11,
+      1.5,
+      15
+    ],
+    [
+      11,
+      1.5,
+      16
+    ],
+    [
+      12,
+      1.5,
+      16
+    ],
+    [
+      13,
+      1.5,
+      16
+    ],
+    [
+      13,
+      1.5,
+      17
+    ],
+    [
+      13,
+      1.5,
+      18
+    ],
+    [
+      13,
+      1.5,
+      19
+    ],
+    [
+      13,
+      1.5,
+      20
+    ],
+    [
+      13,
+      1.5,
+      21
+    ],
+    [
+      13,
+      1.5,
+      22
+    ]
+  ],
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        7
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower"
+    },
+    {
+      "at": [
+        14,
+        2,
+        22
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170
+    }
+  ],
+  "finiteWare": {
+    "canonicalId": "r3a:mining-workshop:enchanted-forest:small:1",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "health": {
+    "ready": true,
+    "state": "source-wiring-registered",
+    "registration": {
+      "mode": "staffed",
+      "source": "r3a:mining-workshop:enchanted-forest:small:1",
+      "version": "015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead",
+      "occupation": "mining-workshop",
+      "workerKey": "r3a-mining-workshop-enchanted-forest-small-1",
+      "contractSha256": "096d0f4bd44b5ed587f0d36d6bf027321cf10f4afcedce6b832d3c4447ac1458"
+    },
+    "authority": false,
+    "actualHealth": false,
+    "restore": "runtime-only-not-proven"
+  },
+  "oldResolverStillAuthenticatesOldBank": true,
+  "negativeControls": [
+    "foreign blueprint identity",
+    "wrong authored source fingerprint",
+    "wrong localized source floor material",
+    "wrong upper source fixture material",
+    "old role binding wrong version",
+    "old version not current role",
+    "wrong manual count",
+    "wrong recipe",
+    "wrong rotation",
+    "wrong source id",
+    "different exact catalog version fails resolver",
+    "wrong contract health fails"
+  ],
+  "tests": 12,
+  "actualNativeOrInstalled": false
+}
