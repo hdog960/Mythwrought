@@ -1,0 +1,9 @@
+import assert from'node:assert/strict';import{createHash}from'node:crypto';import{reviewSite}from'./coppervault-b1-review.mjs';
+const sha=x=>createHash('sha256').update(x).digest('hex'),eq=assert.deepEqual;
+export async function verifyCoppervaultB1Practical({entry,site,artifact,readArtifact,expectedPayloadSha256}){
+ assert.equal(entry.canonicalId,'r2:bank:temperate:small:02');assert.equal(entry.sourceVersion,'a76b99b155e4fe1da3d5e05b7fcf36942e27ce661684d628e25c3200f4dca13d');assert.equal(entry.placementContractSha256,'d61a293d2ff8029cc75c05cffc400856d572715d1fcab5854874a13a7c6adb20');assert.equal(entry.role,'clerk');assert.equal(expectedPayloadSha256,entry.sourceVersion);assert(artifact.b1PracticalV1===true);
+ const f=artifact.roleFiles,bank=new Map();for(const [n,h]of Object.entries(f)){assert(/^[\w.-]+$/.test(n)&&!n.includes('..')&&/^[a-f0-9]{64}$/.test(h));const bytes=Buffer.from(await readArtifact(h));assert.equal(sha(bytes),h);bank.set(n,bytes)}
+ const p=await reviewSite(n=>{assert(bank.has(n),'Missing exact B1 practical bank evidence '+n);return bank.get(n)});
+ const s=site.scope,e=site.evidence;eq([p.id,p.version,p.scope.site,p.scope.seed,p.scope.generator,p.origin,p.turns,p.placementContractSha256,p.placementSha256,p.pavingSha256,p.nativePairSha256,p.reportSha256,p.manifestSha256],[entry.canonicalId,entry.sourceVersion,s.site,s.seed,s.generator,s.origin,s.turns,entry.placementContractSha256,s.placementSha256,s.pavingSha256,e.bearing.artifactSha256,e.gameplay.artifactSha256,s.runtimeDependenciesSha256]);
+ assert(p.verifiedFunctional&&p.admitted===false);eq([p.nativePairSha256,e.road.artifactSha256,e.settingsSave.artifactSha256,e.offlineRecovery.artifactSha256],[e.bearing.artifactSha256,e.bearing.artifactSha256,e.gameplay.artifactSha256,e.gameplay.artifactSha256]);return [...new Set(Object.values(f))];
+}

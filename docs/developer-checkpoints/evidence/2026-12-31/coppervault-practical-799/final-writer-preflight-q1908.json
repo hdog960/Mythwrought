@@ -1,0 +1,37 @@
+{
+  "authority": false,
+  "readyForLivePreflightOnly": true,
+  "head": "b806db56ee5db2bcf5868a3a300ec691954e3e97",
+  "source": "r2:bank:temperate:small:02",
+  "version": "a76b99b155e4fe1da3d5e05b7fcf36942e27ce661684d628e25c3200f4dca13d",
+  "contract": "d61a293d2ff8029cc75c05cffc400856d572715d1fcab5854874a13a7c6adb20",
+  "role": "clerk",
+  "stockFinalWriter": true,
+  "requiresActualTwoSites": true,
+  "canonicalModulePins": [
+    {
+      "path": "src/civilization/bank-source.mjs",
+      "sha256": "a35ebef0bd4debc75632d0e49ccb04925306e9c9957505bb62ab72047c9a845f"
+    },
+    {
+      "path": "src/civilization/ordinary-ledger-clerk.mjs",
+      "sha256": "78dcf94dfa6ab3cd4c9ebaa29fe84935e04b87f211c5a3a4fe1cba5739f8ff5e"
+    },
+    {
+      "path": "tools/civilization/reviewed-registered-bank.mjs",
+      "sha256": "b70180d2205fa64888bcb257d340c32df81445ef7fd04d286e9d40a6975d09df"
+    },
+    {
+      "path": "tools/civilization/write-original-service-production.mjs",
+      "sha256": "af61876505bdda5e18b849c838982c006d4d90f80bad5f00be2a2e87ac4e4705"
+    },
+    {
+      "path": "tools/civilization/receiver-footprint-gate.mjs",
+      "sha256": "2bf3e21d6742c213fb60fa3aee9de02ebd2dbb8cbf69ccb69ea408807f4b9c25"
+    },
+    {
+      "path": "tools/civilization/prestige-owner-claims.mjs",
+      "sha256": "8f152ed1384f8091c753069327f5c65725df31a33eebd9cd1277c396e77e354f"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "authority": false,
+  "gameplay": false,
+  "meshSha256": "567447171d4fcffe1bd27e6b6bb05abfdb83deeec6bd80415f3eb2886d8d066c",
+  "results": [
+    {
+      "name": "software",
+      "args": [
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+        "--enable-unsafe-swiftshader"
+      ],
+      "before": {
+        "ramGiB": 6.9342498779296875,
+        "gpuC": 53
+      },
+      "result": {
+        "available": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "uploadMs": 0.6000000238418579,
+        "drawMs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medianMs": 0,
+        "colored": 102713,
+        "pixelFNV": "4f04e23e",
+        "pixels": 2979760,
+        "glError": 0,
+        "contextLost": false,
+        "vertexCount": 58464
+      },
+      "after": {
+        "ramGiB": 7.015789031982422,
+        "gpuC": 53
+      }
+    },
+    {
+      "name": "hardware",
+      "args": [
+        "--use-gl=angle",
+        "--use-angle=d3d11",
+        "--disable-software-rasterizer"
+      ],
+      "before": {
+        "ramGiB": 6.920337677001953,
+        "gpuC": 54
+      },
+      "result": {
+        "available": true,
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (Intel)",
+        "uploadMs": 0.6999999284744263,
+        "drawMs": [
+          0.10000002384185791,
+          0,
+          0,
+          0,
+          0,
+          0.10000002384185791,
+          0,
+          0,
+          0.10000002384185791,
+          0,
+          0,
+          0.10000002384185791
+        ],
+        "medianMs": 0,
+        "colored": 102730,
+        "pixelFNV": "c5b8cf31",
+        "pixels": 2979760,
+        "glError": 0,
+        "contextLost": false,
+        "vertexCount": 58464
+      },
+      "after": {
+        "ramGiB": 7.014030456542969,
+        "gpuC": 54
+      }
+    }
+  ]
+}
