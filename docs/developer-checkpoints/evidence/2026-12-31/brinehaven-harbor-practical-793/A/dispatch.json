@@ -1,0 +1,38 @@
+{
+  "stage": "D:/MW-CIV-Brinehaven-Root-Private-q1889/Brinehaven-stage/",
+  "runner": "tests/civ-business2-visitor-browser-expanded-banked-front-DOT.mjs",
+  "runnerSha256": "8448b95f88c089daa9a0e60cd7ba84d145555f99db61d41ce774ca283bb190f7",
+  "manifestSha256": "6115ddf7a2911f729d47857dd350ca4aba3fa425059ad1f2e7e8c074cc7b6947",
+  "modules": "C:/Users/Hunter/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+  "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "playwright": "1.62.1",
+  "catalogPlanRequired": true,
+  "catalogSeedPlan": {
+    "path": "D:/MW-CIV-Brinehaven-Root-Private-q1889/Next-Brinehaven/seed-plan.json",
+    "sha256": "99701d9ae377a7cd15a4b610e2193cf2000b675afb366e9d9ec9103e5b4f0fbb",
+    "nativePath": "D:/MW-CIV-Brinehaven-Root-Private-q1889/Next-Brinehaven/A/native-report.json",
+    "nativeSha256": "4275faf8114b6298392a729023226708af4aae4f1eca452ab59ca12665f32dad",
+    "target": {
+      "id": "r1:harbor-office:temperate:medium:001",
+      "version": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+      "contractSha256": "a82c4fe366ff0b8608967a30a2776cc0b429300315121a05b637d35ce431868f",
+      "seed": 602213,
+      "region": [
+        -1,
+        2
+      ],
+      "site": "civ:surface-v1:602213:-1:2"
+    }
+  },
+  "requireCanonicalHealthPreflight": true,
+  "playerHealthPreflight": {
+    "helperSha256": "d6721803e04f5a691aa0b0595106d5fdc2afabad3f5e830b9d4230838a576d35",
+    "planPath": "D:/MW-CIV-Brinehaven-Root-Private-q1889/root-local-A/health-local.json",
+    "planSha256": "9d8e659148dd6c0c51aa5f7b81d2b25eada9d2f83b4dd18576d52bf83d90aa91"
+  },
+  "outputTarget": {
+    "path": "D:/MW-BH-1889/A-actual-q1893-corrected",
+    "argumentIndex": 7
+  },
+  "dispatchPurpose": "fresh-first-site"
+}

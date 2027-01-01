@@ -1,0 +1,783 @@
+{
+  "schema": "mythwrought.business2-fresh-visitor-actual.v1",
+  "scope": {
+    "site": "civ:surface-v1:602213:-1:2",
+    "seed": 602213,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r1:harbor-office:temperate:medium:001",
+    "sourceVersion": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+    "origin": [
+      -443,
+      8,
+      1885
+    ],
+    "turns": 0
+  },
+  "source": "r1:harbor-office:temperate:medium:001",
+  "sourceVersion": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+  "contractSha256": "a82c4fe366ff0b8608967a30a2776cc0b429300315121a05b637d35ce431868f",
+  "pairPin": "01dfd8ef9f251ec2bc90264db3bfbd5f6e78cafc77554281ccea836ad0e24121",
+  "nativePin": "4275faf8114b6298392a729023226708af4aae4f1eca452ab59ca12665f32dad",
+  "roleSha256": "73aaf85c20542bec25e2a226b210956032114cc6f25ee34fc3212b3ad569288a",
+  "claim": {
+    "queueRevision": 1891,
+    "snapshotSha256": "d6befdb1a8d11525bef2b85643167c21065d58c8ae92059b4b6d2fad4db9d6d6",
+    "archiveSha256": "7a044c2b7c301d665c85a4ef8b3cb41c1d38b8f758ce8cccce08fb683135ddec",
+    "geometrySha256": "19eb0939bac5a5ab50c841c997b83c8259a47ca4caaabebb91d34a8d188a6af3",
+    "state": "owner-overlap",
+    "advanced": false,
+    "conflicts": [
+      {
+        "owner": "r1:harbor-office:temperate:medium:001",
+        "version": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+        "origin": [
+          -443,
+          8,
+          1885
+        ],
+        "turns": 0,
+        "pairSha256": "01dfd8ef9f251ec2bc90264db3bfbd5f6e78cafc77554281ccea836ad0e24121",
+        "reason": "road-road",
+        "at": [
+          -429,
+          5,
+          1881
+        ]
+      },
+      {
+        "owner": "r1:harbor-office:temperate:medium:001",
+        "version": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+        "origin": [
+          -443,
+          8,
+          1885
+        ],
+        "turns": 0,
+        "pairSha256": "01dfd8ef9f251ec2bc90264db3bfbd5f6e78cafc77554281ccea836ad0e24121",
+        "reason": "plot-plot"
+      }
+    ],
+    "unresolved": [],
+    "existing": [],
+    "hints": [],
+    "grantsPlacementAuthority": false
+  },
+  "head": "2ca023a518b97a922341397737e2f7fd68071fbc",
+  "revision": 1891,
+  "cameraPin": "708d5ac6f0a02b319fab00962905b5f3d6e244169d260ffdcd9edd1d46c006ea",
+  "manifestPin": "6115ddf7a2911f729d47857dd350ca4aba3fa425059ad1f2e7e8c074cc7b6947",
+  "inputPin": "4f512ead178a0fc70cab52688218308cdab83d1f2fd61c43a07c5ad4548eadd4",
+  "receiptPin": "bcf2b86c7e49f1b0eee217e07a466d64e904132a04628753e41bf84b9c28e3fc",
+  "healthPlanPin": "9d8e659148dd6c0c51aa5f7b81d2b25eada9d2f83b4dd18576d52bf83d90aa91",
+  "healthStatic": {
+    "ready": true,
+    "state": "canonical-health-wiring-and-native-scope-ready",
+    "registration": {
+      "mode": "worker-free",
+      "source": "r1:harbor-office:temperate:medium:001",
+      "version": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+      "occupation": null,
+      "workerKey": null,
+      "contractSha256": "a82c4fe366ff0b8608967a30a2776cc0b429300315121a05b637d35ce431868f"
+    },
+    "binding": {
+      "scope": {
+        "worldId": "world:602213",
+        "profileId": "mythwrought-world-ascension-v120",
+        "generation": "civ:ordinary-single-shop-player-health"
+      },
+      "site": "civ:surface-v1:602213:-1:2",
+      "source": "r1:harbor-office:temperate:medium:001",
+      "sourceVersion": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+      "placementSha256": "e9591b77b4e9b0f799b7fcd876551fe3b4309056e668914fe5185c76278f1169",
+      "pavedStageSha256": "bb017d4eacd5f38836028cae60ba748c7b9f1655eb5b341ba07cfac2dd0e1b47",
+      "workerFree": true
+    },
+    "authority": false,
+    "actualHealth": false,
+    "restore": "runtime-only-not-proven",
+    "source": "r1:harbor-office:temperate:medium:001",
+    "version": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+    "placementContractSha256": "a82c4fe366ff0b8608967a30a2776cc0b429300315121a05b637d35ce431868f",
+    "manifestSha256": "6115ddf7a2911f729d47857dd350ca4aba3fa425059ad1f2e7e8c074cc7b6947",
+    "pairSha256": "01dfd8ef9f251ec2bc90264db3bfbd5f6e78cafc77554281ccea836ad0e24121",
+    "nativeSha256": "4275faf8114b6298392a729023226708af4aae4f1eca452ab59ca12665f32dad",
+    "classification": "village"
+  },
+  "expected": [
+    "e9591b77b4e9b0f799b7fcd876551fe3b4309056e668914fe5185c76278f1169",
+    "bb017d4eacd5f38836028cae60ba748c7b9f1655eb5b341ba07cfac2dd0e1b47"
+  ],
+  "expectedBanks": {
+    "base": "27bb7910af2341cbada9f89eb95f05628ff66edd90df044c1b594456ebf1d436",
+    "profile": "b34edcb23b82deae3235126e5c3e912c2bd9e98a8be354aea5f2166493860f0a",
+    "pack2": "d7e1acaac8e1b27aa91688cb81f2eff7e1e850f2ecae59b68fb1713265c9d5c2",
+    "manual14": "de182866651793fea79654f912e2ea0adc0ce347e484f7337774d214265bfb1e",
+    "pack5": "c2f7f4361eaacd3ee09e6e4a562a6f30848b50b5492f25fd70dae7602c2a7582",
+    "pack3": "810a298e5cfc23d640f98bf067d4534c583f693dd94bffd235ced0b0db6cd8b3",
+    "constructionFence": "9aa5979c7bd7c5115762330ddc97e7927632a191422321d8207e2f27d3c933f8"
+  },
+  "route": [
+    [
+      -428.5,
+      5.93017578125,
+      1881.5
+    ],
+    [
+      -427.5,
+      6,
+      1881.5
+    ],
+    [
+      -427.4,
+      6,
+      1881.5
+    ],
+    [
+      -427.4,
+      6,
+      1882.5
+    ],
+    [
+      -427.4,
+      6,
+      1883.5
+    ],
+    [
+      -427.4,
+      7,
+      1884.5
+    ],
+    [
+      -427.4,
+      8,
+      1885.5
+    ],
+    [
+      -427.4,
+      9,
+      1886.5
+    ],
+    [
+      -427.5,
+      9,
+      1887.5
+    ],
+    [
+      -428.5,
+      9,
+      1887.5
+    ],
+    [
+      -429.5,
+      9,
+      1887.5
+    ],
+    [
+      -430.5,
+      9,
+      1887.5
+    ],
+    [
+      -431.5,
+      9,
+      1887.5
+    ],
+    [
+      -432.5,
+      9,
+      1887.5
+    ],
+    [
+      -433.5,
+      9,
+      1887.5
+    ],
+    [
+      -433.5,
+      9,
+      1888.5
+    ],
+    [
+      -433.5,
+      9,
+      1889.5
+    ],
+    [
+      -433.5,
+      9,
+      1890.5
+    ],
+    [
+      -433.5,
+      9,
+      1891.5
+    ],
+    [
+      -434.5,
+      9,
+      1891.5
+    ],
+    [
+      -435.5,
+      9,
+      1891.5
+    ],
+    [
+      -436.5,
+      9,
+      1891.5
+    ],
+    [
+      -436.5,
+      9,
+      1892.5
+    ],
+    [
+      -436.5,
+      9,
+      1893.5
+    ],
+    [
+      -436.5,
+      9,
+      1894.5
+    ],
+    [
+      -436.5,
+      9,
+      1895.5
+    ],
+    [
+      -436.5,
+      9,
+      1896.5
+    ],
+    [
+      -436.5,
+      9,
+      1897.5
+    ],
+    [
+      -436.5,
+      9,
+      1898.5
+    ],
+    [
+      -436.5,
+      9,
+      1899.5
+    ],
+    [
+      -436.5,
+      9,
+      1900.5
+    ],
+    [
+      -436.5,
+      9,
+      1901.5
+    ],
+    [
+      -436.5,
+      9,
+      1902.5
+    ],
+    [
+      -436.5,
+      9,
+      1903.5
+    ],
+    [
+      -436.5,
+      9,
+      1904.5
+    ],
+    [
+      -436.5,
+      9,
+      1905.5
+    ],
+    [
+      -435.5,
+      9,
+      1905.5
+    ],
+    [
+      -434.5,
+      9,
+      1905.5
+    ],
+    [
+      -433.5,
+      9,
+      1905.5
+    ],
+    [
+      -433.5,
+      9,
+      1906.5
+    ],
+    [
+      -433.5,
+      9,
+      1907.5
+    ],
+    [
+      -432.5,
+      9,
+      1907.5
+    ],
+    [
+      -432.5,
+      9,
+      1908.5
+    ],
+    [
+      -431.5,
+      9,
+      1908.5
+    ],
+    [
+      -430.5,
+      9,
+      1908.5
+    ],
+    [
+      -429.5,
+      9,
+      1908.5
+    ],
+    [
+      -428.5,
+      9,
+      1908.5
+    ],
+    [
+      -427.5,
+      9,
+      1908.5
+    ],
+    [
+      -426.5,
+      9,
+      1908.5
+    ],
+    [
+      -425.5,
+      9,
+      1908.5
+    ],
+    [
+      -424.5,
+      9,
+      1908.5
+    ],
+    [
+      -423.5,
+      9,
+      1908.5
+    ],
+    [
+      -422.5,
+      9,
+      1908.5
+    ],
+    [
+      -421.5,
+      9,
+      1908.5
+    ],
+    [
+      -420.5,
+      9,
+      1908.5
+    ],
+    [
+      -419.5,
+      9,
+      1908.5
+    ],
+    [
+      -418.5,
+      9,
+      1908.5
+    ],
+    [
+      -417.5,
+      9,
+      1908.5
+    ],
+    [
+      -416.5,
+      9,
+      1908.5
+    ],
+    [
+      -415.5,
+      9,
+      1908.5
+    ],
+    [
+      -415.5,
+      9,
+      1907.5
+    ],
+    [
+      -415.5,
+      9,
+      1906.5
+    ],
+    [
+      -415.5,
+      9,
+      1905.5
+    ],
+    [
+      -415.5,
+      9,
+      1904.5
+    ],
+    [
+      -415.5,
+      9,
+      1903.5
+    ],
+    [
+      -415.5,
+      9,
+      1902.5
+    ],
+    [
+      -415.5,
+      9,
+      1903.5
+    ],
+    [
+      -415.5,
+      9,
+      1904.5
+    ],
+    [
+      -416.5,
+      9,
+      1904.5
+    ],
+    [
+      -417.5,
+      9,
+      1904.5
+    ],
+    [
+      -418.5,
+      9,
+      1904.5
+    ],
+    [
+      -419.5,
+      9,
+      1904.5
+    ],
+    [
+      -419.5,
+      9,
+      1905.5
+    ],
+    [
+      -419.5,
+      9,
+      1906.5
+    ],
+    [
+      -419.5,
+      9,
+      1907.5
+    ],
+    [
+      -420.5,
+      9,
+      1907.5
+    ],
+    [
+      -420.5,
+      9,
+      1908.5
+    ],
+    [
+      -421.5,
+      9,
+      1908.5
+    ],
+    [
+      -422.5,
+      9,
+      1908.5
+    ],
+    [
+      -423.5,
+      9,
+      1908.5
+    ],
+    [
+      -424.5,
+      9,
+      1908.5
+    ],
+    [
+      -425.5,
+      9,
+      1908.5
+    ],
+    [
+      -425.5,
+      9,
+      1909.5
+    ],
+    [
+      -425.5,
+      9,
+      1910.5
+    ],
+    [
+      -425.5,
+      9,
+      1911.5
+    ],
+    [
+      -426.5,
+      9,
+      1911.5
+    ],
+    [
+      -427.5,
+      9,
+      1911.5
+    ],
+    [
+      -427.5,
+      9,
+      1912.5
+    ],
+    [
+      -427.5,
+      9,
+      1913.5
+    ],
+    [
+      -427.5,
+      9,
+      1914.5
+    ],
+    [
+      -427.5,
+      9,
+      1915.5
+    ],
+    [
+      -427.5,
+      9,
+      1916.5
+    ],
+    [
+      -427.5,
+      9,
+      1917.5
+    ],
+    [
+      -427.5,
+      9,
+      1918.5
+    ]
+  ],
+  "role": {
+    "kind": "passive-public-access",
+    "worker": false,
+    "priceCoins": null,
+    "rooms": [
+      "front-public-city-registry",
+      "west-long-paper-archive",
+      "east-short-shipping-desk",
+      "central-roofed-crosspath",
+      "rear-city-harbor-paper"
+    ],
+    "fixtures": [
+      {
+        "label": "blank-port-registration",
+        "point": [
+          -435,
+          9,
+          1890
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "label": "customs-folder",
+        "point": [
+          -419,
+          9,
+          1890
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "label": "historical-chart-box",
+        "point": [
+          -438,
+          9,
+          1905
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "label": "dry-trade-ledger",
+        "point": [
+          -417,
+          9,
+          1902
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "label": "old-harbor-archival-pillar",
+        "point": [
+          -427,
+          9,
+          1910
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "label": "harbor-license-book",
+        "point": [
+          -427,
+          9,
+          1918
+        ],
+        "asset": "live:wood",
+        "id": 4
+      },
+      {
+        "label": "temperate-trim-block-sample",
+        "point": [
+          -424,
+          9,
+          1892
+        ],
+        "asset": "pack1:002",
+        "id": 10
+      }
+    ]
+  },
+  "errors": [],
+  "rooms": [],
+  "health": [
+    {
+      "label": "warm-boot",
+      "ready": true,
+      "reason": "actual-leased-creature-health100",
+      "health": 100,
+      "healthAuthority": "canonical",
+      "observerReady": true
+    }
+  ],
+  "network": [
+    {
+      "label": "warm",
+      "offlineTransport": true,
+      "serviceWorker": true,
+      "htmlSha256": "4f0860ee0cd3a8ff615f62b9156f55f0c36dea9e9e45cd1daee09105791ae2be",
+      "navigatorOnline": false,
+      "documentURL": "http://127.0.0.1:55965/?alpha-preview"
+    }
+  ],
+  "actualInstalled": false,
+  "imageReviewPending": true,
+  "runnerSha256": "beae124f5e89591287b93865d4e4d76f168ee1fc9a4d32bcc0c37d90a01233fc",
+  "browserCustody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:55965",
+    "profileAbsentMs": 1798770401949,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798770402657,
+        "requests": [
+          {
+            "requestId": "4FD92A8B1B8A80994D9CC687D274D9B8",
+            "method": "GET",
+            "url": "http://127.0.0.1:55965/preboot",
+            "ms": 1798770402667
+          },
+          {
+            "requestId": "02503C0580C4968D2C1072D2EDB37CBD",
+            "method": "GET",
+            "url": "http://127.0.0.1:55965/?alpha-preview",
+            "ms": 1798770418151
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "4FD92A8B1B8A80994D9CC687D274D9B8",
+            "url": "http://127.0.0.1:55965/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798770402673
+          },
+          {
+            "requestId": "02503C0580C4968D2C1072D2EDB37CBD",
+            "url": "http://127.0.0.1:55965/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798770418153
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:55965/preboot",
+            "ms": 1798770402676
+          },
+          {
+            "url": "http://127.0.0.1:55965/?alpha-preview",
+            "ms": 1798770418156
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:55965/preboot",
+            "ms": 1798770402660
+          },
+          {
+            "url": "http://127.0.0.1:55965/?alpha-preview",
+            "ms": 1798770418146
+          }
+        ]
+      }
+    ]
+  },
+  "worker": {
+    "release": "20261231-alpha-temperatelarge-carpenter-practical-790",
+    "count": 2415
+  },
+  "qualification": [
+    {
+      "active": true,
+      "naturalBirthAllowed": false,
+      "site": "civ:surface-v1:602213:-1:2",
+      "seed": 602213,
+      "generator": "mythwrought-world-ascension-v120",
+      "placementSha256": "e9591b77b4e9b0f799b7fcd876551fe3b4309056e668914fe5185c76278f1169",
+      "pavedStageSha256": "bb017d4eacd5f38836028cae60ba748c7b9f1655eb5b341ba07cfac2dd0e1b47"
+    }
+  ],
+  "ok": false,
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    base: '27bb7910af2341cbada9f89eb95f05628ff66edd90df044c1b594456ebf1d436',\n-   constructionFence: '9aa5979c7bd7c5115762330ddc97e7927632a191422321d8207e2f27d3c933f8',\n    manual14: 'de182866651793fea79654f912e2ea0adc0ce347e484f7337774d214265bfb1e',\n    pack2: 'd7e1acaac8e1b27aa91688cb81f2eff7e1e850f2ecae59b68fb1713265c9d5c2',\n    pack3: '810a298e5cfc23d640f98bf067d4534c583f693dd94bffd235ced0b0db6cd8b3',\n    pack5: 'c2f7f4361eaacd3ee09e6e4a562a6f30848b50b5492f25fd70dae7602c2a7582',\n    profile: 'b34edcb23b82deae3235126e5c3e912c2bd9e98a8be354aea5f2166493860f0a'\n"
+}

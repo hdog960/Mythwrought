@@ -1,0 +1,56 @@
+{
+  "authority": false,
+  "actualBrowser": false,
+  "profileModified": false,
+  "rawReportSha256": "245a526919a331e3d185d065e419c953fa0c2fa86d5c59c7de0a9a26bcde0005",
+  "pairSha256": "01dfd8ef9f251ec2bc90264db3bfbd5f6e78cafc77554281ccea836ad0e24121",
+  "origin": "http://127.0.0.1:55965",
+  "key": "mythwrought-mountain-v8-isolated-v1:mythwrought-v002-world-602213-civ-ordinary-sites-v1",
+  "exactIndexedRoads": [
+    "-429,5,1881",
+    "-430,4,1881",
+    "-431,4,1881"
+  ],
+  "actualIndexedName": "Yarrowbrook",
+  "actualIndexValueSha256": "af7188fe6a40e916bfbbbb8be3f00cbc94879c586feda312792645f43462a9b3",
+  "exactMatch": true,
+  "actualLatestSequence": "25",
+  "actualLatestFile": "000004.log",
+  "observedVersions": [
+    {
+      "file": "000004.log",
+      "sequence": "25",
+      "type": 1,
+      "valueSha256": "af7188fe6a40e916bfbbbb8be3f00cbc94879c586feda312792645f43462a9b3"
+    },
+    {
+      "file": "000007.ldb",
+      "sequence": "25",
+      "type": 1,
+      "valueSha256": "af7188fe6a40e916bfbbbb8be3f00cbc94879c586feda312792645f43462a9b3"
+    }
+  ],
+  "files": [
+    {
+      "file": "000004.log",
+      "sha256": "f0bf9de9e7d2fc6f74cc39d96c849455591091920a20d97154b32747525a6212",
+      "bytes": 237861
+    },
+    {
+      "file": "000005.ldb",
+      "sha256": "062aad37222fc28c995f71f3c6d9b3e44081369e2a19d3a0c7a4a3bd6dd26516",
+      "bytes": 75114
+    },
+    {
+      "file": "000006.log",
+      "sha256": "466b48b4b2e92ccda4d6363080a9ecf1628ec86e830510e617ef0f545721400e",
+      "bytes": 928
+    },
+    {
+      "file": "000007.ldb",
+      "sha256": "1b73c6a26fe11c7f9a9395ecf683f108986148b7201039a70966609ecfa38d87",
+      "bytes": 66696
+    }
+  ],
+  "readMethod": "Read-only LevelDB table and WAL data blocks with CRC32C, raw Snappy decoding, exact target origin/storage key and latest sequence; no user profile reads."
+}

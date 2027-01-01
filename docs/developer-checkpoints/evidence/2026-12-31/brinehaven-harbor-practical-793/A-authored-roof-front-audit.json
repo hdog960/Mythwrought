@@ -1,0 +1,272 @@
+{
+  "authority": false,
+  "source": "db0cb419a587469bc624c404448d8068bf9fc98c62984926b6078f9652556e41",
+  "contract": "a82c4fe366ff0b8608967a30a2776cc0b429300315121a05b637d35ce431868f",
+  "reportSha256": "de276fcf92f28b3524911d9988467d42811481ccf37f2ddefb61a1fc148656cc",
+  "sourceArchitecturalIntent": "full middle-sized lattice office with two different-sized inner courtyards, connected five rooms, pitched supports and no economic gameplay",
+  "footprintTopology": "source-authored nonrectangular polygon; traced perimeter and concave negative-space courtyards",
+  "roofY": {
+    "9": 50,
+    "10": 306,
+    "11": 264,
+    "12": 206,
+    "13": 144,
+    "14": 80
+  },
+  "roofAssets": {
+    "live:stone": 380,
+    "pack3:023": 269,
+    "live:wood": 322,
+    "pack4:030": 79
+  },
+  "roofProjectionNoAuthoredCoverage": [
+    {
+      "min": [
+        11,
+        11
+      ],
+      "max": [
+        21,
+        21
+      ],
+      "noAuthoredRoofColumns": 121
+    },
+    {
+      "min": [
+        22,
+        25
+      ],
+      "max": [
+        30,
+        28
+      ],
+      "noAuthoredRoofColumns": 36
+    }
+  ],
+  "sourceRoofRows": 1050,
+  "actualWarmSavedColdRoofExact": {
+    "count": 3239,
+    "roof": 1050,
+    "failures": [],
+    "ok": true
+  },
+  "sourcePortal": [
+    [
+      15,
+      1,
+      1
+    ],
+    [
+      15,
+      2,
+      1
+    ]
+  ],
+  "authoredFrame": [
+    {
+      "at": [
+        14,
+        1,
+        1
+      ],
+      "role": "wall",
+      "asset": "live:wood",
+      "orientation": "none",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "at": [
+        14,
+        2,
+        1
+      ],
+      "role": "wall",
+      "asset": "live:wood",
+      "orientation": "none",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "at": [
+        16,
+        1,
+        1
+      ],
+      "role": "wall",
+      "asset": "live:wood",
+      "orientation": "none",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "at": [
+        16,
+        2,
+        1
+      ],
+      "role": "wall",
+      "asset": "live:wood",
+      "orientation": "none",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "at": [
+        15,
+        0,
+        1
+      ],
+      "role": "foundation",
+      "asset": "live:stone",
+      "orientation": "none",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "at": [
+        15,
+        3,
+        1
+      ],
+      "role": "wall",
+      "asset": "live:wood",
+      "orientation": "none",
+      "occupancy": {
+        "kind": "full-cell",
+        "bounds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "registeredEntrance": {
+    "at": [
+      15,
+      1,
+      1
+    ],
+    "facing": "north",
+    "road": true
+  },
+  "worldPortal": [
+    -428,
+    9,
+    1886
+  ],
+  "front": [
+    {
+      "file": "room-front.png",
+      "sha256": "d089506ea50912dfedbf57f48f55400188f3f4efc6b7cc6d46500152c97285f1",
+      "target": [
+        -428,
+        9,
+        1886
+      ],
+      "pose": {
+        "x": -428.5,
+        "z": 1881.5,
+        "feet": 5.929990023777953,
+        "yaw": 0.19739555984988075,
+        "seed": 602213,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": [
+        260,
+        275
+      ]
+    },
+    {
+      "file": "room-cold-front.png",
+      "sha256": "c2925c18be509b462a6a67595587be9d2ff4e080d878c0ae0691c7fa99124234",
+      "target": [
+        -428,
+        9,
+        1886
+      ],
+      "pose": {
+        "x": -428.5,
+        "z": 1881.5,
+        "feet": 5.931021701999998,
+        "yaw": 0.19739555984988075,
+        "seed": 602213,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": [
+        261,
+        277
+      ]
+    }
+  ],
+  "actualGroundedInwardOutwardPoints": [
+    94,
+    94
+  ],
+  "actualPortalAir": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "authoredWeatherproofOrArtApproved": false
+}
