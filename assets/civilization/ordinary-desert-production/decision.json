@@ -2,32 +2,42 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 793,
+  "priorProductionVersions": 794,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:greenhouse:snow:large:001",
-      "sourceVersion": "6ccbb17bb0381da85314fc2dd7c01f63d20c2ec1c938817260be0d3603bbf246",
+      "canonicalId": "r2:tailor:mountain:small:01",
+      "sourceVersion": "07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6",
       "source": {
-        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-greenhouse-stock-fitted-source-only/snow/successor-source.json",
-        "blob": "03f6d3880fe94d6493e6fbc5c71eb02b5340ddfc"
+        "path": "docs/developer-checkpoints/evidence/2026-12-30/scout-trade-two-fitted-source-only/tailor/successor-source.json",
+        "blob": "79abd0d8931f5da9d9fc68a1837c8ff072f2a7d7"
       },
-      "role": "inventory-clerk",
+      "role": "tailor",
       "classes": [
-        "town"
+        "village"
       ],
       "turns": 0,
-      "biome": "snow",
-      "prefabDependenciesSha256": "7dda8b75bf9e00cf09e284d71600bcdd8f75fe709b12b7221a227bdf6673f94b",
-      "placementContractSha256": "787cf33f97f2318b28372186105613cbef4d2f1121bc38c5f68dd89afe31a520",
-      "native": "sha256:7dda8b75bf9e00cf09e284d71600bcdd8f75fe709b12b7221a227bdf6673f94b#r1:greenhouse:snow:large:001",
-      "originalVisual": "sha256:7dda8b75bf9e00cf09e284d71600bcdd8f75fe709b12b7221a227bdf6673f94b#r1:greenhouse:snow:large:001",
-      "functional": "sha256:6d2646739cb5fbe2cf7837683be587292ecc8524bc14f50c58f38de4aa916342#r1:greenhouse:snow:large:001",
-      "placementReceipt": "sha256:1bcd794b41712af0c67e8925288edd8818e60ccfc8c2622963c1486d19578eb4#r1:greenhouse:snow:large:001",
-      "prefabQualificationReceiptSha256": "093c682fbc3bb3c3181425a656dc779820233a13bfd10bbeefade837b46e9c26",
+      "biome": "mountain",
+      "prefabDependenciesSha256": "641c2b8abd3bba2b3ece2a9c0746b2faca7cb010e0593d5f3e36fe4755c67edd",
+      "placementContractSha256": "a49f1ff52b1aed3c220fe3e2f034a22bad413a6be1658cc434c610f04339bda6",
+      "native": "sha256:641c2b8abd3bba2b3ece2a9c0746b2faca7cb010e0593d5f3e36fe4755c67edd#r2:tailor:mountain:small:01",
+      "originalVisual": "sha256:641c2b8abd3bba2b3ece2a9c0746b2faca7cb010e0593d5f3e36fe4755c67edd#r2:tailor:mountain:small:01",
+      "functional": "sha256:88c768c48bef078cddfe4194c8b0dc14d7b1513971f09b64fad8f866f7b4cba4#r2:tailor:mountain:small:01",
+      "placementReceipt": "sha256:b9e8ac013f8bdd9a42db09b382cdc4899381641ef68765f3a26055226da44959#r2:tailor:mountain:small:01",
+      "prefabQualificationReceiptSha256": "72513f863bb83f01fca93210604503faf6a78cd7c972638e62d88773e93abb78",
       "siteQualificationReceiptsSha256": [
-        "1bcd794b41712af0c67e8925288edd8818e60ccfc8c2622963c1486d19578eb4",
-        "108214503afd3423a71ce718cb116cfa856e5fa3f81e6b73b5f58cdfc8d8b1f5"
+        "b9e8ac013f8bdd9a42db09b382cdc4899381641ef68765f3a26055226da44959",
+        "ddd6b7041f5d901caa8e13c6577f398e4d972646f78a4a325679d667925fff08"
+      ],
+      "staffedJobEvidenceSha256": [
+        "88c768c48bef078cddfe4194c8b0dc14d7b1513971f09b64fad8f866f7b4cba4",
+        "560effc51f9936724e8ae305560ac0639ca3266b072c532d6a0a4cda1be6902b",
+        "de5eec6e0069bfdac16e1b67deca74a11b078285e9a847c16e8d724cfe8a9872",
+        "9a78afd87da158c4e816d97c96976b1ff5302e550e0a26e1cfc982eeedff2123",
+        "01b41503a202ae79815ecd481d4b270ce532ee1a14225e168545f90a9b238eed",
+        "6119788840cc7d6ad95fc5a02dcc35d266daea4e07c6007b8035b083511a983c",
+        "6f9ce6c375b46b14d5b662cce83878e55098f6759e5646e66ddb8be32926ff6e",
+        "2c492495549fcf061ef22da61ea9d005db9f230befad0f29632578619450abb2"
       ]
     }
   ]

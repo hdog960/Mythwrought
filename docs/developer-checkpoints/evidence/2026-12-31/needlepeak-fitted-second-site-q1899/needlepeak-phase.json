@@ -1,0 +1,201 @@
+{
+  "phase": "warm",
+  "scope": {
+    "site": "civ:surface-v1:188502:-5:-3",
+    "seed": 188502,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:tailor:mountain:small:01",
+    "sourceVersion": "07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6",
+    "origin": [
+      -3352,
+      5,
+      -1900
+    ],
+    "turns": 0
+  },
+  "sourceVersion": "07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6",
+  "sourcePayloadSha256": "07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6",
+  "pairSha256": "c63b5c216109ff7ec036fce4bb87746447d75b314d82b1a052b005a550fc629d",
+  "nativeReportSha256": "11b527594084ab65d900754520c16bdf63e77137edfda208f68d6446d655b6dd",
+  "manifestSha256": "267a54b2457cb651fabba9d87151255f68b7591ca627b690ad22992e67052f55",
+  "planSha256": "eadaafd9fdad1cd8a4c0f422d300b97f476462486e111af745645b306b3abb0b",
+  "sourceVisualSha256": "4731d5050a2c56ff328871702104b5333a8df3576fde132ca500b31261fcfd32",
+  "before": "622e842bdc51f89c8554ebaaf35732924fc87e7b03890038bc06ffc85fb8bcc1",
+  "after": "21ff8f7a6ee4c16c5a9657f6313336b6bfc807ac179d8ee5a7bb0d0b71520e0b",
+  "audit": [
+    {
+      "label": "broad-1",
+      "when": "before",
+      "readiness": {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 0.4046000000000005,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -3367.5,
+          "z": -1886.5,
+          "feet": 10.001601743,
+          "yaw": 1.5707963267948966,
+          "seed": 188502,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      }
+    },
+    {
+      "label": "broad-1",
+      "when": "after",
+      "readiness": {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 1.2795999999999987,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -3367.5,
+          "z": -1886.5,
+          "feet": 10.001601743,
+          "yaw": 1.5707963267948966,
+          "seed": 188502,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      }
+    },
+    {
+      "label": "broad-2",
+      "when": "before",
+      "readiness": {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 1.3310999999999986,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -3313.5,
+          "z": -1886.5,
+          "feet": 9.001667549999999,
+          "yaw": -1.5707963267948966,
+          "seed": 188502,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      }
+    },
+    {
+      "label": "broad-2",
+      "when": "after",
+      "readiness": {
+        "state": "ready",
+        "measured": {
+          "health": 100,
+          "elapsed": 2.297599999999999,
+          "authority": "canonical"
+        },
+        "firstHealth": 100,
+        "customer": {
+          "x": -3313.5,
+          "z": -1886.5,
+          "feet": 9.001667549999999,
+          "yaw": -1.5707963267948966,
+          "seed": 188502,
+          "creative": false,
+          "onGround": true
+        },
+        "lease": true
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "label": "broad-1",
+      "image": "source-exterior-0.png",
+      "sha256": "2867552c8fc904a9059e629ca3bece4a5308d125afdd8648ebb51004e18cf4cc",
+      "frame": 87,
+      "envelopes": [
+        {
+          "bounds": [
+            -0.9390249325782831,
+            0.9390249325782829,
+            -0.40674264502544616,
+            0.4071363253583351
+          ],
+          "behind": 0,
+          "corners": 21408
+        },
+        {
+          "bounds": [
+            -0.9390249325782831,
+            0.9390249325782829,
+            -0.40674264502544616,
+            0.4071363253583351
+          ],
+          "behind": 0,
+          "corners": 21408
+        }
+      ],
+      "expected": [
+        "-209,-118",
+        "-209,-119",
+        "-210,-118",
+        "-210,-119"
+      ]
+    },
+    {
+      "label": "broad-2",
+      "image": "source-exterior-1.png",
+      "sha256": "47d72288b400475d8ceed751218bfb1872f8ccaa909c1f94626afcffeb03ba12",
+      "frame": 134,
+      "envelopes": [
+        {
+          "bounds": [
+            -0.9380610015114247,
+            0.9380610015114249,
+            -0.3719893186039272,
+            0.3724301018536908
+          ],
+          "behind": 0,
+          "corners": 21408
+        },
+        {
+          "bounds": [
+            -0.9380610015114247,
+            0.9380610015114249,
+            -0.3719893186039272,
+            0.3724301018536908
+          ],
+          "behind": 0,
+          "corners": 21408
+        }
+      ],
+      "expected": [
+        "-209,-118",
+        "-209,-119",
+        "-210,-118",
+        "-210,-119"
+      ]
+    }
+  ],
+  "owners": [
+    "-209,-118",
+    "-209,-119",
+    "-210,-118",
+    "-210,-119"
+  ],
+  "rootReviewPending": true,
+  "verified": false,
+  "admitted": false,
+  "authority": false
+}

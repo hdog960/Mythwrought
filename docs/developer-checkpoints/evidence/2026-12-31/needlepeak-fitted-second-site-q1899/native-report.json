@@ -1,0 +1,577 @@
+{
+  "ownerObservation": {
+    "queueRevision": 1885,
+    "snapshotSha256": "1e98e814cc9641b21cdabb5ceba2305094590b4b15908cc9c05fe4cb752bfd79",
+    "archiveSha256": "2a91a10d7f8485b8d109f8941b30a9e172d47cc2816475ee83eed5d063352799"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 188502,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:188502:-5:-3",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      -3336,
+      7,
+      -1920
+    ],
+    "radius": 16,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      1,
+      400
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "terrainReach": 96,
+  "terrainCenter": [
+    -3341,
+    -1887
+  ],
+  "archiveReads": 1,
+  "transferReads": 0,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r2:tailor:mountain:small:01",
+      "sourceVersion": "07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6",
+      "role": "commerce",
+      "state": "native-placement",
+      "centers": 0,
+      "attempts": 0,
+      "indexedRefusals": 0,
+      "screenedPoseRefusals": 0,
+      "refusals": {},
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -3352,
+          5,
+          -1900
+        ],
+        "turns": 0,
+        "foundations": 0,
+        "stageSha256": "29469d97e1b372cba5de195084e822db960f2d22174c1fb6dc4caceaff3d2a81",
+        "mountedEntrances": [
+          {
+            "at": [
+              -3341,
+              7,
+              -1900
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "role": "tailor",
+          "nativeWorkday": {
+            "route": [
+              [
+                -3340.5,
+                7,
+                -1877.5
+              ],
+              [
+                -3340.5,
+                7,
+                -1878.5
+              ],
+              [
+                -3340.5,
+                7,
+                -1879.5
+              ],
+              [
+                -3340.5,
+                7,
+                -1880.5
+              ],
+              [
+                -3339.5,
+                7,
+                -1880.5
+              ],
+              [
+                -3338.5,
+                7,
+                -1880.5
+              ],
+              [
+                -3337.5,
+                7,
+                -1880.5
+              ]
+            ],
+            "publicCell": [
+              -3338,
+              7,
+              -1883
+            ],
+            "fixtures": [
+              {
+                "at": [
+                  14,
+                  2,
+                  18
+                ],
+                "asset": "pack5:086",
+                "variant": "ledger-service",
+                "orientation": 2,
+                "authoredUse": "service-counter"
+              },
+              {
+                "at": [
+                  13,
+                  2,
+                  5
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  17,
+                  2,
+                  9
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  16,
+                  2,
+                  16
+                ],
+                "asset": "pack5:087",
+                "variant": "stepped-market-tray",
+                "orientation": 1,
+                "authoredUse": "display-shelves"
+              },
+              {
+                "at": [
+                  3,
+                  2,
+                  9
+                ],
+                "asset": "pack4:058",
+                "numericId": 171,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  5,
+                  2,
+                  13
+                ],
+                "asset": "pack4:058",
+                "numericId": 171,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  4,
+                  2,
+                  23
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  11,
+                  2,
+                  23
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              },
+              {
+                "at": [
+                  18,
+                  2,
+                  23
+                ],
+                "asset": "pack4:059",
+                "numericId": 172,
+                "orientation": 0
+              }
+            ],
+            "sourceOwnedUpper": [],
+            "lanternMoves": [],
+            "lanternSupports": []
+          },
+          "publicCourse": {
+            "forward": {
+              "ok": true,
+              "frames": 272,
+              "reached": 20,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 272,
+              "reached": 20,
+              "reason": null
+            }
+          }
+        },
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "site": "civ:surface-v1:188502:-5:-3",
+            "seed": 188502,
+            "generator": "mythwrought-world-ascension-v120"
+          },
+          "classification": "village",
+          "plot": {
+            "canonicalId": "r2:tailor:mountain:small:01",
+            "sourceVersion": "07a85fdafb415e53526edeecb1750417bc6261e694e153b3b71ae71e224a66a6",
+            "origin": [
+              -3352,
+              5,
+              -1900
+            ],
+            "turns": 0
+          },
+          "contractSha256": "a49f1ff52b1aed3c220fe3e2f034a22bad413a6be1658cc434c610f04339bda6",
+          "placementSha256": "29469d97e1b372cba5de195084e822db960f2d22174c1fb6dc4caceaff3d2a81",
+          "mountedImageSha256": "77bf6e3f01636be51636ae8bc5feff90d362dcb21eeddbd86c7605b8a44ba630",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                -3341,
+                7,
+                -1900
+              ],
+              "facing": "north"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": -3341,
+              "feet": 6,
+              "z": -1905
+            },
+            "approachRoadEnd": {
+              "x": -3341,
+              "feet": 6,
+              "z": -1905
+            },
+            "course": [
+              {
+                "x": -3341,
+                "feet": 6,
+                "z": -1905
+              },
+              {
+                "x": -3340.9,
+                "feet": 6,
+                "z": -1905
+              },
+              {
+                "x": -3340.9,
+                "feet": 6,
+                "z": -1904
+              },
+              {
+                "x": -3340.9,
+                "feet": 6,
+                "z": -1903
+              },
+              {
+                "x": -3340.9,
+                "feet": 6,
+                "z": -1902
+              },
+              {
+                "x": -3340.9,
+                "feet": 6,
+                "z": -1901
+              },
+              {
+                "x": -3340.9,
+                "feet": 7,
+                "z": -1900
+              },
+              {
+                "x": -3341,
+                "feet": 7,
+                "z": -1899
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 110,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "1a4f09999a32069fe5c86f638820c9b33e64e315bfb4608d11eb3d9d1b44ac23"
+        },
+        "shiftPlan": {
+          "job": "needlepeak:tailor",
+          "intents": {
+            "travel": [
+              "walk-to-tailor-counter",
+              "return-to-cutting-hall"
+            ],
+            "rest": [
+              "staff-tailor-counter",
+              "prepare-winter-coats"
+            ]
+          },
+          "appearance": "aw:seed-trader",
+          "course": [
+            [
+              -3340.5,
+              7,
+              -1877.5
+            ],
+            [
+              -3340.5,
+              7,
+              -1878.5
+            ],
+            [
+              -3340.5,
+              7,
+              -1879.5
+            ],
+            [
+              -3340.5,
+              7,
+              -1880.5
+            ],
+            [
+              -3339.5,
+              7,
+              -1880.5
+            ],
+            [
+              -3338.5,
+              7,
+              -1880.5
+            ],
+            [
+              -3337.5,
+              7,
+              -1880.5
+            ]
+          ],
+          "owners": [
+            {
+              "key": "-209,-118",
+              "cell": [
+                -3341,
+                6,
+                -1878
+              ]
+            }
+          ],
+          "counter": [
+            -3338,
+            7,
+            -1883
+          ],
+          "aside": [
+            [
+              -3339,
+              7,
+              -1883
+            ],
+            [
+              -3340,
+              7,
+              -1883
+            ]
+          ],
+          "point": [
+            -3339.5,
+            7,
+            -1882.5
+          ],
+          "protectedKeys": [
+            "-209,-118"
+          ],
+          "ranked": [
+            [
+              [
+                -3339,
+                7,
+                -1883
+              ],
+              [
+                -3340,
+                7,
+                -1883
+              ]
+            ],
+            [
+              [
+                -3337,
+                7,
+                -1883
+              ],
+              [
+                -3336,
+                7,
+                -1883
+              ]
+            ],
+            [
+              [
+                -3338,
+                7,
+                -1884
+              ],
+              [
+                -3339,
+                7,
+                -1884
+              ]
+            ],
+            [
+              [
+                -3338,
+                7,
+                -1884
+              ],
+              [
+                -3337,
+                7,
+                -1884
+              ]
+            ],
+            [
+              [
+                -3339,
+                7,
+                -1883
+              ],
+              [
+                -3339,
+                7,
+                -1882
+              ]
+            ],
+            [
+              [
+                -3337,
+                7,
+                -1883
+              ],
+              [
+                -3337,
+                7,
+                -1882
+              ]
+            ],
+            [
+              [
+                -3339,
+                7,
+                -1883
+              ],
+              [
+                -3339,
+                7,
+                -1884
+              ]
+            ],
+            [
+              [
+                -3337,
+                7,
+                -1883
+              ],
+              [
+                -3337,
+                7,
+                -1884
+              ]
+            ]
+          ],
+          "rejected": {
+            "blocked": 2
+          }
+        },
+        "ownerReview": {
+          "queueRevision": 1885,
+          "snapshotSha256": "1e98e814cc9641b21cdabb5ceba2305094590b4b15908cc9c05fe4cb752bfd79",
+          "archiveSha256": "2a91a10d7f8485b8d109f8941b30a9e172d47cc2816475ee83eed5d063352799",
+          "geometrySha256": "a3d7e45218fd4ca92a1e7fa4538c745e73ef5112f819f5a8bceb1a5797a7e831",
+          "state": "pending-root-reservation",
+          "advanced": false,
+          "conflicts": [],
+          "unresolved": [],
+          "existing": [],
+          "hints": [],
+          "grantsPlacementAuthority": false
+        },
+        "institutionRoad": {
+          "end": [
+            -3345,
+            7,
+            -1905
+          ],
+          "counts": {},
+          "course": [
+            [
+              -3341,
+              6,
+              -1905
+            ],
+            [
+              -3342,
+              7,
+              -1905
+            ],
+            [
+              -3343,
+              7,
+              -1905
+            ],
+            [
+              -3344,
+              7,
+              -1905
+            ],
+            [
+              -3345,
+              7,
+              -1905
+            ]
+          ],
+          "retainedStart": null
+        },
+        "pavedStageSha256": "1a4f09999a32069fe5c86f638820c9b33e64e315bfb4608d11eb3d9d1b44ac23"
+      }
+    }
+  ],
+  "worldMilliseconds": 7782,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 34867
+}

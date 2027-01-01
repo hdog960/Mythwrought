@@ -1,0 +1,48 @@
+{
+  "authority": false,
+  "canonicalMutation": false,
+  "actualRestoreProven": false,
+  "actualBrowser": false,
+  "baseGitBlobs": {
+    "src/civilization/fitted-bearing-runtime.mjs": "680058e9ad1a29cbd5752d42b53a570b5baf1c34",
+    "src/pack5-integration/construction-layer.mjs": "2a85a15674e53356f8f885d24cb6bae3328354ac"
+  },
+  "baseMatchesCanonicalCurrentAndBothOriginalStages": true,
+  "priorStoneleafStaticReceipt": "97cfbb14cc5453a327e97855ad9efbc5b090c721e2dc7e0d7fa42c37cfa3e326",
+  "needlepeakActualRefusal": "94ffc5e00eb50f6f6356cfe78e16d7dd4b6ecf3ef55bfea3a17a31c2dc7ab857",
+  "stoneleafActualRefusal": "b40b3f8aad7abeb37c0a481dc7f8befdced20be3919820ce6f09c96da35367cb",
+  "exactSourceProfiles": [
+    "r2:bookshop:mountain:medium:01",
+    "r2:tailor:mountain:small:01"
+  ],
+  "testsPassed": 11,
+  "testsFailed": 0,
+  "files": [
+    {
+      "file": "src/civilization/authenticated-fitted-pack5-restore.mjs",
+      "sha256": "88f41288a2a9e96008726d8fbb8a81300a39bfda67a8c000949af59f53ff3565"
+    },
+    {
+      "file": "src/civilization/fitted-bearing-runtime.mjs",
+      "sha256": "0536db9879997122f78211b17eefc70d20efadad27f68c2939a3c79af2da43a1"
+    },
+    {
+      "file": "src/pack5-integration/construction-layer.mjs",
+      "sha256": "41a030896ba98c8d25ec6e4ec109f8bdd48d23936e208f8d4e4989e2bde666b9"
+    },
+    {
+      "file": "needlepeak-exact-fitted-restore.test.mjs",
+      "sha256": "eb17f795d2390f123baf9c6077d07b0345088c94e6379628ef15779954059660"
+    },
+    {
+      "file": "stoneleaf-exact-fitted-restore.test.mjs",
+      "sha256": "02b55ecbb43a5459904b78177d72167d5d46ce198ef22e9b4d3acb107e5638b3"
+    },
+    {
+      "file": "combined-static-tests.log",
+      "sha256": "3a6e720949297114ef65094fa0065504a168aa96ee88e4385a05004dff9e68e4"
+    }
+  ],
+  "scope": "Exact two source profiles only, unchanged real fitted owner token and all neighbor rechecks, prior bank identity, no new placement permission, no broad fallback. Mock loaded prior records tests only; actual hydration unproved.",
+  "next": "Root-only isolated clone actual warm/cold source readback and exact renderer verification under corrected manifest, old failures retained. Needlepeak failed before role, still requires genuine full gameplay; Stoneleaf existing role/Save/cold retained and only exact missing fixture supplement may be needed."
+}
