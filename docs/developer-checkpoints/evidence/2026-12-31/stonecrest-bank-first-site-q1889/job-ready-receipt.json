@@ -1,0 +1,179 @@
+{
+  "schema": "mythwrought.ledger-clerk-job-ready.v1",
+  "id": "r2:bank:mountain:large:01",
+  "version": "d2fab0f351e51c44038696d8c8f5c8d87be8653ea8a0f73399541b726dcefce8",
+  "ordinarySitesVerified": 1,
+  "admitted": false,
+  "verifiedFunctional": true,
+  "cataloged": false,
+  "role": "clerk",
+  "workerId": "civ:surface-v1:188502:-3:-2:bank:clerk",
+  "service": "Check the bank ledger",
+  "scope": {
+    "site": "civ:surface-v1:188502:-3:-2",
+    "seed": 188502,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "settlement": {
+    "id": "civ:surface-v1:188502:-3:-2",
+    "biome": "mountain",
+    "classification": "town",
+    "name": "Screebridge"
+  },
+  "origin": [
+    -1802,
+    15,
+    -1258
+  ],
+  "turns": 0,
+  "routeStops": 11,
+  "fixtures": [
+    {
+      "at": [
+        -1793,
+        17,
+        -1253
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1791,
+        17,
+        -1253
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1789,
+        17,
+        -1253
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1787,
+        17,
+        -1253
+      ],
+      "numericId": 216,
+      "orientation": 0,
+      "variant": "ledger-service",
+      "pack5": "pack5:086"
+    },
+    {
+      "at": [
+        -1799,
+        17,
+        -1249
+      ],
+      "numericId": 221,
+      "orientation": 0,
+      "variant": "cartographers-oak-desk",
+      "pack5": "pack5:091"
+    },
+    {
+      "at": [
+        -1797,
+        17,
+        -1240
+      ],
+      "numericId": 223,
+      "orientation": 0,
+      "variant": "runesworn-stone-altar",
+      "pack5": "pack5:093"
+    },
+    {
+      "at": [
+        -1794,
+        17,
+        -1239
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1783,
+        17,
+        -1239
+      ],
+      "numericId": 170,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1791,
+        24,
+        -1255
+      ],
+      "numericId": 165,
+      "orientation": 0
+    },
+    {
+      "at": [
+        -1789,
+        17,
+        -1240
+      ],
+      "numericId": 224,
+      "orientation": 1,
+      "variant": "citadel-ironbound-leaves",
+      "pack5": "pack5:094"
+    },
+    {
+      "at": [
+        -1791,
+        17,
+        -1258
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    },
+    {
+      "at": [
+        -1791,
+        18,
+        -1258
+      ],
+      "numericId": 67,
+      "orientation": 0,
+      "pack2": true,
+      "open": true
+    }
+  ],
+  "settingsSave": "World edits verified and saved",
+  "originClosed": "ECONNREFUSED",
+  "reportSha256": "4cf5ada22cf44b09dce61478c07e5250b81f3f338fd3307aa086ca485fb15b26",
+  "nativePairSha256": "472a15db9209db2584472b72362a84576db3ce7d389304777210fb39e4e64f2e",
+  "nativeReportSha256": "060a19182e1970856709b9cc233fc03521b3e9bfd452b2992007541f75f48511",
+  "manifestSha256": "24c8e63305edc1c912e15a47b1cc19cabf926c05d905120416ce3581ea560cb4",
+  "runnerSha256": "b57307b5e999b96f89353585f96fd432b87fd91e4c5e08d893ee0b2943499cea",
+  "placementContractSha256": "6f1eac5d03a4ca881bd59403fa959fc93187cddb1da4616385a04e84106c4c16",
+  "placementSha256": "59ce81b5689ee78dde6b826262ef34497cbb0b9b3fb10e5018c546cff2e82fe1",
+  "pavingSha256": "b8967621a5ef6ac6f2a3038040b55cf75ed06dc569fe13418b4ff873a65f511b",
+  "ledgerSha256": "1911f8dd586af0d17035e19752ce9813d7dab797ea424d5bb43e7b7a24ac5434",
+  "workdaySha256": "4349b588abaee31e406f186b280f3211feccc9666d6be991b064f8d40f2e08b0",
+  "coldAuditSha256": "f6fa00e741b8ddd50824225b036e1b5437fae837cc74824d7da182926f858c8f",
+  "screenshots": {
+    "front": "e30b819ab9c2ab31a9c2fd263fa2cca775c619a3fd81b45c46e96c8be150d734",
+    "interior": "a887c5741e7b4843b606f12b87521756048dc03ec6623d0e789b672ec7fc0617",
+    "journal": "dd7c26a0fbe3c881d51ce548bc9fdf7462333f0d056381fce3f57ddee5c41d8c",
+    "settings-save": "bfa240c57d268502d0ca197688fd98db403f720a1db1f2af348ed49ccfdc6954",
+    "cold-front": "16812fba64142187670adcca66382ee553a8efcdf3fe8ac2a3a497fd069bde59",
+    "cold-clerk": "99b0d0cac5cb514044436b303837325bdf23dbb62a0a41b2c5cebca1b0fa4978"
+  }
+}
