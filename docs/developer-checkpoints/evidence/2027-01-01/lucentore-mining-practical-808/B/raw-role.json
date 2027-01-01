@@ -1,0 +1,463 @@
+{
+  "authority": false,
+  "head": "1bbc0280edd20eebb981eadd37c365af90c7056b",
+  "revision": 1931,
+  "source": {
+    "id": "r3a:mining-workshop:enchanted-forest:small:1",
+    "version": "015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead",
+    "contract": "096d0f4bd44b5ed587f0d36d6bf027321cf10f4afcedce6b832d3c4447ac1458"
+  },
+  "scope": {
+    "seed": 483343,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:483343:78:-9"
+  },
+  "role": {
+    "contract": {
+      "canonicalId": "r3a:mining-workshop:enchanted-forest:small:1",
+      "sourceVersion": "015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead",
+      "placementContractSha256": "096d0f4bd44b5ed587f0d36d6bf027321cf10f4afcedce6b832d3c4447ac1458",
+      "building": "Lucent Ore Staging",
+      "biome": "enchanted-forest",
+      "size": "small",
+      "classification": "village",
+      "turns": 0,
+      "key": "r3a-mining-workshop-enchanted-forest-small-1",
+      "occupation": "mining-workshop",
+      "displayName": "Mining Workshop",
+      "intents": {
+        "travel": [
+          "carry-flint-flakes",
+          "return-to-preparation"
+        ],
+        "rest": [
+          "deliver-flint-flakes",
+          "prepare-flint-flakes"
+        ]
+      },
+      "publicShift": 0,
+      "registryGeneration": "civ-r3a-mining-workshop-enchanted-forest-small-1-worker-v1",
+      "stockPolicyRevision": "adventure:ad6:r3a-mining-workshop-enchanted-forest-small-1-workday-v1",
+      "extents": {
+        "x": 23,
+        "z": 30
+      },
+      "gate": [
+        10,
+        2,
+        29
+      ],
+      "floor": {
+        "asset": "pack1:007",
+        "variant": "lower"
+      },
+      "route": [
+        [
+          7,
+          1.5,
+          7
+        ],
+        [
+          8,
+          1.5,
+          7
+        ],
+        [
+          9,
+          1.5,
+          7
+        ],
+        [
+          10,
+          1.5,
+          7
+        ],
+        [
+          11,
+          1.5,
+          7
+        ],
+        [
+          11,
+          1.5,
+          8
+        ],
+        [
+          11,
+          1.5,
+          9
+        ],
+        [
+          11,
+          1.5,
+          10
+        ],
+        [
+          11,
+          1.5,
+          11
+        ],
+        [
+          11,
+          1.5,
+          12
+        ],
+        [
+          11,
+          1.5,
+          13
+        ],
+        [
+          11,
+          1.5,
+          14
+        ],
+        [
+          11,
+          1.5,
+          15
+        ],
+        [
+          11,
+          1.5,
+          16
+        ],
+        [
+          12,
+          1.5,
+          16
+        ],
+        [
+          13,
+          1.5,
+          16
+        ],
+        [
+          13,
+          1.5,
+          17
+        ],
+        [
+          13,
+          1.5,
+          18
+        ],
+        [
+          13,
+          1.5,
+          19
+        ],
+        [
+          13,
+          1.5,
+          20
+        ],
+        [
+          13,
+          1.5,
+          21
+        ],
+        [
+          13,
+          1.5,
+          22
+        ]
+      ],
+      "publicCell": [
+        13,
+        1.5,
+        23
+      ],
+      "fixtures": [
+        {
+          "at": [
+            6,
+            2,
+            7
+          ],
+          "asset": "pack1:007",
+          "orientation": 0,
+          "numericId": 15,
+          "variant": "lower"
+        },
+        {
+          "at": [
+            14,
+            2,
+            22
+          ],
+          "asset": "pack4:057",
+          "orientation": 0,
+          "numericId": 170
+        }
+      ],
+      "sourceLineage": "source-local-mining-inset",
+      "priorRoleCredit": false,
+      "priorPlacementCredit": false
+    },
+    "route": [
+      [
+        60216.5,
+        8.5,
+        -6669.5
+      ],
+      [
+        60217.5,
+        8.5,
+        -6669.5
+      ],
+      [
+        60218.5,
+        8.5,
+        -6669.5
+      ],
+      [
+        60219.5,
+        8.5,
+        -6669.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6669.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6668.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6667.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6666.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6665.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6664.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6663.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6662.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6661.5
+      ],
+      [
+        60220.5,
+        8.5,
+        -6660.5
+      ],
+      [
+        60221.5,
+        8.5,
+        -6660.5
+      ],
+      [
+        60222.5,
+        8.5,
+        -6660.5
+      ],
+      [
+        60222.5,
+        8.5,
+        -6659.5
+      ],
+      [
+        60222.5,
+        8.5,
+        -6658.5
+      ],
+      [
+        60222.5,
+        8.5,
+        -6657.5
+      ],
+      [
+        60222.5,
+        8.5,
+        -6656.5
+      ],
+      [
+        60222.5,
+        8.5,
+        -6655.5
+      ],
+      [
+        60222.5,
+        8.5,
+        -6654.5
+      ]
+    ],
+    "publicCell": [
+      60222,
+      8.5,
+      -6654
+    ]
+  },
+  "interiors": {
+    "rooms": [
+      {
+        "id": "workzone-0",
+        "accessNode": "zone-0"
+      },
+      {
+        "id": "workzone-1",
+        "accessNode": "zone-1"
+      },
+      {
+        "id": "workzone-2",
+        "accessNode": "zone-2"
+      }
+    ],
+    "courses": [
+      {
+        "from": "entry",
+        "to": "zone-0",
+        "positions": 23,
+        "movementTicks": [
+          312,
+          312
+        ]
+      },
+      {
+        "from": "zone-0",
+        "to": "zone-1",
+        "positions": 9,
+        "movementTicks": [
+          115,
+          115
+        ]
+      },
+      {
+        "from": "zone-1",
+        "to": "zone-2",
+        "positions": 8,
+        "movementTicks": [
+          101,
+          101
+        ]
+      }
+    ]
+  },
+  "entry": {
+    "kind": "candidate-only-stock-native-entrance-course",
+    "version": 1,
+    "scope": {
+      "seed": 483343,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": "civ:surface-v1:483343:78:-9"
+    },
+    "classification": "village",
+    "plot": {
+      "canonicalId": "r3a:mining-workshop:enchanted-forest:small:1",
+      "sourceVersion": "015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead",
+      "origin": [
+        60209,
+        7,
+        -6677
+      ],
+      "turns": 0
+    },
+    "contractSha256": "096d0f4bd44b5ed587f0d36d6bf027321cf10f4afcedce6b832d3c4447ac1458",
+    "placementSha256": "94f5209079d8e7fcd06f16d3a21a857d839b1e5ace008da9ae65acea00f14fb8",
+    "mountedImageSha256": "7ee7f3ef04d0f5cb5653f649396629b50dddaab724a74c367df599ba2c22d4bc",
+    "walkedStage": "placement",
+    "winner": {
+      "entrance": {
+        "index": 0,
+        "at": [
+          60219,
+          9,
+          -6648
+        ],
+        "facing": "south"
+      },
+      "offset": 0.1,
+      "roadStart": {
+        "x": 60219,
+        "feet": 5,
+        "z": -6643
+      },
+      "approachRoadEnd": {
+        "x": 60219,
+        "feet": 5,
+        "z": -6643
+      },
+      "course": [
+        {
+          "x": 60219,
+          "feet": 5,
+          "z": -6643
+        },
+        {
+          "x": 60219.1,
+          "feet": 5,
+          "z": -6643
+        },
+        {
+          "x": 60219.1,
+          "feet": 5,
+          "z": -6644
+        },
+        {
+          "x": 60219.1,
+          "feet": 6,
+          "z": -6645
+        },
+        {
+          "x": 60219.1,
+          "feet": 7,
+          "z": -6646
+        },
+        {
+          "x": 60219.1,
+          "feet": 8,
+          "z": -6647
+        },
+        {
+          "x": 60219.1,
+          "feet": 8.5,
+          "z": -6648
+        },
+        {
+          "x": 60219,
+          "feet": 8.5,
+          "z": -6649
+        }
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 88,
+        "reached": 8,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 158,
+        "reached": 8,
+        "reason": null
+      }
+    }
+  },
+  "bankPath": "D:/MW-CIV-LucentOre-Bearing-Successor-Private-q1930/q1931-lucentore-mining-B-483343-exact-native-bank.json",
+  "bankPin": "d7216a132239b4d7a88894239567cc3dc8e73e70ae27cf0ec1cc9cdb285109b3"
+}

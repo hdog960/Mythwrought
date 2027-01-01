@@ -1,0 +1,246 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:77651:14:-53",
+    "seed": 77651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3a:mining-workshop:enchanted-forest:small:1",
+    "sourceVersion": "015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead",
+    "origin": [
+      11063,
+      8,
+      -40206
+    ],
+    "turns": 0
+  },
+  "name": "Mosswick",
+  "role": "mining-workshop",
+  "workerId": "civ:surface-v1:77651:14:-53:r3a-mining-workshop-enchanted-forest-small-1:mining-workshop",
+  "fixtures": [
+    {
+      "at": [
+        6,
+        2,
+        7
+      ],
+      "asset": "pack1:007",
+      "orientation": 0,
+      "numericId": 15,
+      "variant": "lower",
+      "point": [
+        11069,
+        10,
+        -40199
+      ]
+    },
+    {
+      "at": [
+        14,
+        2,
+        22
+      ],
+      "asset": "pack4:057",
+      "orientation": 0,
+      "numericId": 170,
+      "point": [
+        11077,
+        10,
+        -40184
+      ]
+    }
+  ],
+  "route": {
+    "route": [
+      [
+        11070.5,
+        9.5,
+        -40198.5
+      ],
+      [
+        11071.5,
+        9.5,
+        -40198.5
+      ],
+      [
+        11072.5,
+        9.5,
+        -40198.5
+      ],
+      [
+        11073.5,
+        9.5,
+        -40198.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40198.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40197.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40196.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40195.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40194.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40193.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40192.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40191.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40190.5
+      ],
+      [
+        11074.5,
+        9.5,
+        -40189.5
+      ],
+      [
+        11075.5,
+        9.5,
+        -40189.5
+      ],
+      [
+        11076.5,
+        9.5,
+        -40189.5
+      ],
+      [
+        11076.5,
+        9.5,
+        -40188.5
+      ],
+      [
+        11076.5,
+        9.5,
+        -40187.5
+      ],
+      [
+        11076.5,
+        9.5,
+        -40186.5
+      ],
+      [
+        11076.5,
+        9.5,
+        -40185.5
+      ],
+      [
+        11076.5,
+        9.5,
+        -40184.5
+      ],
+      [
+        11076.5,
+        9.5,
+        -40183.5
+      ]
+    ],
+    "publicCell": [
+      11076,
+      9.5,
+      -40183
+    ]
+  },
+  "customerWalk": [
+    [
+      11076.5,
+      9.5,
+      -40180.5
+    ],
+    [
+      11076.5,
+      9.5,
+      -40181.5
+    ],
+    [
+      11076.5,
+      9.5,
+      -40182.5
+    ]
+  ],
+  "placementContractSha256": "096d0f4bd44b5ed587f0d36d6bf027321cf10f4afcedce6b832d3c4447ac1458",
+  "supply": {
+    "canonicalId": "r3a:mining-workshop:enchanted-forest:small:1",
+    "itemId": "artifice:material:flint-flake",
+    "crafting": {
+      "schemaVersion": 1,
+      "id": "artifice:recipe:flint-flake",
+      "stationRef": "artifice:candidate-station:handcraft",
+      "ingredients": [
+        {
+          "itemId": "artifice:material:flint-shard",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "artifice:material:flint-flake",
+          "quantity": 2
+        }
+      ],
+      "durationTicks": 8,
+      "requirements": {
+        "status": "pending-owner-mapping"
+      },
+      "unlock": {
+        "kind": "candidate-starter"
+      },
+      "authority": "isolated-candidate"
+    },
+    "capacity": 8,
+    "foundingLots": 4
+  },
+  "browserDependencies": {
+    "version": "1.64.1",
+    "moduleSha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+    "packageSha256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+    "executableSha256": "15462c6d9bfd83f047f47944637c605a0493e0dd973007d936a36678d6c001d4"
+  },
+  "qualificationRequired": true,
+  "exterior": {
+    "owners": 8,
+    "views": 2,
+    "canvas": {
+      "width": 1252,
+      "height": 595,
+      "aspect": 2.104201680672269
+    },
+    "aspect": 2.104201680672269
+  },
+  "installed": false,
+  "actualEntryPreflight": true,
+  "authority": false,
+  "actualInstalled": false,
+  "proposalSchema": "mythwrought.material-installed-render-practical-private.v1",
+  "strictDenseCertified": false,
+  "ownerReceiptSha256": "aa85bad8cee2b262ee5a9b6f233f7fe936be9670e449e04ab7cd85167f207437",
+  "configSha256": "acf3ec2a99de6d1db9b2421bc279fc921ce30f94800360b27ef91285c6e06e05"
+}

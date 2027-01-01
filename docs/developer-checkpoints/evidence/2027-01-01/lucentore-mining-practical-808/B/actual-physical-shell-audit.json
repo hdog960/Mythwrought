@@ -1,0 +1,80 @@
+{
+  "authority": false,
+  "source": "015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead",
+  "site": "civ:surface-v1:483343:78:-9",
+  "reportSha256": "78a09fd473042da8938fd0cb5bc6b9d62af7147ae9a2afa0cc5d95afc704b821",
+  "actualCompleteShellReadback": true,
+  "actualShellCells": 1580,
+  "exactRoofCells": 575,
+  "sourceCells": 3075,
+  "nativeExactFullSourceProof": "1d40704522d49e0447a5c253743be645cfcf87bebb0b1edd6490e23377454c65",
+  "allPhysicalOwnerBankBytesWarmColdEqual": true,
+  "otherSourceRowsNotClaimedAsDirectActorFramePhysicalReadback": 1495,
+  "warmBeforeAfterColdBeforeAfterEqual": true,
+  "phases": [
+    {
+      "phase": "worker",
+      "witnessSha256": "34f6564121bbc98e5430c08f4efd38dbab499f28dd5d056e6a662281bf29fd88",
+      "physicalSha256": "90a7f05bd4fa74474ab1f3a5f975edbb02bf4d90ac6aac95de70d902694dd8c1",
+      "observed": 1580
+    },
+    {
+      "phase": "cold-worker",
+      "witnessSha256": "fb6e4a9a36b1228cfba5a8e4546ad639a022403e7b0ec7afeab334f9ae4fde08",
+      "physicalSha256": "90a7f05bd4fa74474ab1f3a5f975edbb02bf4d90ac6aac95de70d902694dd8c1",
+      "observed": 1580
+    }
+  ],
+  "opening": {
+    "local": {
+      "kind": "entrance",
+      "x": 10,
+      "y": 2,
+      "z": 29,
+      "width": 2,
+      "height": 3,
+      "facing": "south"
+    },
+    "voids": [
+      [
+        10,
+        2,
+        29
+      ],
+      [
+        10,
+        3,
+        29
+      ],
+      [
+        10,
+        4,
+        29
+      ],
+      [
+        11,
+        2,
+        29
+      ],
+      [
+        11,
+        3,
+        29
+      ],
+      [
+        11,
+        4,
+        29
+      ]
+    ],
+    "frontPin": "cd4ab36ef6863bdb8c347c81b0ced5b2ce2171ab07967cec52a9ef187f6d2673",
+    "sourceJambFirstHit": [
+      60220,
+      12,
+      -6648
+    ],
+    "grounded": true,
+    "doorClear": true,
+    "foreground20of20": true
+  }
+}

@@ -2,45 +2,43 @@
   "schema": "mythwrought.original-service-production.v1",
   "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
   "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
-  "priorProductionVersions": 806,
+  "priorProductionVersions": 807,
   "newlyAdmitted": 1,
   "entries": [
     {
-      "canonicalId": "r1:lighthouse:temperate:small:001",
-      "sourceVersion": "6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1",
+      "canonicalId": "r3a:mining-workshop:enchanted-forest:small:1",
+      "sourceVersion": "015aeecffc97a2d8a08b30ff99101ca8b56a7bd5580c1817af0ca132d5423ead",
       "source": {
-        "path": "docs/developer-checkpoints/evidence/2026-12-31/scout3-lazy-17-source-only/r1_lighthouse_temperate_small_001/successor-source.json",
-        "blob": "cb426726ad1aabf1c75b32b374d22024f134be49"
+        "path": "docs/developer-checkpoints/evidence/2027-01-01/lucentore-structural-bearing-source-only/successor-source.json",
+        "blob": "eae9f68d947e5aa22d5f35e20a3587697b5f5965"
       },
-      "role": "passive-public-access",
+      "role": "mining-workshop",
       "classes": [
         "village"
       ],
       "turns": 0,
-      "biome": "temperate",
-      "prefabDependenciesSha256": "4fdc9a907e810be05645790ef583ea887dd3278f25acadd17dcb8783702d57cc",
-      "placementContractSha256": "761934b92f21206ccd28fef2059f20812f7637dacc7f5a318f80d1647d25eaa9",
-      "native": "sha256:4fdc9a907e810be05645790ef583ea887dd3278f25acadd17dcb8783702d57cc#r1:lighthouse:temperate:small:001",
-      "originalVisual": "sha256:4fdc9a907e810be05645790ef583ea887dd3278f25acadd17dcb8783702d57cc#r1:lighthouse:temperate:small:001",
-      "functional": "sha256:c2382101e0ee9edd89ec01f4b47d10c4f18512650dbeee922e0c9b48be481815#r1:lighthouse:temperate:small:001",
-      "placementReceipt": "sha256:3ba45d488157ee19da88c646446eb503e1770001c7175dbe53478f557402f62e#r1:lighthouse:temperate:small:001",
-      "prefabQualificationReceiptSha256": "00754d502b6e47482ffa2d125e3e9c8716bfe5855f0e437446787657635e02a6",
+      "biome": "enchanted-forest",
+      "prefabDependenciesSha256": "9243a5c90ffd72384aeb5927873247902e4b5d9c5cfa473631ffb0649727dfdc",
+      "placementContractSha256": "096d0f4bd44b5ed587f0d36d6bf027321cf10f4afcedce6b832d3c4447ac1458",
+      "native": "sha256:9243a5c90ffd72384aeb5927873247902e4b5d9c5cfa473631ffb0649727dfdc#r3a:mining-workshop:enchanted-forest:small:1",
+      "originalVisual": "sha256:9243a5c90ffd72384aeb5927873247902e4b5d9c5cfa473631ffb0649727dfdc#r3a:mining-workshop:enchanted-forest:small:1",
+      "functional": "sha256:162831a2ed2b985e2bf2cf84562af0cf70d728a8da67aba2250f92b7d9f77e27#r3a:mining-workshop:enchanted-forest:small:1",
+      "placementReceipt": "sha256:c21b5c97477f6f9e054e5da33edb9443de693dc12bc3e06c1c4c0d2d19fdcffa#r3a:mining-workshop:enchanted-forest:small:1",
+      "prefabQualificationReceiptSha256": "9d63697b31aad22e1af2a34b6d8fe074ec9937364ec9bb25df6c521d35ea3a6d",
       "siteQualificationReceiptsSha256": [
-        "3ba45d488157ee19da88c646446eb503e1770001c7175dbe53478f557402f62e",
-        "75048cacd878e62ad1afb800bcabd3d5bcce9d8f27ea123cf9a48acfeb9cb863"
+        "c21b5c97477f6f9e054e5da33edb9443de693dc12bc3e06c1c4c0d2d19fdcffa",
+        "ff62132856d0625efd81967a25210fd67eebcb6e183b383f3ded172204400e18"
       ],
-      "productionReceivingParity": {
-        "canonicalId": "r1:lighthouse:temperate:small:001",
-        "sourceVersion": "6c4f573da6bf86d8b76bd08704cc50c7b0252f6ee51fbb2122b76f4b264100f1",
-        "classes": [
-          "village"
-        ],
-        "turns": [
-          0
-        ],
-        "doorSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "overlaySha256": "55f769980f3c1eb58242fc0468379cbb028aab8a0f94b5c515c2c7f148efa561"
-      }
+      "staffedJobEvidenceSha256": [
+        "162831a2ed2b985e2bf2cf84562af0cf70d728a8da67aba2250f92b7d9f77e27",
+        "767d7e030a2a5820147356f833dfa1446350c04b0f5bba5069b579ca32c43737",
+        "a3a2ea1fe11ee9072514f808b1934ece76267d3c25b03be5f309bfe881ef593d",
+        "5f4cf368e771ba8f30c24bcc42dcd66362393f92e516a10d275c24b712591a49",
+        "78a09fd473042da8938fd0cb5bc6b9d62af7147ae9a2afa0cc5d95afc704b821",
+        "6cc60df7adcd9d39678d76a8630fbcb9469d085115309f769d7ff4a3b5146e5c",
+        "62f77793254640dd5f2c037a94d8ecd2524a2d8fecc031cad6d967932b234e25",
+        "1eac6b1f9274c10fe1e8ad94a56a9c701ab4f61c3c0586c02ad5f73e54f752ce"
+      ]
     }
   ]
 }

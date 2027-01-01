@@ -1,0 +1,8959 @@
+{
+  "authority": false,
+  "source": "337c48067ecc93fa611d7c964c9d6832a870daa0cae9f80ec588816bcca26400",
+  "contract": "e9884c70b7cf0f1f96693ed8c1c41d7a9a3324885dea2cb991bbdb513a600454",
+  "site": "civ:surface-v1:77651:14:-53",
+  "reportSha": "f61712e7b639305d82161d7770de7e3f31b5cb696133380e71b74d382613ca32",
+  "nativePairSha": "04f74cf7235ac5f5e4e803b3936a235ba5d18245d9deaa5ecf8ee233e9684add",
+  "nativeManual14Sha": "4c5a13ce81b6c573acc59dbb3c12f0fdebf5575a751a920a648167618b4cbf59",
+  "persistedOwnerBankEquality": true,
+  "actualOwnerBankPins": {
+    "base": "47b8e87765d783d92b70006d87c55177214f5aab732c6bcd28251b51f125d902",
+    "profile": "acaec6d15edb0f442ebb2e5172b57032195ce6508f52219e05d5413c4e5204ff",
+    "pack2": "6afeaa947be144aaf5a89c47220f2f6775917a76f3da587b15fb6324cc6aa44a",
+    "manual14": "9d8b4f3057f653c71f134090307efaea38af4459fece2ccc8179272532acd912",
+    "pack5": "c10d59eef4d46d10157279dba43db6cc23cae5d41fc36d8a35810fee9b287265",
+    "pack3": "3d704c6871ae1c66461823349d3ff4ede387f6d1f11a541f1753cf791794a493",
+    "constructionFence": "2e3e48bc6731d8aeb4f923ecf440622bdc05a30a94ce0b1e2ccc75d6680c211c"
+  },
+  "manualRows": 2283,
+  "actualReadbackShellRows": 1580,
+  "counts": {
+    "wall": {
+      "total": 97,
+      "attached": 1,
+      "unsupported": 96
+    },
+    "entry-frame": {
+      "total": 2,
+      "attached": 0,
+      "unsupported": 2
+    },
+    "support-pier": {
+      "total": 11,
+      "attached": 0,
+      "unsupported": 11
+    },
+    "workroom-partition": {
+      "total": 15,
+      "attached": 4,
+      "unsupported": 11
+    }
+  },
+  "records": [
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        0
+      ],
+      "localBelow": [
+        0,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        1
+      ],
+      "localBelow": [
+        0,
+        1,
+        1
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40205
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40205
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40205
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        2
+      ],
+      "localBelow": [
+        0,
+        1,
+        2
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40204
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40204
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40204
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        3
+      ],
+      "localBelow": [
+        0,
+        1,
+        3
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40203
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40203
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40203
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        4
+      ],
+      "localBelow": [
+        0,
+        1,
+        4
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40202
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40202
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40202
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        5
+      ],
+      "localBelow": [
+        0,
+        1,
+        5
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40201
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40201
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40201
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        6
+      ],
+      "localBelow": [
+        0,
+        1,
+        6
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40200
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40200
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40200
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        7
+      ],
+      "localBelow": [
+        0,
+        1,
+        7
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40199
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40199
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40199
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        8
+      ],
+      "localBelow": [
+        0,
+        1,
+        8
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40198
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40198
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40198
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        9
+      ],
+      "localBelow": [
+        0,
+        1,
+        9
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40197
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40197
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40197
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        10
+      ],
+      "localBelow": [
+        0,
+        1,
+        10
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40196
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40196
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40196
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        11
+      ],
+      "localBelow": [
+        0,
+        1,
+        11
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40195
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40195
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40195
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        12
+      ],
+      "localBelow": [
+        0,
+        1,
+        12
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40194
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40194
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40194
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        13
+      ],
+      "localBelow": [
+        0,
+        1,
+        13
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40193
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40193
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40193
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        14
+      ],
+      "localBelow": [
+        0,
+        1,
+        14
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40192
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40192
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40192
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        15
+      ],
+      "localBelow": [
+        0,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40191
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        16
+      ],
+      "localBelow": [
+        0,
+        1,
+        16
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40190
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40190
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40190
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        17
+      ],
+      "localBelow": [
+        0,
+        1,
+        17
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40189
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40189
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40189
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        18
+      ],
+      "localBelow": [
+        0,
+        1,
+        18
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40188
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40188
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40188
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        19
+      ],
+      "localBelow": [
+        0,
+        1,
+        19
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40187
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40187
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40187
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        20
+      ],
+      "localBelow": [
+        0,
+        1,
+        20
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40186
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40186
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40186
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        21
+      ],
+      "localBelow": [
+        0,
+        1,
+        21
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40185
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40185
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40185
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        22
+      ],
+      "localBelow": [
+        0,
+        1,
+        22
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40184
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40184
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40184
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        23
+      ],
+      "localBelow": [
+        0,
+        1,
+        23
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40183
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40183
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40183
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        24
+      ],
+      "localBelow": [
+        0,
+        1,
+        24
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40182
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40182
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40182
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        25
+      ],
+      "localBelow": [
+        0,
+        1,
+        25
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40181
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40181
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40181
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        26
+      ],
+      "localBelow": [
+        0,
+        1,
+        26
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40180
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40180
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40180
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        27
+      ],
+      "localBelow": [
+        0,
+        1,
+        27
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40179
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40179
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40179
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        28
+      ],
+      "localBelow": [
+        0,
+        1,
+        28
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40178
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40178
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40178
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        0,
+        2,
+        29
+      ],
+      "localBelow": [
+        0,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11063,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11063,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11063,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        1,
+        2,
+        0
+      ],
+      "localBelow": [
+        1,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11064,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11064,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11064,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        1,
+        2,
+        29
+      ],
+      "localBelow": [
+        1,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11064,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11064,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11064,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        2,
+        2,
+        0
+      ],
+      "localBelow": [
+        2,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11065,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11065,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11065,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        2,
+        2,
+        29
+      ],
+      "localBelow": [
+        2,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11065,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11065,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11065,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        3,
+        2,
+        0
+      ],
+      "localBelow": [
+        3,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11066,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11066,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11066,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        3,
+        2,
+        29
+      ],
+      "localBelow": [
+        3,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11066,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11066,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11066,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        4,
+        2,
+        0
+      ],
+      "localBelow": [
+        4,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11067,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11067,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11067,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        4,
+        2,
+        29
+      ],
+      "localBelow": [
+        4,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11067,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11067,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11067,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        5,
+        2,
+        0
+      ],
+      "localBelow": [
+        5,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11068,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11068,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11068,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        5,
+        2,
+        29
+      ],
+      "localBelow": [
+        5,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11068,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11068,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11068,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        6,
+        2,
+        0
+      ],
+      "localBelow": [
+        6,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11069,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11069,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11069,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        6,
+        2,
+        29
+      ],
+      "localBelow": [
+        6,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11069,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11069,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11069,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        7,
+        2,
+        0
+      ],
+      "localBelow": [
+        7,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11070,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11070,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11070,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        7,
+        2,
+        29
+      ],
+      "localBelow": [
+        7,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11070,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11070,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11070,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        8,
+        2,
+        0
+      ],
+      "localBelow": [
+        8,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11071,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11071,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11071,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        8,
+        2,
+        29
+      ],
+      "localBelow": [
+        8,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11071,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11071,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11071,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        9,
+        2,
+        0
+      ],
+      "localBelow": [
+        9,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11072,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11072,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11072,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        10,
+        2,
+        0
+      ],
+      "localBelow": [
+        10,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11073,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11073,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11073,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        11,
+        2,
+        0
+      ],
+      "localBelow": [
+        11,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11074,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11074,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11074,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        12,
+        2,
+        0
+      ],
+      "localBelow": [
+        12,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11075,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11075,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11075,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        13,
+        2,
+        0
+      ],
+      "localBelow": [
+        13,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11076,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11076,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11076,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        13,
+        2,
+        29
+      ],
+      "localBelow": [
+        13,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11076,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11076,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11076,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        14,
+        2,
+        0
+      ],
+      "localBelow": [
+        14,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11077,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11077,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11077,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        14,
+        2,
+        29
+      ],
+      "localBelow": [
+        14,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11077,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11077,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11077,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        15,
+        2,
+        0
+      ],
+      "localBelow": [
+        15,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11078,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11078,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11078,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        15,
+        2,
+        29
+      ],
+      "localBelow": [
+        15,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11078,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11078,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11078,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        16,
+        2,
+        0
+      ],
+      "localBelow": [
+        16,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11079,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11079,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11079,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        16,
+        2,
+        29
+      ],
+      "localBelow": [
+        16,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11079,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11079,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11079,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        17,
+        2,
+        0
+      ],
+      "localBelow": [
+        17,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11080,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11080,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11080,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        17,
+        2,
+        29
+      ],
+      "localBelow": [
+        17,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11080,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11080,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11080,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        18,
+        2,
+        0
+      ],
+      "localBelow": [
+        18,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11081,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11081,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11081,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        18,
+        2,
+        29
+      ],
+      "localBelow": [
+        18,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11081,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11081,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11081,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        0
+      ],
+      "localBelow": [
+        19,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        21
+      ],
+      "localBelow": [
+        19,
+        1,
+        21
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40185
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40185
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40185
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        22
+      ],
+      "localBelow": [
+        19,
+        1,
+        22
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40184
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40184
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40184
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        23
+      ],
+      "localBelow": [
+        19,
+        1,
+        23
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40183
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40183
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40183
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        24
+      ],
+      "localBelow": [
+        19,
+        1,
+        24
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40182
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40182
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40182
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        25
+      ],
+      "localBelow": [
+        19,
+        1,
+        25
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40181
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40181
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40181
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        26
+      ],
+      "localBelow": [
+        19,
+        1,
+        26
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40180
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40180
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40180
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        27
+      ],
+      "localBelow": [
+        19,
+        1,
+        27
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40179
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40179
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40179
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        28
+      ],
+      "localBelow": [
+        19,
+        1,
+        28
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40178
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40178
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40178
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        19,
+        2,
+        29
+      ],
+      "localBelow": [
+        19,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11082,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        20,
+        2,
+        0
+      ],
+      "localBelow": [
+        20,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11083,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11083,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11083,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        20,
+        2,
+        20
+      ],
+      "localBelow": [
+        20,
+        1,
+        20
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11083,
+          10,
+          -40186
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11083,
+          9,
+          -40186
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11083,
+          10,
+          -40186
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        21,
+        2,
+        0
+      ],
+      "localBelow": [
+        21,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11084,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11084,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11084,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        21,
+        2,
+        20
+      ],
+      "localBelow": [
+        21,
+        1,
+        20
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11084,
+          10,
+          -40186
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11084,
+          9,
+          -40186
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11084,
+          10,
+          -40186
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        0
+      ],
+      "localBelow": [
+        22,
+        1,
+        0
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40206
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40206
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        1
+      ],
+      "localBelow": [
+        22,
+        1,
+        1
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40205
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40205
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40205
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        2
+      ],
+      "localBelow": [
+        22,
+        1,
+        2
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40204
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40204
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40204
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        3
+      ],
+      "localBelow": [
+        22,
+        1,
+        3
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40203
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40203
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40203
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        4
+      ],
+      "localBelow": [
+        22,
+        1,
+        4
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40202
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40202
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40202
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        5
+      ],
+      "localBelow": [
+        22,
+        1,
+        5
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40201
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40201
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40201
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        6
+      ],
+      "localBelow": [
+        22,
+        1,
+        6
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40200
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40200
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40200
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        7
+      ],
+      "localBelow": [
+        22,
+        1,
+        7
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40199
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40199
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40199
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        8
+      ],
+      "localBelow": [
+        22,
+        1,
+        8
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40198
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40198
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40198
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        9
+      ],
+      "localBelow": [
+        22,
+        1,
+        9
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40197
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40197
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40197
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        10
+      ],
+      "localBelow": [
+        22,
+        1,
+        10
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40196
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40196
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40196
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        11
+      ],
+      "localBelow": [
+        22,
+        1,
+        11
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40195
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40195
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40195
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        12
+      ],
+      "localBelow": [
+        22,
+        1,
+        12
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40194
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40194
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40194
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        13
+      ],
+      "localBelow": [
+        22,
+        1,
+        13
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40193
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40193
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40193
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        14
+      ],
+      "localBelow": [
+        22,
+        1,
+        14
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40192
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40192
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40192
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        15
+      ],
+      "localBelow": [
+        22,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40191
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        16
+      ],
+      "localBelow": [
+        22,
+        1,
+        16
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40190
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40190
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40190
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        17
+      ],
+      "localBelow": [
+        22,
+        1,
+        17
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40189
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40189
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40189
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        18
+      ],
+      "localBelow": [
+        22,
+        1,
+        18
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40188
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40188
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40188
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        19
+      ],
+      "localBelow": [
+        22,
+        1,
+        19
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40187
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40187
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40187
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "wall",
+      "localAbove": [
+        22,
+        2,
+        20
+      ],
+      "localBelow": [
+        22,
+        1,
+        20
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11085,
+          10,
+          -40186
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11085,
+          9,
+          -40186
+        ],
+        "orientation": 0,
+        "variant": "paired-stone-slab",
+        "supportAt": [
+          11085,
+          8,
+          -40186
+        ]
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "verticalGap": 0,
+      "positiveContact": true,
+      "observedActualShellRow": {
+        "at": [
+          11085,
+          10,
+          -40186
+        ],
+        "kind": "manual14",
+        "asset": "pack1:002",
+        "numericId": 10,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "wall",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "entry-frame",
+      "localAbove": [
+        9,
+        2,
+        29
+      ],
+      "localBelow": [
+        9,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11072,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11072,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11072,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "entry-frame",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "entry-frame",
+      "localAbove": [
+        12,
+        2,
+        29
+      ],
+      "localBelow": [
+        12,
+        1,
+        29
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11075,
+          10,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11075,
+          9,
+          -40177
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11075,
+          10,
+          -40177
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "entry-frame",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        3,
+        2,
+        3
+      ],
+      "localBelow": [
+        3,
+        1,
+        3
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11066,
+          10,
+          -40203
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11066,
+          9,
+          -40203
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11066,
+          10,
+          -40203
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        19,
+        2,
+        3
+      ],
+      "localBelow": [
+        19,
+        1,
+        3
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11082,
+          10,
+          -40203
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40203
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40203
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        3,
+        2,
+        7
+      ],
+      "localBelow": [
+        3,
+        1,
+        7
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11066,
+          10,
+          -40199
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11066,
+          9,
+          -40199
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11066,
+          10,
+          -40199
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        19,
+        2,
+        7
+      ],
+      "localBelow": [
+        19,
+        1,
+        7
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11082,
+          10,
+          -40199
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40199
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40199
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        3,
+        2,
+        11
+      ],
+      "localBelow": [
+        3,
+        1,
+        11
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11066,
+          10,
+          -40195
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11066,
+          9,
+          -40195
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11066,
+          10,
+          -40195
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "691,-2513"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        19,
+        2,
+        11
+      ],
+      "localBelow": [
+        19,
+        1,
+        11
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11082,
+          10,
+          -40195
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40195
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40195
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "692,-2513"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        3,
+        2,
+        15
+      ],
+      "localBelow": [
+        3,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11066,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11066,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11066,
+          10,
+          -40191
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        19,
+        2,
+        15
+      ],
+      "localBelow": [
+        19,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11082,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40191
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        3,
+        2,
+        19
+      ],
+      "localBelow": [
+        3,
+        1,
+        19
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11066,
+          10,
+          -40187
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11066,
+          9,
+          -40187
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11066,
+          10,
+          -40187
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        19,
+        2,
+        19
+      ],
+      "localBelow": [
+        19,
+        1,
+        19
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11082,
+          10,
+          -40187
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11082,
+          9,
+          -40187
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11082,
+          10,
+          -40187
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "692,-2512"
+      }
+    },
+    {
+      "role": "support-pier",
+      "localAbove": [
+        3,
+        2,
+        23
+      ],
+      "localBelow": [
+        3,
+        1,
+        23
+      ],
+      "above": {
+        "asset": "pack1:010",
+        "numericId": 18,
+        "at": [
+          11066,
+          10,
+          -40183
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11066,
+          9,
+          -40183
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0.16,
+          0,
+          0.16,
+          0.84,
+          0.16,
+          0.84
+        ],
+        [
+          0.305,
+          0.16,
+          0.305,
+          0.695,
+          0.82,
+          0.695
+        ],
+        [
+          0.225,
+          0.82,
+          0.225,
+          0.775,
+          1,
+          0.775
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": {
+        "at": [
+          11066,
+          10,
+          -40183
+        ],
+        "kind": "manual14",
+        "asset": "pack1:010",
+        "numericId": 18,
+        "orientation": 0,
+        "variant": "lower",
+        "role": "support-pier",
+        "owner": "691,-2512"
+      }
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        2,
+        2,
+        15
+      ],
+      "localBelow": [
+        2,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11065,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11065,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "paired-stone-slab",
+        "supportAt": [
+          11065,
+          8,
+          -40191
+        ]
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "verticalGap": 0,
+      "positiveContact": true,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        4,
+        2,
+        15
+      ],
+      "localBelow": [
+        4,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11067,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11067,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        5,
+        2,
+        15
+      ],
+      "localBelow": [
+        5,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11068,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11068,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        6,
+        2,
+        15
+      ],
+      "localBelow": [
+        6,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11069,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11069,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        7,
+        2,
+        15
+      ],
+      "localBelow": [
+        7,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11070,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11070,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "paired-stone-slab",
+        "supportAt": [
+          11070,
+          8,
+          -40191
+        ]
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "verticalGap": 0,
+      "positiveContact": true,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        8,
+        2,
+        15
+      ],
+      "localBelow": [
+        8,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11071,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11071,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        9,
+        2,
+        15
+      ],
+      "localBelow": [
+        9,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11072,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11072,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        12,
+        2,
+        15
+      ],
+      "localBelow": [
+        12,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11075,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11075,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        13,
+        2,
+        15
+      ],
+      "localBelow": [
+        13,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11076,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11076,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        14,
+        2,
+        15
+      ],
+      "localBelow": [
+        14,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11077,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11077,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        15,
+        2,
+        15
+      ],
+      "localBelow": [
+        15,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11078,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11078,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "paired-stone-slab",
+        "supportAt": [
+          11078,
+          8,
+          -40191
+        ]
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "verticalGap": 0,
+      "positiveContact": true,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        16,
+        2,
+        15
+      ],
+      "localBelow": [
+        16,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11079,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11079,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        17,
+        2,
+        15
+      ],
+      "localBelow": [
+        17,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11080,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11080,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        18,
+        2,
+        15
+      ],
+      "localBelow": [
+        18,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11081,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11081,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "verticalGap": 0.5,
+      "positiveContact": false,
+      "observedActualShellRow": null
+    },
+    {
+      "role": "workroom-partition",
+      "localAbove": [
+        20,
+        2,
+        15
+      ],
+      "localBelow": [
+        20,
+        1,
+        15
+      ],
+      "above": {
+        "asset": "pack1:002",
+        "numericId": 10,
+        "at": [
+          11083,
+          10,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "lower"
+      },
+      "below": {
+        "asset": "pack1:007",
+        "numericId": 15,
+        "at": [
+          11083,
+          9,
+          -40191
+        ],
+        "orientation": 0,
+        "variant": "paired-stone-slab",
+        "supportAt": [
+          11083,
+          8,
+          -40191
+        ]
+      },
+      "upperBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lowerBoxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "verticalGap": 0,
+      "positiveContact": true,
+      "observedActualShellRow": null
+    }
+  ],
+  "verdict": "Genuine authored unsupported half-block floor-to-wall gap; renderer/source identity intact; HOLD."
+}
