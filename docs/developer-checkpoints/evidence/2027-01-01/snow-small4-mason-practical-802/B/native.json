@@ -1,0 +1,247 @@
+{
+  "authority": false,
+  "candidateOnly": true,
+  "saveUnchanged": true,
+  "sourceUnchanged": true,
+  "productionQualified": false,
+  "actualInstalled": false,
+  "admitted": false,
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 77651,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:77651:121:-55",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      93377,
+      7,
+      -41776
+    ],
+    "radius": 30,
+    "minY": 3,
+    "maxY": 9,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      1,
+      3,
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "townModuleProbe": true,
+  "requestedTurn": 0,
+  "results": [
+    {
+      "canonicalId": "r3:stonemason:snow:small:4",
+      "sourceVersion": "28f68d1e2871e89b806b2ae7e5fbcf5152cbd68aa8ed36251cbe291f2e723539",
+      "producerId": "r3a:stonemason:snow:small:4",
+      "state": "native-placement",
+      "accepted": {
+        "origin": [
+          93279,
+          10,
+          -41766
+        ],
+        "turns": 0,
+        "stageSha256": "eacb5514d93a80be0a461238a32900dc81099ad926a5d5bb6f1fdf4220cd8de5",
+        "pavedStageSha256": "458030c70b4677e3efc4939a4367fd3ded3017b2c2aa34bbc134a2bf6daa3374",
+        "publicApproachCourse": {
+          "kind": "candidate-only-stock-native-entrance-course",
+          "version": 1,
+          "scope": {
+            "seed": 77651,
+            "generator": "mythwrought-world-ascension-v120",
+            "site": "civ:surface-v1:77651:121:-55"
+          },
+          "classification": "town",
+          "plot": {
+            "canonicalId": "r3:stonemason:snow:small:4",
+            "sourceVersion": "28f68d1e2871e89b806b2ae7e5fbcf5152cbd68aa8ed36251cbe291f2e723539",
+            "origin": [
+              93279,
+              10,
+              -41766
+            ],
+            "turns": 0
+          },
+          "contractSha256": "63e72b1fa16540398135c61db7a885cd2f9886ed777a9459ccf6223af96d6f7d",
+          "placementSha256": "eacb5514d93a80be0a461238a32900dc81099ad926a5d5bb6f1fdf4220cd8de5",
+          "mountedImageSha256": "0be47af08c2c7d44baa38c4ca227d1e35a85cdfcc4274a266c4574789ef6cacc",
+          "walkedStage": "placement",
+          "winner": {
+            "entrance": {
+              "index": 0,
+              "at": [
+                93296,
+                12,
+                -41729
+              ],
+              "facing": "south"
+            },
+            "offset": 0.1,
+            "roadStart": {
+              "x": 93296,
+              "feet": 8,
+              "z": -41724
+            },
+            "approachRoadEnd": {
+              "x": 93296,
+              "feet": 8,
+              "z": -41724
+            },
+            "course": [
+              {
+                "x": 93296,
+                "feet": 8,
+                "z": -41724
+              },
+              {
+                "x": 93296.1,
+                "feet": 8,
+                "z": -41724
+              },
+              {
+                "x": 93296.1,
+                "feet": 8,
+                "z": -41725
+              },
+              {
+                "x": 93296.1,
+                "feet": 9,
+                "z": -41726
+              },
+              {
+                "x": 93296.1,
+                "feet": 10,
+                "z": -41727
+              },
+              {
+                "x": 93296.1,
+                "feet": 11,
+                "z": -41728
+              },
+              {
+                "x": 93296.1,
+                "feet": 11.5,
+                "z": -41729
+              },
+              {
+                "x": 93296,
+                "feet": 11.5,
+                "z": -41730
+              }
+            ],
+            "forward": {
+              "ok": true,
+              "frames": 88,
+              "reached": 8,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 158,
+              "reached": 8,
+              "reason": null
+            }
+          },
+          "companionPavingSha256": "458030c70b4677e3efc4939a4367fd3ded3017b2c2aa34bbc134a2bf6daa3374"
+        },
+        "mountedEntrances": [
+          {
+            "at": [
+              93296,
+              12,
+              -41729
+            ],
+            "facing": "south",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "id": "rear-hall",
+              "accessNode": "rear-hall"
+            },
+            {
+              "id": "sales-gallery",
+              "accessNode": "sales-gallery"
+            },
+            {
+              "id": "wood-stock-or-quarry",
+              "accessNode": "wood-stock-or-quarry"
+            },
+            {
+              "id": "dressing-workshop",
+              "accessNode": "dressing-workshop"
+            },
+            {
+              "id": "open-loading-court",
+              "accessNode": "open-loading-court"
+            }
+          ],
+          "courses": [
+            {
+              "from": "entrance",
+              "to": "sales-gallery",
+              "positions": 5,
+              "movementTicks": [
+                58,
+                58
+              ]
+            },
+            {
+              "from": "sales-gallery",
+              "to": "rear-hall",
+              "positions": 30,
+              "movementTicks": [
+                411,
+                411
+              ]
+            },
+            {
+              "from": "rear-hall",
+              "to": "wood-stock-or-quarry",
+              "positions": 19,
+              "movementTicks": [
+                258,
+                258
+              ]
+            },
+            {
+              "from": "rear-hall",
+              "to": "dressing-workshop",
+              "positions": 20,
+              "movementTicks": [
+                272,
+                272
+              ]
+            },
+            {
+              "from": "rear-hall",
+              "to": "open-loading-court",
+              "positions": 16,
+              "movementTicks": [
+                214,
+                214
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "underlyingActualReport": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1915-snow-small4-mason-B-77651-private-installed-render-plan.json",
+  "underlyingActualSha256": "b1ad440abebbdd63b49cbc7bef07b91c56ec5697b2797d48e0c8633b93558f07",
+  "actualRoleReceipt": "D:/MW-CIV-Bank-Dispatcher-Private-q1659/q1915-snow-small4-mason-B-77651-exact-role.json",
+  "actualRoleReceiptSha256": "87262fe4bbaac46c6aa3fa2990e8df3971748aed02766e7192f233fb598effec",
+  "typedAdapterOnly": true,
+  "visualLane": "installed-render-complete-union-practical",
+  "strictDenseCertified": false,
+  "priorNativeStrictFailurePreserved": false,
+  "priorNativeStrictNotRun": true
+}

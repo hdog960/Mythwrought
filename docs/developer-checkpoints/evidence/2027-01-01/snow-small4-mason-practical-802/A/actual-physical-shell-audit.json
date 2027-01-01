@@ -1,0 +1,90 @@
+{
+  "authority": false,
+  "source": "28f68d1e2871e89b806b2ae7e5fbcf5152cbd68aa8ed36251cbe291f2e723539",
+  "site": "civ:surface-v1:41928:-508:143",
+  "reportSha256": "7c3a507f8d8d61c7e1c23e292eddafef3be2bc8fbc34209ae1470603860c7c04",
+  "actualCompleteShellReadback": true,
+  "actualShellCells": 2954,
+  "exactRoofCells": 777,
+  "sourceCells": 4993,
+  "nativeExactFullSourceProof": "9c17c4d40d3cf31d577b47e959acfc76f191d3480698901710371d9a62adca47",
+  "allPhysicalOwnerBankBytesWarmColdEqual": true,
+  "otherSourceRowsNotClaimedAsDirectActorFramePhysicalReadback": 2039,
+  "warmBeforeAfterColdBeforeAfterEqual": true,
+  "phases": [
+    {
+      "phase": "worker",
+      "witnessSha256": "740a3124d2ea2ebcc089bffb6b735c182b0104731d0e210f68ff687cdeb50a55",
+      "physicalSha256": "270b247759a3b40c848906532adfa1bdab5f5722ca6035f84568772c50716389",
+      "observed": 2954
+    },
+    {
+      "phase": "cold-worker",
+      "witnessSha256": "3c6f445240fdf3ba4db24a0df3bc92e600fc46b473bb5fa3a5bb7a048eef8228",
+      "physicalSha256": "270b247759a3b40c848906532adfa1bdab5f5722ca6035f84568772c50716389",
+      "observed": 2954
+    }
+  ],
+  "opening": {
+    "local": {
+      "kind": "entrance",
+      "x": 17,
+      "y": 2,
+      "z": 37,
+      "width": 2,
+      "height": 4,
+      "facing": "south"
+    },
+    "voids": [
+      [
+        17,
+        2,
+        37
+      ],
+      [
+        17,
+        3,
+        37
+      ],
+      [
+        17,
+        4,
+        37
+      ],
+      [
+        17,
+        5,
+        37
+      ],
+      [
+        18,
+        2,
+        37
+      ],
+      [
+        18,
+        3,
+        37
+      ],
+      [
+        18,
+        4,
+        37
+      ],
+      [
+        18,
+        5,
+        37
+      ]
+    ],
+    "frontPin": "f1dac244ff71a52b4f6660aa11526ab18f5662c417fb5cb3ab376fe97d1ee583",
+    "sourceJambFirstHit": [
+      -389759,
+      13,
+      110364
+    ],
+    "grounded": true,
+    "doorClear": true,
+    "foreground20of20": true
+  }
+}

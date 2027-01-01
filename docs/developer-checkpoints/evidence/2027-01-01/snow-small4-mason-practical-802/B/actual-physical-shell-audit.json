@@ -1,0 +1,90 @@
+{
+  "authority": false,
+  "source": "28f68d1e2871e89b806b2ae7e5fbcf5152cbd68aa8ed36251cbe291f2e723539",
+  "site": "civ:surface-v1:77651:121:-55",
+  "reportSha256": "fb2c7166ff19b3556867d970a7cb9898c9bb1d578f36eb3257ba1471a4e4ab17",
+  "actualCompleteShellReadback": true,
+  "actualShellCells": 2954,
+  "exactRoofCells": 777,
+  "sourceCells": 4993,
+  "nativeExactFullSourceProof": "b1ad440abebbdd63b49cbc7bef07b91c56ec5697b2797d48e0c8633b93558f07",
+  "allPhysicalOwnerBankBytesWarmColdEqual": true,
+  "otherSourceRowsNotClaimedAsDirectActorFramePhysicalReadback": 2039,
+  "warmBeforeAfterColdBeforeAfterEqual": true,
+  "phases": [
+    {
+      "phase": "worker",
+      "witnessSha256": "c94f472e2d4c0380b23a00449b496b39746a62fe870c51cf444c9c6fedbe1ca1",
+      "physicalSha256": "f659a21224fc1cffd503b37522a8446da10226f5b54103a2c7e9ba8e652f6c29",
+      "observed": 2954
+    },
+    {
+      "phase": "cold-worker",
+      "witnessSha256": "740a350dd484c3c58e0a2a17ea89c6670d46074e07af603fb5ca4ed6746b9f11",
+      "physicalSha256": "f659a21224fc1cffd503b37522a8446da10226f5b54103a2c7e9ba8e652f6c29",
+      "observed": 2954
+    }
+  ],
+  "opening": {
+    "local": {
+      "kind": "entrance",
+      "x": 17,
+      "y": 2,
+      "z": 37,
+      "width": 2,
+      "height": 4,
+      "facing": "south"
+    },
+    "voids": [
+      [
+        17,
+        2,
+        37
+      ],
+      [
+        17,
+        3,
+        37
+      ],
+      [
+        17,
+        4,
+        37
+      ],
+      [
+        17,
+        5,
+        37
+      ],
+      [
+        18,
+        2,
+        37
+      ],
+      [
+        18,
+        3,
+        37
+      ],
+      [
+        18,
+        4,
+        37
+      ],
+      [
+        18,
+        5,
+        37
+      ]
+    ],
+    "frontPin": "fbe8b5650162687227d21914dbf09ef15355912522978a307ae5094111ec8bb1",
+    "sourceJambFirstHit": [
+      93295,
+      13,
+      -41729
+    ],
+    "grounded": true,
+    "doorClear": true,
+    "foreground20of20": true
+  }
+}
