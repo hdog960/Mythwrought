@@ -1,0 +1,110 @@
+{
+  "schema": "mythwrought.small-forge-job.v1",
+  "scope": {
+    "site": "civ:surface-v1:167826651:-134:-121",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r3:blacksmith:desert:large:3",
+    "sourceVersion": "968ecc8aea340c5ed65db21437b34b0d2a40b18ade31fae3b7d0b0b0d4182e6d",
+    "origin": [
+      -102623,
+      9,
+      -92475
+    ],
+    "turns": 0
+  },
+  "expected": [
+    "8937e49ca2114d839dbc00857070ded728a98ff7f3ac9fc892fcd84a8b853d0c",
+    "a62335beea59165e6fc868e9e5b9d6fbdc64708bfbdc425b6ac73ca5d96689b8"
+  ],
+  "pairSha256": "b000fcd44a07c7bb93c0cdc1cd6676d27f23cf51856f67868a0b4aa8f51b9bd9",
+  "nativeSha256": "7d548477b9ad5f8f2765375c36141f90110ab815aa855a102011d5fd0db2c3d0",
+  "manifestSha256": "2f133b4e9c5fbebb14ad6f52ab07f29259edde4f046702dd174664b331619ac2",
+  "candidateOnly": true,
+  "admitted": false,
+  "installed": false,
+  "errors": [],
+  "steps": [],
+  "trades": [],
+  "shellAttempts": [
+    {
+      "profileId": "mw-sfke9E",
+      "shellRequests": 2440,
+      "state": "activated",
+      "cache": "mythwrought-m5-shell-20270101-alpha-desert-large3-forge-private-q1948",
+      "verified": 2441,
+      "elapsedMs": 6374
+    }
+  ],
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:58159",
+    "profileAbsentMs": 1798847014975,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "f25a5aad5e71f6b08ebbeace5b6889d0a561f8e9132ea6498deaf3207c3667f6",
+    "launches": [
+      {
+        "label": "warm",
+        "startedMs": 1798847015450,
+        "requests": [
+          {
+            "requestId": "ACF52BB63D48B372EDA15DB6BF81A2EF",
+            "method": "GET",
+            "url": "http://127.0.0.1:58159/preboot",
+            "ms": 1798847015467
+          },
+          {
+            "requestId": "E5596A00D22548034454B022FB8440EB",
+            "method": "GET",
+            "url": "http://127.0.0.1:58159/?alpha-preview",
+            "ms": 1798847028449
+          }
+        ],
+        "responses": [
+          {
+            "requestId": "ACF52BB63D48B372EDA15DB6BF81A2EF",
+            "url": "http://127.0.0.1:58159/preboot",
+            "status": 200,
+            "serviceWorker": false,
+            "ms": 1798847015533
+          },
+          {
+            "requestId": "E5596A00D22548034454B022FB8440EB",
+            "url": "http://127.0.0.1:58159/?alpha-preview",
+            "status": 200,
+            "serviceWorker": true,
+            "ms": 1798847028452
+          }
+        ],
+        "visits": [
+          {
+            "url": "http://127.0.0.1:58159/preboot",
+            "ms": 1798847015535
+          },
+          {
+            "url": "http://127.0.0.1:58159/?alpha-preview",
+            "ms": 1798847028454
+          }
+        ],
+        "navigationStarts": [
+          {
+            "url": "http://127.0.0.1:58159/preboot",
+            "ms": 1798847015458
+          },
+          {
+            "url": "http://127.0.0.1:58159/?alpha-preview",
+            "ms": 1798847028444
+          }
+        ]
+      }
+    ]
+  },
+  "currentPhase": "warm",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at boot (file:///D:/MW-CIV-ForgeHealth-Private-q1945/stage-q1948-desert-large3-forge/forge-desert-large3-practical-q1949.mjs:67:284)\n    at async file:///D:/MW-CIV-ForgeHealth-Private-q1945/stage-q1948-desert-large3-forge/forge-desert-large3-practical-q1949.mjs:107:346",
+  "failedThreat": null,
+  "failedLedger": null,
+  "failureState": {},
+  "wallSeconds": 15.499
+}
