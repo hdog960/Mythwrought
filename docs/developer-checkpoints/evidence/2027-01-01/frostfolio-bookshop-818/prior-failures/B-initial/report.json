@@ -1,0 +1,50 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-1:3",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bookshop:snow:medium:03",
+    "sourceVersion": "2b482bc7c424651a833c1fac221e2e2f2ace870425725cef0a84ff62abc17b62",
+    "origin": [
+      -545,
+      10,
+      2795
+    ],
+    "turns": 0
+  },
+  "pairSha256": "1843fc75198944c2dd0a4f60651365c21a748385985526652253a166cf4b0a16",
+  "manifestSha256": "01e71cacd764966a024926f456f58abc0c1cb72ee16f01932c312c8486140064",
+  "reportPin": "e72444459bf8fb8c8ba26fa7f01d1d69659b15f4428da6563b42e3c9090bc7f3",
+  "candidateOnly": true,
+  "verified": false,
+  "installed": false,
+  "admitted": false,
+  "errors": [],
+  "steps": [],
+  "trades": [],
+  "refills": [],
+  "childBrowserGuards": [
+    {
+      "label": "warm",
+      "utc": "2027-01-02T03:51:36.145Z",
+      "freeGiB": 6.033061981201172,
+      "cimGiB": 6.033061981201172,
+      "osGiB": 6.1297454833984375,
+      "gpuTemperature": 54,
+      "minimumGiB": 6.5,
+      "maximumGpuExclusive": 82
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Fresh child browser resource guard: hold before allocation\n    at freshChildBrowserGuard (file:///D:/MW-CIV-Frostfolio-Lane19-Review/stage-q1957-frostfolio/tests/lane19-browser-guarded-q1956.mjs:187:3)\n    at launch (file:///D:/MW-CIV-Frostfolio-Lane19-Review/stage-q1957-frostfolio/tests/lane19-browser-guarded-q1956.mjs:190:3)\n    at file:///D:/MW-CIV-Frostfolio-Lane19-Review/stage-q1957-frostfolio/tests/lane19-browser-guarded-q1956.mjs:344:9",
+  "custody": {
+    "schema": "mythwrought.prestige-cold-custody.v1",
+    "origin": "http://127.0.0.1:53479",
+    "profileAbsentMs": 1798861893635,
+    "launcherSha256": "b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8",
+    "helperSha256": "8bd10620329989962117dcb459a355b230b105ddbdbad72e6a08341c424321c8",
+    "launches": []
+  },
+  "wallSeconds": 2.513
+}
