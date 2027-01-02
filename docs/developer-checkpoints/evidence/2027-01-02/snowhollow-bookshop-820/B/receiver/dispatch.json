@@ -1,0 +1,38 @@
+{
+  "stage": "D:/MW-CIV-Snowhollow-Static-Private-q1909/stage-q1959-snowhollow/",
+  "runner": "tests/civ-snowhollow-fitted-practical-DOT.mjs",
+  "runnerSha256": "63657175a9ddeb8e0a4aa5ea34e22bb762ab587ae879327e692087a755c69935",
+  "manifestSha256": "54223c1026ed2204f00355b8f1c4ee7a3d223be00f2066953bbc1ef231fb30f1",
+  "modules": "C:/Users/Hunter/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+  "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "playwright": "1.62.1",
+  "outputTarget": {
+    "path": "D:/MW-CIV-Snowhollow-Static-Private-q1909/preflight-current-q1959-B/actual",
+    "argumentIndex": 3
+  },
+  "requireCanonicalHealthPreflight": true,
+  "playerHealthPreflight": {
+    "planPath": "D:/MW-CIV-Snowhollow-Static-Private-q1909/preflight-current-q1959-B/health.json",
+    "planSha256": "706638fb2a01109f23799e81db132dae4619b93b89d7cee78a03a1df7b5d72f7",
+    "helperSha256": "4821db26b022cc0b8fd12b2b5a5888e07b925ecb0d3daac2d48481088b04d40b"
+  },
+  "catalogPlanRequired": true,
+  "catalogSeedPlan": {
+    "path": "D:/MW-CIV-Snowhollow-Static-Private-q1909/Snowhollow/input/seed-plan.json",
+    "sha256": "39bf901b0b31a6ff961abbd55877bb826e4996015ca151f32fac412af9d02757",
+    "nativePath": "D:/MW-CIV-Snowhollow-Static-Private-q1909/Snowhollow/B/native.json",
+    "nativeSha256": "83240f434a01e7650653b78dba77479fdecbadd7faee5d91dfa19cbb2bc4b539",
+    "target": {
+      "id": "r2:bookshop:snow:small:01",
+      "version": "3d854dc4061ff6d96b197716ff0f21f8769d4ee797554eecaf0f6a7d92f79b99",
+      "contractSha256": "54d3fea7f7bfd87af872fbcfee219e01cf67a9840ac0fd5f560ec78822c8997a",
+      "site": "civ:surface-v1:1518278573:3:0",
+      "seed": 1518278573,
+      "region": [
+        3,
+        0
+      ]
+    }
+  },
+  "rendererProfile": "windows-d3d11"
+}
