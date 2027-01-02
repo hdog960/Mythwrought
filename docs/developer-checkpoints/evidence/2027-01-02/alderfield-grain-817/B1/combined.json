@@ -1,0 +1,85 @@
+{
+  "schema": "mythwrought.alderfield-b1-independent-combined-evidence.v1",
+  "authority": false,
+  "publicationAuthorized": false,
+  "strictDenseCertified": false,
+  "site": "civ:surface-v1:19490103:-1:0",
+  "source": "r1:farm-barn:temperate:large:002",
+  "sourceVersion": "513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493",
+  "sourceContractSha256": "92b642afc1d1773e0ee99481f4cdc68759c68543cf086a40a5bd5ae186a05f43",
+  "manifestSha256": "2ef8bfc79ea3cf90fe77d3da4c230639dfc86733e797c54c3f6d7b307a6c38a9",
+  "pairSha256": "2271a8048a1d36a184e2140b76d08d74e2e8f85375b62352b6a152e1fed2016b",
+  "nativeReportSha256": "9c589a08ca9a3a46c269298e9db226c54c3a2f333c5dca01ef7261ed973ff2ac",
+  "functional": {
+    "report": "D:\\MW-Lane01-Alderfield-independent-review-q1949/B1-actual-installed-q1956/report.json",
+    "sha256": "3ff52eb1c0eb7d30b2175904a2ab315d68dd863d5b7bd0c1524e8e764d3a878b",
+    "independentAuditSha256": "0237b2c9504ccefbc7fa77dfac880ff5d2ad6020a9fee25083124cf6871de324",
+    "passed": true,
+    "offline": true,
+    "paidLedgerSha256": "5cb6f630d3868ceb0ce7c79dd940e64ef017f4bcb92c5c6d5e4f4dd6226070f0",
+    "priorActualColdWorkdaySha256": "c06d4798d3108c34c0e9a1d0ef23e6528e24e47174e4f9ae0e32ae29d50c8325"
+  },
+  "retainedVisual": {
+    "report": "D:\\MW-Lane01-Alderfield-independent-review-q1949/B1-actual-visual-guarded-q1956/report.json",
+    "sha256": "4aa0f5537ec928f95cde15d42d40945b917fa3f59378b57b2fe19e965e1e03e9",
+    "sourceVisualReport": "D:\\MW-Lane01-Alderfield-independent-review-q1949/B1-actual-visual-guarded-q1956/source-visual-report.json",
+    "sourceVisualReportSha256": "1b3c66c3244d22b02c65888047c3920c1ad34e62cc30d954d002cbf5a67d050b",
+    "layoutSha256": "057335f049e322ec31d27bd99c32ce5c9c1873a0e436ab6d83766efea98ccea9",
+    "passed": true,
+    "originalProfilePreserved": true,
+    "originalProfileSha256": "dccc51cda4a999c114272f52a04516ce7369ca9f0e82ea0f41169ef11058d497",
+    "runtimeWorkdayBeforeAfterSha256": "57077c8b81d8b32771bb806d41fdd0371285370cee09bab0ff5a17c0f3358f12",
+    "workdayWrites": 0,
+    "workdayNote": "Visual initial runtime cursor is not the older job cold raw byte digest; retained exact closed profile, stable actual runtime cursor, same grounded completed actor, and zero visual writes are verified. No claim of cross-launch raw cursor equality.",
+    "paidLedgerSha256": "5cb6f630d3868ceb0ce7c79dd940e64ef017f4bcb92c5c6d5e4f4dd6226070f0",
+    "sourceRows": 5405,
+    "roof": 1421,
+    "owners": 20,
+    "covered": 20,
+    "worker": {
+      "file": "retained-worker-wide.png",
+      "sha256": "d43e392e3b990f9bda65b61b2e7c919ed9f3e6308a3a0bcbd11b3994ee5ed562",
+      "grounded": true,
+      "restored": true
+    },
+    "coverage": [
+      {
+        "imageName": "source-exterior-0.png",
+        "sha256": "4a4ab4e2909e04785afcc7dcbdd387f754efc955641e36000ddfc35c5a7e7286",
+        "frames": [
+          191,
+          202,
+          211,
+          222
+        ],
+        "corners": 43240
+      },
+      {
+        "imageName": "source-exterior-1.png",
+        "sha256": "f2090a3d4b28a2fb7e0c079a175aa30cc84d8e8f61a60e5a11c223c2ca44613b",
+        "frames": [
+          272,
+          282,
+          292,
+          301
+        ],
+        "corners": 43240
+      }
+    ],
+    "hardware": {
+      "label": "visual-retained-copy",
+      "utc": "2027-01-02T03:39:39.265Z",
+      "freeGiB": 6.984046936035156,
+      "immediateGiB": 7.010120391845703,
+      "osFreeGiB": 6.984046936035156,
+      "gpuTemperature": 56,
+      "minimumGiB": 6.5,
+      "maximumGpuExclusive": 82
+    },
+    "rootDirectImageReviewReported": true
+  },
+  "noReplay": true,
+  "noNewCatalogCredit": true,
+  "combinedB1CandidateEvidenceComplete": true,
+  "secondSitePending": true
+}

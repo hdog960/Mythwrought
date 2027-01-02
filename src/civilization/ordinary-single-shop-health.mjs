@@ -39,6 +39,7 @@ const publicanSources=originalVillagePublicans;
 const bakerySources=Object.freeze(villageBakeries.filter(s=>s.occupation==='baker'&&s.turns===0));
 const townInnSources=originalRegionalInns.filter(s=>s.settlement==='town'&&s.occupation==='innkeeper'&&s.turns===0);
 const saffronHealthSources=Object.freeze(originalTownGrainBarns.filter(s=>s.canonicalId==='r1:farm-barn:desert:large:004'&&s.sourceVersion==='15aaf1387ce623a95a1d1e78a12141569bc90abd5cbe7238d7e1d76bd606d7d6'&&s.placementContractSha256==='8a9459e5865a883c22bfb62d0511cdce55abaa9fddb06484ecc3014eb0b7a1ce'&&s.settlement==='town'&&s.occupation==='barn-worker'&&s.turns===0));
+const alderfieldHealthSources=Object.freeze(originalTownGrainBarns.filter(s=>s.canonicalId==='r1:farm-barn:temperate:large:002'&&s.sourceVersion==='513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493'&&s.placementContractSha256==='92b642afc1d1773e0ee99481f4cdc68759c68543cf086a40a5bd5ae186a05f43'&&s.settlement==='town'&&s.occupation==='barn-worker'&&s.turns===0));
 // Exact fitted Town inspection successors only. Historical roles sharing the
 // same worker key cannot nominate an older source for health.
 const greenhouseHealthSources=Object.freeze([
@@ -61,7 +62,7 @@ const desertLarge3ForgeHealthSources=Object.freeze(familyForgeCandidates.filter(
  ).map(r=>Object.freeze({...r,key:'blacksmith',occupation:'blacksmith',workerIdSuffix:'blacksmith'})));
 const icemeadowHealth = originalTownGrainBarns.find(r=>r.canonicalId==='r1:farm-barn:snow:large:004'&&r.sourceVersion==='a36b0f18be8866cd03a9dd040cce90f9b843089e9a0a208194c7b8968998b02b'&&r.placementContractSha256==='ff5588024698f9df447e3137f91e3ac7bcc9571e0d25fd401c4586a758c2b946'&&r.settlement==='town'&&r.occupation==='barn-worker'&&r.turns===0)
 const icemeadowSites = [["civ:surface-v1:1949032:-8:-3",[-5856,9,-1947],"e92e3ca6e4349f22109e8cd0fda049529fbe9ae2864d715fa14c382a5ca97231","95afbc98cb44e61311db7b06377905bc784d34bfed3fec408adc699c50d681f4"],["civ:surface-v1:1949033:3:1",[2702,10,1123],"cfdce1596ae30574c07bb95397cc9a0cb5a7ea55381605f70d59c31eee20896e","b1226cc556cfa4166b9469c768f44105b44a120b7f2ee2dc1e5a2d2f7ded6da3"]]
-const signedShopSources=Object.freeze([...(icemeadowHealth?[icemeadowHealth]:[]),...desertLarge3ForgeHealthSources,...desertLumberyardHealthSources,...snowLumberyardHealthSources,...greenhouseHealthSources,...barracksHealthSources,...saffronHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources,...bakerySources]);
+const signedShopSources=Object.freeze([...(icemeadowHealth?[icemeadowHealth]:[]),...desertLarge3ForgeHealthSources,...desertLumberyardHealthSources,...snowLumberyardHealthSources,...greenhouseHealthSources,...barracksHealthSources,...saffronHealthSources,...alderfieldHealthSources,...generalStoreSources,...materialSources,...publicanSources,...townInnSources,...bakerySources]);
 import {GAMEPLAY_DB,GAMEPLAY_STORE,openGameplayTransactions} from '../age-of-integration/gameplay-transactions.mjs';
 import {createWorldHealthHost,validWorldHealth} from '../age-of-integration/world-health-owner.mjs';
 import {WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR as generator} from '../environment-ground.mjs';
@@ -100,6 +101,7 @@ function registeredStaffedHealthSource(plot){
  if(greenhouseHealthSources.includes(source) && (plot.turns!==0 ||
     (plot.placementContractSha256!==undefined && plot.placementContractSha256!==source.placementContractSha256)))return {};
  if(barracksHealthSources.includes(source)&&plot.placementContractSha256!==undefined&&plot.placementContractSha256!==source.placementContractSha256)return {};
+   if(alderfieldHealthSources.includes(source)&&(plot.turns!==0||(plot.placementContractSha256!==undefined&&plot.placementContractSha256!==source.placementContractSha256)))return {};
  return {bakery,school,bank,source};
 }
 export function ordinarySingleShopHealthCandidate({world,scope,plots,qualification,location,owner,indexSites,competingHost}){
@@ -150,6 +152,7 @@ export function ordinarySingleShopHealthCandidate({world,scope,plots,qualificati
    if(plot.placementContractSha256!==undefined&&plot.placementContractSha256!==source.placementContractSha256)return null
  }
  if(saffronHealthSources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!=='town'||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!=='desert')return null;}
+ if(alderfieldHealthSources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);if(![rx,rz].every(Number.isSafeInteger)||scope.site!=='civ:surface-v1:'+scope.seed+':'+rx+':'+rz||settlementClassForSite(scope.site)!=='town'||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!=='temperate')return null;}
  if(publicanSources.includes(source)&&(!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||settlementClassForSite(scope.site)!==source.settlement))return null;
  if(bakerySources.includes(source)){const [,,rx,rz]=scope.site.split(':').slice(1).map(Number);if(source!==bakery||source.occupation!=='baker'||!scope.site.startsWith('civ:surface-v1:'+scope.seed+':')||![rx,rz].every(Number.isSafeInteger)||settlementClassForSite(scope.site)!=='village'||!settlementRegionContains(rx,rz,plot.origin[0],plot.origin[2])||settlementBiomeAt(plot.origin[0],plot.origin[2],scope.seed)!==source.biome)return null;}
  const workerId=sourceWorker(scope,source);

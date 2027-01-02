@@ -1,0 +1,137 @@
+{
+  "authority": false,
+  "privateCandidateOnly": true,
+  "actualHealth": false,
+  "actualNativeReplay": false,
+  "head": "33b105b87b4aa980f063457c2c3b02eebba97983",
+  "revision": 1956,
+  "pins": [
+    "9be0db5340d4a1ebb596679027c37afa3e90fb2069fa4e0b64967110dbd3dd77",
+    "f709e6cc4304c98066de37b23531e824613d6a4e9e55ac32c1d18d096e00fb79",
+    "ee65b063d65482cf501030623d26e74fddd6ea2381c3a5674ed61d9195a1a4dc",
+    "4b95c7fefd919cd12acd4503db111c205e0ca1ee7f2e78e77bd06aa584f4b4cc",
+    "3207f7f6526d905776fa433da33e4a9bfa4c5459cf9212f60788e852c2ee928e",
+    "fa1b5a288e5b2495e738955e2c39a4db8b8e1dc7a7d4c5d0c609afea4c8bc44a"
+  ],
+  "ownerReceiptSha256": "3ca1f7c0f46381117c000fa447216bffabafe643ecc10785965bb1417881495f",
+  "source": "r1:farm-barn:temperate:large:002",
+  "version": "513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493",
+  "contract": "92b642afc1d1773e0ee99481f4cdc68759c68543cf086a40a5bd5ae186a05f43",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "stockBaseManifestSha256": "ab6e4e26d222286c454f81c4cd6e0cbd63e6832df9f8fc1de66226e6a81af55f",
+  "manifestSha256": "2ef8bfc79ea3cf90fe77d3da4c230639dfc86733e797c54c3f6d7b307a6c38a9",
+  "mapPins": [
+    "9ce76991b60c5a8a6120644f24d6b3f8d356fbacf630ad63de576fac000a4b34"
+  ],
+  "stockGPPreflightSha256": "b983aebd621246b41758ab43544b0136325c8385c502dfd3cb9c0376c8455ad7",
+  "stockSelectorUnchanged": true,
+  "filePins": [
+    {
+      "rel": "catalog.json.gz",
+      "sha256": "4f366876c1ce461e0f051adeab0be63a6010f432244d86275b19624d48d64342"
+    },
+    {
+      "rel": "production-approvals.json.gz",
+      "sha256": "91f0e5a0212733a755790e9918fe665f0ae810b10772e677ae29e2d0cc1c1031"
+    },
+    {
+      "rel": "catalog-pins.mjs",
+      "sha256": "3e2d504baaf15425fb763c83f33cb5e06c06b20dea7fb4bb940780d65c10e9e1"
+    },
+    {
+      "rel": "services/513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493.json.gz",
+      "sha256": "ae89ef9651ab2764649044c5e2e5b046fe679846a6bfeaf498487b1d36d99857"
+    }
+  ],
+  "decisionSha256": "0e029f68302c6f503c96daade90fdade3d70e616136690be684e9594dac3ce46",
+  "decisionStatus": "pending-canonical-review",
+  "officialForgePreserved": true,
+  "officialIcemeadowPreserved": true,
+  "forgeRestoreSha256": "d1982c1272258b92a4e51e225658048574906febf80cf3b334eabb555348645c",
+  "seal": "20270102-v1955001 2445 source-verified cache assets\n",
+  "sealCheck": "20270102-v1955001 2445 source-verified cache assets\n",
+  "health": [
+    {
+      "label": "A1",
+      "path": "D:\\MW-Lane01-Alderfield-independent-review-q1949\\private-stage-q1956-raw-retry/A1-health-preflight-q1956.json",
+      "sha256": "8f4453bcf599b5338bc5487e3657c2bbeae197c7fb99a4c00c5c31b79b8c67c4",
+      "proof": {
+        "ready": true,
+        "state": "canonical-health-wiring-and-native-scope-ready",
+        "registration": {
+          "mode": "staffed",
+          "source": "r1:farm-barn:temperate:large:002",
+          "version": "513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493",
+          "occupation": "barn-worker",
+          "workerKey": "r1-farm-barn-temperate-large-002",
+          "contractSha256": "92b642afc1d1773e0ee99481f4cdc68759c68543cf086a40a5bd5ae186a05f43"
+        },
+        "binding": {
+          "scope": {
+            "worldId": "world:19490101",
+            "profileId": "mythwrought-world-ascension-v120",
+            "generation": "civ:ordinary-single-shop-player-health"
+          },
+          "site": "civ:surface-v1:19490101:1:3",
+          "source": "r1:farm-barn:temperate:large:002",
+          "sourceVersion": "513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493",
+          "placementSha256": "d3048a77e66a3dbc6d25c6fa2d03e905ae88d9f174b486d358d48f87249e75f7",
+          "pavedStageSha256": "1f1f4f9d46093af83868d891016e524785dcdaa4d9709f6f258671de158a9a8f",
+          "workerId": "civ:surface-v1:19490101:1:3:r1-farm-barn-temperate-large-002:barn-worker"
+        },
+        "authority": false,
+        "actualHealth": false,
+        "restore": "runtime-only-not-proven",
+        "source": "r1:farm-barn:temperate:large:002",
+        "version": "513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493",
+        "placementContractSha256": "92b642afc1d1773e0ee99481f4cdc68759c68543cf086a40a5bd5ae186a05f43",
+        "manifestSha256": "2ef8bfc79ea3cf90fe77d3da4c230639dfc86733e797c54c3f6d7b307a6c38a9",
+        "pairSha256": "44f78fece1d8a07d970bdb52802fe9358be1a9564a0aead79487531f171e4cb6",
+        "nativeSha256": "71cab8c7368eb45c302a67f2f4da318db1909b300d5e4dcf18cd48cfd934f7ff",
+        "classification": "town"
+      }
+    },
+    {
+      "label": "B1",
+      "path": "D:\\MW-Lane01-Alderfield-independent-review-q1949\\private-stage-q1956-raw-retry/B1-health-preflight-q1956.json",
+      "sha256": "22b9e4666609d307bfcf79ef7da6e96338a264bcf3488d36e69fb46037ab0bf2",
+      "proof": {
+        "ready": true,
+        "state": "canonical-health-wiring-and-native-scope-ready",
+        "registration": {
+          "mode": "staffed",
+          "source": "r1:farm-barn:temperate:large:002",
+          "version": "513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493",
+          "occupation": "barn-worker",
+          "workerKey": "r1-farm-barn-temperate-large-002",
+          "contractSha256": "92b642afc1d1773e0ee99481f4cdc68759c68543cf086a40a5bd5ae186a05f43"
+        },
+        "binding": {
+          "scope": {
+            "worldId": "world:19490103",
+            "profileId": "mythwrought-world-ascension-v120",
+            "generation": "civ:ordinary-single-shop-player-health"
+          },
+          "site": "civ:surface-v1:19490103:-1:0",
+          "source": "r1:farm-barn:temperate:large:002",
+          "sourceVersion": "513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493",
+          "placementSha256": "c515bdd7131b3b894d45a73976e59e59f35d002691ae4c1a1ac4768b5173dc78",
+          "pavedStageSha256": "3096142800d8a30c332ed9cacf1139cff3e126f9bf8f84929770dd37d0626c66",
+          "workerId": "civ:surface-v1:19490103:-1:0:r1-farm-barn-temperate-large-002:barn-worker"
+        },
+        "authority": false,
+        "actualHealth": false,
+        "restore": "runtime-only-not-proven",
+        "source": "r1:farm-barn:temperate:large:002",
+        "version": "513789fee51015eb4c4f8b0ff216a0fa6d6a6d529696bb9246a822bf4e462493",
+        "placementContractSha256": "92b642afc1d1773e0ee99481f4cdc68759c68543cf086a40a5bd5ae186a05f43",
+        "manifestSha256": "2ef8bfc79ea3cf90fe77d3da4c230639dfc86733e797c54c3f6d7b307a6c38a9",
+        "pairSha256": "2271a8048a1d36a184e2140b76d08d74e2e8f85375b62352b6a152e1fed2016b",
+        "nativeSha256": "9c589a08ca9a3a46c269298e9db226c54c3a2f333c5dca01ef7261ed973ff2ac",
+        "classification": "town"
+      }
+    }
+  ],
+  "unresolved": "Root-only current exact reservation, runner plan rebind, actual live gameplay/health/trade/normal Save/offline recovery and genuine visual review"
+}
