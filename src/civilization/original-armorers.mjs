@@ -329,5 +329,11 @@ export function bindArmorerBearings(blueprint, sourceVersion, placements) {
     bearings.set(slab, backing);
   }
   if (bearings.size !== 2) throw Error('Expected two distinct armorer bearings');
+  if(blueprint.id==="r3a:armorer:enchanted-forest:medium:1"&&sourceVersion==="89fc266912c965adf07fed8e9e2be92a903160a20925f379ef73b201436bd0c3"){
+    const seal=[[0,1,0],[0,1,1],[0,1,2],[0,1,3],[0,1,4],[0,1,5],[0,1,6],[0,1,7],[0,1,8],[0,1,9],[0,1,10],[0,1,11],[0,1,12],[0,1,13],[0,1,14],[0,1,15],[0,1,16],[0,1,17],[0,1,18],[0,1,19],[0,1,20],[0,1,21],[0,1,22],[0,1,23],[0,1,24],[0,1,25],[1,1,0],[1,1,25],[2,1,0],[2,1,25],[3,1,0],[3,1,25],[4,1,0],[4,1,25],[5,1,0],[5,1,25],[6,1,0],[6,1,25],[7,1,0],[7,1,25],[8,1,0],[8,1,25],[9,1,0],[9,1,25],[10,1,0],[10,1,25],[11,1,0],[11,1,25],[12,1,0],[13,1,0],[14,1,0],[15,1,0],[16,1,0],[16,1,25],[17,1,0],[17,1,25],[18,1,0],[18,1,25],[19,1,0],[19,1,25],[20,1,0],[20,1,25],[21,1,0],[21,1,25],[22,1,0],[22,1,25],[23,1,0],[23,1,8],[23,1,9],[23,1,10],[23,1,11],[23,1,12],[23,1,13],[23,1,14],[23,1,15],[23,1,16],[23,1,25],[24,1,0],[24,1,7],[24,1,17],[24,1,25],[25,1,0],[25,1,7],[25,1,17],[25,1,25],[26,1,0],[26,1,7],[26,1,17],[26,1,25],[27,1,0],[27,1,7],[27,1,17],[27,1,25],[28,1,0],[28,1,1],[28,1,2],[28,1,3],[28,1,4],[28,1,5],[28,1,6],[28,1,7],[28,1,20],[28,1,21],[28,1,22],[28,1,23],[28,1,24],[28,1,25]];
+    const actual=placements.filter(p=>p.variant===PAIRED_STONE_SLAB);
+    if(JSON.stringify(actual.map(p=>p.at))!==JSON.stringify(seal))throw Error('Changed exact authored armorer wall seal rows');
+    for(const at of seal){const p=cells.get(at.join()),base=[at[0],at[1]-1,at[2]],top=[at[0],at[1]+1,at[2]],foundation=cells.get(base.join()),wall=cells.get(top.join());if(p?.asset!=='pack1:007'||p.orientation!=='north'||p.variant!==PAIRED_STONE_SLAB||p.supportAt!==undefined||foundation?.asset!=='pack1:002'||foundation.variant!==undefined||wall?.asset!=='pack1:002'||wall.variant!==undefined||bearings.has(p))throw Error('Changed exact armorer wall seal material or bearing');bearings.set(p,base);}
+  }
   return placements.map(p => bearings.has(p) ? { ...p, variant: PAIRED_STONE_SLAB, supportAt: bearings.get(p) } : p);
 }

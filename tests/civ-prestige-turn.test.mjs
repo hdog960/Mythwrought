@@ -120,15 +120,37 @@ const reserve=(X,Z)=>world=>{
 test('turn zero still writes the published Mountain lighthouse pair, byte for byte',async()=>{
   const name='cd042971b0d95131b976e3fef8d56b873e04191faab558c31cd59249dc665a84';
   const {bounds}=JSON.parse(await readFile(new URL(name,lighthouses)));
-  const got=await plan('r1:lighthouse:mountain:medium:002','2026-12-22/mountain-lighthouse002-catalog/artifacts/'+name,bounds);
-  assert.equal(JSON.stringify(got.pair)+'\n',
-    await readFile(new URL('e1ff49c25b6fcfdc11eb0f7ca7b5b6f9f45a6707c1621017aef639d1a32fd7f9',lighthouses),'utf8'));
+  // The archived publication predates q1960's choice of a closer legal road.
+  // Pin the whole current unconstrained result and separately replay the original pose.
+  const source='r1:lighthouse:mountain:medium:002',recorded='2026-12-22/mountain-lighthouse002-catalog/artifacts/'+name;
+  const current=await plan(source,recorded,bounds);
+  assert.equal(sha(JSON.stringify(current.pair)+'\n'),'950490d977b3434dd275593a07867bab1b0abcf580f9c5b302ef47dfd294fdb1');
+  const published=await readFile(new URL('e1ff49c25b6fcfdc11eb0f7ca7b5b6f9f45a6707c1621017aef639d1a32fd7f9',lighthouses),'utf8');
+  const {origin,turns}=JSON.parse(published).proposal.pose;
+  const got=await plan(source,recorded,{...bounds,exactOrigin:origin,exactTurns:turns});
+  assert.equal(JSON.stringify(got.pair)+'\n',published);
 });
 
 test('protection follows the turned doorway, not the old north lane',async()=>{
   const id='r1:house:enchanted-forest:small:010', {placement}=stock.catalog.get(id), {column}=orientPrestigeContract(placement,3);
   const recorded='2026-12-20/glowglass-catalog/site-2/request.json', origin=[-1173,9,1783], [x,,z]=origin, [a,b]=column(-3);
-  const blocked=await plan(id,recorded,small(origin),reserve(x+a,z+b));
+  // The third westward column is avoidable. Both the actual approach and
+  // stock paving must route around it without moving or rotating the house.
+  const detour=await plan(id,recorded,small(origin),reserve(x+a,z+b));
+  assert.equal(detour.ok,true,detour.state);
+  const {pose,road,approach}=detour.pair.proposal;
+  assert.deepEqual(pose,{origin,turns:3});
+  const [u,v]=column(-1);
+  assert.deepEqual([approach[0][0],approach[0][2]],[x+u,z+v]);
+  assert.deepEqual(approach.at(-1),road.route[0]);
+  const route=[...approach,...road.route.slice(1)];
+  assert.ok(detour.metrics.detour.checks>0 && road.cells.length>0);
+  assert.ok(route.some(([, ,j])=>j!==z+b));
+  assert.ok(route.at(-1)[0]<x+a);
+  for(const [i,,j] of [...route,...road.cells.map(c=>c.at)])
+    assert.notDeepEqual([i,j],[x+a,z+b]);
+  // The first step outside the turned door cannot be bypassed.
+  const blocked=await plan(id,recorded,small(origin),reserve(x+u,z+v));
   assert.equal(blocked.pair,undefined);
   assert.equal(blocked.ok,false);
   // Three columns north of where the unturned door would stand. Nothing of this building is there.

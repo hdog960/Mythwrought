@@ -20,6 +20,16 @@ if(command==='collect'){
   readPinnedOwnerFile(path,snapshotSha256);
   console.log(JSON.stringify({schema:'mythwrought.owner-pairs.v1',commit:snapshot.registry.commit,
     queueRevision,snapshotSha256,stats,rows}));
+}else if(command==='batch'){
+  const inputs=ownerFileOptions(args);
+  assert(inputs&&args.length===2,'batch MANIFEST MANIFEST_SHA256 plus pinned owner inputs');
+  const [path,manifestSha256]=args;
+  const manifest=readPinnedOwnerFile(path,manifestSha256);
+  const {screenPrestigeOwnerBatch}=await import('./prestige-owner-batch.mjs');
+  const result=await screenPrestigeOwnerBatch(manifest,inputs);
+  readPinnedOwnerBytes(path,manifestSha256);
+  console.log(JSON.stringify({...result,manifestSha256},null,2));
+  if(result.groups.some(g=>g.state==='hold'))process.exitCode=2;
 }else{
   const archived=command==='check-self';
   assert(archived||command==='check','Expected collect, check or check-self');
@@ -39,12 +49,13 @@ if(command==='collect'){
   let check;
   if(archived||prior?.self){
     check=inputs.recheck(bytes,contract,claimSha256??prior.self.claimSha256,prior);
-    readPinnedOwnerBytes(path,pairSha256);
-    readPinnedOwnerBytes(contractPath,contractSha256);
   }else{
     const candidate=nativeOwnerGeometry(JSON.parse(bytes),contract);
     check={...inputs.forSeed(candidate.seed).review(candidate,prior),candidate};
   }
+  readPinnedOwnerBytes(path,pairSha256);
+  readPinnedOwnerBytes(contractPath,contractSha256);
+  if(previous!==undefined)readPinnedOwnerBytes(previous,priorPin);
   inputs.checkCurrent();
   console.log(JSON.stringify({...check,pairSha256,contractSha256},null,2));
   if(check.state!=='pending-root-reservation')process.exitCode=2;

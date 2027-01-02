@@ -14,22 +14,87 @@ import {checkStageDependencies} from './prestige-stage-deps.mjs';
 import {checkPrestigeOutputTarget} from './prestige-output-parent.mjs';
 import {assertSealedStageShell} from '../../scripts/ci/build-stage-cache-manifest.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
-export function planInstalledDispatch({stage,runner,runnerSha256,manifestSha256,dynamicDependencies={}}) {
+// Cache only *syntax* by verified content in this process. Every pass still
+// opens current bytes, resolves paths in its own stage and verifies all pins.
+const parsedModules=new Map();
+function parseEdges(bytes,pin,p){
+ const hit=parsedModules.get(pin);
+ if(hit)return hit;
+ const source=bytes.toString();
+ const module=new vm.SourceTextModule(source,{identifier:p});
+ const names=module.moduleRequests?.map(r=>r.specifier)??module.dependencySpecifiers;
+ const edges={
+   imports:[...new Set([...names,...Array.from(source.matchAll(/\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g),x=>x[1])])],
+   computed:/\bimport\s*\(\s*['"][^'"]+['"]\s*\+/.test(source),
+   files:Array.from(source.matchAll(/\b(?:readFile|readFileSync)\s*\(\s*new URL\(\s*['"](\.\.?\/[^'"]+)['"]\s*,\s*import\.meta\.url\s*\)/g),x=>x[1]),
+   packages:['playwright','pngjs'].filter(n=>new RegExp(`['"]${n}(?:/package\\.json)?['"]`).test(source))
+ };
+ if(parsedModules.size>=256)parsedModules.delete(parsedModules.keys().next().value);
+ parsedModules.set(pin,edges);
+ return edges;
+}
+function readStageFile(stage,p){
+ assert(typeof p==='string'&&!p.startsWith('/')&&!p.includes('\\')&&!p.split('/').includes('..')&&/^[\w./-]+$/.test(p),'Unsafe runner dependency '+p);
+ const file=fs.realpathSync(path.join(stage,p));
+ assert(file.startsWith(stage+path.sep),'Dependency escapes installed stage '+p);
+ return fs.readFileSync(file);
+}
+export function planInstalledDispatch({stage,runner,runnerSha256,manifestSha256,dynamicDependencies={}}){
  assert(vm.SourceTextModule,'Use node --experimental-vm-modules to inspect exact dependency closure');
- stage=fs.realpathSync(stage); const seen=new Set(),consumers={},pins={};
- const safe=p=>{assert(typeof p==='string'&&!p.startsWith('/')&&!p.includes('\\')&&!p.split('/').includes('..')&&/^[\w./-]+$/.test(p),'Unsafe runner dependency '+p); const file=fs.realpathSync(path.join(stage,p));assert(file.startsWith(stage+path.sep),'Dependency escapes installed stage '+p);return file;};
- const read=p=>fs.readFileSync(safe(p)); const manifest=read('nonblock-stage-assets.json');assert.equal(sha(manifest),manifestSha256,'Installed manifest hash changed');const sealed=JSON.parse(manifest),assets=sealed.assets;
+ stage=fs.realpathSync(stage);
+ const seen=new Set(),consumers={},pins={};
+ const read=p=>readStageFile(stage,p);
+ const manifest=read('nonblock-stage-assets.json');
+ assert.equal(sha(manifest),manifestSha256,'Installed manifest hash changed');
+ const sealed=JSON.parse(manifest),assets=sealed.assets;
  const shell=assertSealedStageShell(sealed,p=>read(p==='./'?'index.html':p.slice(2)));
- const raw=read(runner);assert.equal(sha(raw),runnerSha256,'Installed runner hash changed');
- function packageAt(n,p){assert(['playwright','pngjs'].includes(n),'Unrecognized installed runner package '+n);const a=consumers[n]??=[];const owner=p.endsWith('/ordinary-theater-browser-dependency.mjs')?runner:p;if(!a.includes(owner))a.push(owner);}
- function visit(p){if(seen.has(p))return;seen.add(p);let b=read(p);pins[p]=sha(b);if(Object.hasOwn(assets,'./'+p)){assert.equal(pins[p],assets['./'+p],'Installed asset hash changed '+p);return;}if(!p.endsWith('.mjs')&&!p.endsWith('.js'))return;const s=b.toString();if(/\bimport\(\s*['"][^'"]+['"]\s*\+/.test(s))assert(Object.keys(dynamicDependencies).length,'Computed runner imports require explicit pinned dynamicDependencies '+p);const mod=new vm.SourceTextModule(s,{identifier:p});
-  for(const name of [...mod.dependencySpecifiers,...Array.from(s.matchAll(/\bimport\(\s*['"]([^'"]+)['"]\s*\)/g),x=>x[1])]){if(isBuiltin(name))continue;if(name.startsWith('/src/')||name.startsWith('/assets/'))visit(name.slice(1));else if(/^\.\.?\//.test(name))visit(path.posix.normalize(path.posix.join(path.posix.dirname(p),name)));else packageAt(name,p);}
-  // Read-only literal file URLs are dependency bytes too (not executable imports).
-  for(const [,name] of s.matchAll(/\b(?:readFile|readFileSync)\(\s*new URL\(\s*['"](\.\.?\/[^'"]+)['"]\s*,\s*import\.meta\.url\s*\)/g)){const dep=path.posix.normalize(path.posix.join(path.posix.dirname(p),name)),v=read(dep);pins[dep]=sha(v);if(Object.hasOwn(assets,'./'+dep))assert.equal(pins[dep],assets['./'+dep],'Installed asset hash changed '+dep);}
-  for(const name of ['playwright','pngjs'])if(new RegExp(`['"]${name}(?:/package\\.json)?['"]`).test(s))packageAt(name,p);
+ function packageAt(n,p){
+   assert(['playwright','pngjs'].includes(n),'Unrecognized installed runner package '+n);
+   const a=consumers[n]??=[], owner=p.endsWith('/ordinary-theater-browser-dependency.mjs')?runner:p;
+   if(!a.includes(owner))a.push(owner);
  }
- visit(runner);for(const [p,h] of Object.entries(dynamicDependencies)){assert.equal(sha(read(p)),h,'Dynamic runner dependency hash changed '+p);visit(p);}assert(consumers.playwright?.length,'No exact Playwright consumer found');
+ function visit(p,asData=false){
+   if(seen.has(p)||(asData&&Object.hasOwn(pins,p)))return;
+   const b=read(p),pin=sha(b);
+   if(p===runner)assert.equal(pin,runnerSha256,'Installed runner hash changed');
+   if(Object.hasOwn(pins,p))assert.equal(pins[p],pin,'Runner input changed during inspection '+p);
+   Object.defineProperty(pins,p,{value:pin,enumerable:true,configurable:true});
+   const asset=Object.hasOwn(assets,'./'+p);
+   if(asset)assert.equal(pin,assets['./'+p],'Installed asset hash changed '+p);
+   if(asData)return;
+   seen.add(p);
+   if(asset||(!p.endsWith('.mjs')&&!p.endsWith('.js')))return;
+   const edges=parseEdges(b,pin,p);
+   if(edges.computed)assert(Object.keys(dynamicDependencies).length,'Computed runner imports require explicit pinned dynamicDependencies '+p);
+   const relative=name=>path.posix.normalize(path.posix.join(path.posix.dirname(p),name));
+   for(const name of edges.imports){
+     if(isBuiltin(name))continue;
+     if(name.startsWith('/src/')||name.startsWith('/assets/'))visit(name.slice(1));
+     else if(/^\.\.?\//.test(name))visit(relative(name));
+     else packageAt(name,p);
+   }
+   for(const name of edges.files)visit(relative(name),true);
+   for(const name of edges.packages)packageAt(name,p);
+ }
+ visit(runner);
+ for(const [p,h] of Object.entries(dynamicDependencies)){
+   visit(p);
+   assert.equal(pins[p],h,'Dynamic runner dependency hash changed '+p);
+ }
+ assert(consumers.playwright?.length,'No exact Playwright consumer found');
  return {stage,runner,runnerSha256,manifestSha256,consumers,pins,shell};
+}
+
+// A second-site or health probe can outlive an earlier stage. Never start
+// the browser under a different manifest, script, seed, output or profile.
+export function recheckDispatchFiles(plan){
+ assert.equal(fs.realpathSync(plan.stage),plan.stage,'Moved installed stage');
+ const read=p=>readStageFile(plan.stage,p);
+ const manifest=read('nonblock-stage-assets.json');
+ assert.equal(sha(manifest),plan.manifestSha256,'Changed manifest at launch');
+ assertSealedStageShell(JSON.parse(manifest),p=>read(p==='./'?'index.html':p.slice(2)));
+ for(const [p,h] of Object.entries(plan.pins))assert.equal(sha(read(p)),h,'Changed runner input at launch '+p);
+ assert.equal(plan.pins[plan.runner],plan.runnerSha256);
 }
 // Mirror freshPrestigeProfile's final path guard without allocating the parent or leaf.
 // The installer still checks again immediately before mkdtemp, including on retries.
@@ -89,9 +154,38 @@ export function installedDispatchEnvironment(config,dependencies,parent=process.
  if(config.rendererProfile==='windows-d3d11'){assert(process.platform==='win32','D3D11 profile requires Windows');env.CHROMIUM_ARGS=d3d11InstalledFlags;}
  return env;
 }
-export function runInstalledDispatch(config,args=[],historicalTicket){ if(config.dispatchPurpose==='catalog-second-site')assertCatalogSecondSiteTicket(historicalTicket,config);else assert(config.dispatchPurpose===undefined||config.dispatchPurpose==='fresh-first-site','Unknown installed dispatch purpose'); const p=preflightInstalledDispatch(config);assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');if(p.catalogSeedPlan)assert(args.some(a=>path.resolve(a)===path.resolve(config.catalogSeedPlan.nativePath)),'Catalog native target must be exact runner input');if(p.outputTarget){assert.equal(path.resolve(args[p.outputTarget.argumentIndex]??''),p.outputTarget.path,'Runner output argument differs from checked target');checkPrestigeOutputTarget(config.outputTarget);}const env=installedDispatchEnvironment(config,p.dependencies);
- // Pass the checked absolute parent across the stage cwd change. Never rewrite global TEMP or TMP.
+export function runInstalledDispatch(config,args=[],historicalTicket){
+ if(config.dispatchPurpose==='catalog-second-site')assertCatalogSecondSiteTicket(historicalTicket,config);
+ else assert(config.dispatchPurpose===undefined||config.dispatchPurpose==='fresh-first-site','Unknown installed dispatch purpose');
+ assert(Array.isArray(args)&&args.every(v=>typeof v==='string'),'Provide exact runner arguments');
+ const p=preflightInstalledDispatch(config);
+ if(p.catalogSeedPlan){
+   assert(args.some(a=>path.resolve(a)===path.resolve(config.catalogSeedPlan.nativePath)),'Catalog native target must be exact runner input');
+   assert.deepEqual(preflightInstalledCatalogSeedPlan(config),p.catalogSeedPlan);
+ }
+ if(p.outputTarget){
+   assert.equal(path.resolve(args[p.outputTarget.argumentIndex]??''),p.outputTarget.path,'Runner output argument differs from checked target');
+   checkPrestigeOutputTarget(config.outputTarget);
+ }
+ const env=installedDispatchEnvironment(config,p.dependencies);
  env.MW_PRESTIGE_PROFILE_ROOT=p.profile.root;
- const result=spawnSync(process.execPath,[path.join(p.stage,p.runner),...args],{cwd:p.stage,env,stdio:'inherit'});if(result.error)throw result.error;return{...p,exitCode:result.status};}
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const [mode,configFile,...args]=process.argv.slice(2);assert(['probe','run'].includes(mode)&&configFile,'Usage: node --experimental-vm-modules prestige-installed-dispatch.mjs probe|run exact-plan.json [runner args]');const config=JSON.parse(fs.readFileSync(configFile,'utf8'));if(mode==='probe'){assert(!args.length);console.log(JSON.stringify(preflightInstalledDispatch(config)));}else{const result=runInstalledDispatch(config,args);console.log(JSON.stringify({ready:result.ready,exitCode:result.exitCode,runnerSha256:result.runnerSha256,manifestSha256:result.manifestSha256}));process.exitCode=result.exitCode??1;}}
-
+ assert.deepEqual(preflightPrestigeProfileRoot(),p.profile);
+ if(config.playerHealthPreflight){
+   const h=config.playerHealthPreflight,b=fs.readFileSync(h.planPath);
+   assert.equal(sha(b),h.planSha256,'Health plan changed at launch');
+   assert.equal(sha(readStageFile(p.stage,'tools/civilization/prestige-player-health-preflight.mjs')),h.helperSha256);
+   const plan=JSON.parse(b);
+   for(const k of ['pair','native']){
+     const f=plan[k+'Path'];
+     assert(path.isAbsolute(f));
+     assert.equal(sha(fs.readFileSync(f)),plan[k+'Sha256'],'Health '+k+' changed at launch');
+   }
+ }
+ recheckDispatchFiles(p);
+ const result=spawnSync(process.execPath,[path.join(p.stage,p.runner),...args],{cwd:p.stage,env,stdio:'inherit'});
+ if(result.error)throw result.error;
+ if(result.signal)throw Error('Installed runner interrupted by '+result.signal);
+ assert(Number.isInteger(result.status),'No installed runner exit status');
+ return {...p,exitCode:result.status};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const [mode,configFile,...args]=process.argv.slice(2);assert(['probe','run'].includes(mode)&&configFile,'Usage: node --experimental-vm-modules prestige-installed-dispatch.mjs probe|run exact-plan.json [runner args]');const config=JSON.parse(fs.readFileSync(configFile,'utf8'));if(mode==='probe'){assert(!args.length);console.log(JSON.stringify(preflightInstalledDispatch(config)));}else{const result=runInstalledDispatch(config,args);console.log(JSON.stringify({ready:result.exitCode===0,preflightReady:result.ready,exitCode:result.exitCode,runnerSha256:result.runnerSha256,manifestSha256:result.manifestSha256}));process.exitCode=result.exitCode??1;}}

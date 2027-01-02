@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {collides,raycast} from '../../src/voxel.mjs';
 import {physicalRegionAt} from '../../src/world-height.mjs';
-import {sourceOwnerKeys,predictStockView,stockCamera} from '../../tests/helpers/civ-prestige-visual-views.mjs';
-import {screenSourceSight,balancedShellSight} from './material-balanced-shell-plan.mjs';
+import {sourceOwnerKeys,predictStockView,prepareStockViewPredictor,stockCamera} from '../../tests/helpers/civ-prestige-visual-views.mjs';
+import {screenSourceSight,prepareSourceSight,balancedShellSight} from './material-balanced-shell-plan.mjs';
 import {fullSourceComposition,projectSourceEnvelopeBounds,fullSourceEnvelope} from './source-composition-screen.mjs';
 const pin=/^[a-f0-9]{64}$/,hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const vec=(p,int=false)=>Array.isArray(p)&&p.length===3&&p.every(int?Number.isSafeInteger:Number.isFinite);
@@ -29,8 +29,11 @@ function firstForeground(world,eye,target,{lo,hi}){
  }
  return null;
 }
-export function screenForegroundFacade(world,rows,{seat,target},aspect){
- assert(vec(seat,true)&&vec(target)&&Number.isFinite(aspect)&&aspect>0);const box=extent(rows),{lo,hi}=box,{camera}=stockCamera(seat,target,aspect),eye=camera.eye;
+export function screenForegroundFacade(world,rows,view,aspect){
+ return screenFacadeInBox(world,extent(rows),view,aspect);
+}
+function screenFacadeInBox(world,box,{seat,target},aspect){
+ assert(vec(seat,true)&&vec(target)&&Number.isFinite(aspect)&&aspect>0);const {lo,hi}=box,{camera}=stockCamera(seat,target,aspect),eye=camera.eye;
  const dx=(eye[0]-(lo[0]+hi[0])/2)/(hi[0]-lo[0]),dz=(eye[2]-(lo[2]+hi[2])/2)/(hi[2]-lo[2]),axis=Math.abs(dx)>Math.abs(dz)?0:2,sign=(axis===0?dx:dz)>0?1:-1,face=axis===0?(sign>0?'east':'west'):(sign>0?'south':'north'),rays=[];
  for(const f of [.15,.35,.55,.75,.90])for(const h of [.18,.43,.70,.90]){
   const point=axis===0?[sign>0?hi[0]-.3:lo[0]+.3,lo[1]+(hi[1]-lo[1])*h,lo[2]+(hi[2]-lo[2])*f]:[lo[0]+(hi[0]-lo[0])*f,lo[1]+(hi[1]-lo[1])*h,sign>0?hi[2]-.3:lo[2]+.3];
@@ -55,27 +58,34 @@ export function foregroundStockAimTouchesSource(world,sourceCells,view,aspect){
  const base=raycast(world,camera.eye,d,length,{includeNaturalPack2Water:true}),pack=world.pack5Layer?.raycast(camera.eye,d,base?.distance??length),hit=pack&&(!base||pack.distance<base.distance)?pack.cell:base?.hit;
  return !!(hit&&sourceCells.has(hit.join()));
 }
-function checkBroad(world,rows,box,v,aspect){
+// The index is local to one synchronous planning call. Rechecks pass no
+// index and independently rebuild all visibility and source geometry.
+function prepareScan(rows,targetRows=rows){
+ return {predict:prepareStockViewPredictor(rows),sight:prepareSourceSight(targetRows),
+  cells:new Set(targetRows.map(r=>r.at.join()))};
+}
+function checkBroad(world,rows,box,v,aspect,scan){
  if(!vec(v.seat,true)||!vec(v.target)||!outside(box,v.seat)||!grounded(world,v.seat))return null;
- const {camera}=stockCamera(v.seat,v.target,aspect);const fast=fastEnvelope(box,camera);if(!fast&&!fullSourceEnvelope(projectSourceEnvelopeBounds(rows,camera)))return null;
- const foreground=screenForegroundFacade(world,rows,v,aspect);if(!foregroundFacadeClear(foreground))return null;
- const sight=screenSourceSight(world,rows,v,aspect);if(!balancedShellSight(sight)||!fullSourceComposition(sight))return null;
- const compositionEnvelope=projectSourceEnvelopeBounds(rows,camera);if(!strictForegroundWholeSourceEnvelope(compositionEnvelope))return null;
- const p=predictStockView(world,rows,{seat:v.seat,target:v.target,aspect}),countable=p.visible.filter(k=>!p.ineligible.includes(k));if(!countable.length)return null;
+ const {camera}=stockCamera(v.seat,v.target,aspect);const early=fastEnvelope(box,camera)?null:projectSourceEnvelopeBounds(rows,camera);if(early&&!fullSourceEnvelope(early))return null;
+ const foreground=screenFacadeInBox(world,box,v,aspect);if(!foregroundFacadeClear(foreground))return null;
+ const sight=scan?scan.sight(world,v,aspect):screenSourceSight(world,rows,v,aspect);if(!balancedShellSight(sight)||!fullSourceComposition(sight))return null;
+ const compositionEnvelope=early??projectSourceEnvelopeBounds(rows,camera);if(!strictForegroundWholeSourceEnvelope(compositionEnvelope))return null;
+ const p=scan?scan.predict(world,{seat:v.seat,target:v.target,aspect}):predictStockView(world,rows,{seat:v.seat,target:v.target,aspect}),countable=p.visible.filter(k=>!p.ineligible.includes(k));if(!countable.length)return null;
  return {...v,visible:p.visible,ineligible:p.ineligible,countable,foreground,sight,compositionEnvelope};
 }
 export function strictTargetedSight(sight){return Boolean(balancedShellSight(sight)&&sight.hits>0&&sight.blocked===0);}
-function checkTargeted(world,rows,box,targetRows,v,aspect,initialMissing){
+function checkTargeted(world,rows,box,targetRows,v,aspect,initialMissing,scan){
  if(!vec(v.seat,true)||!vec(v.target)||!outside(box,v.seat)||!grounded(world,v.seat))return null;
- const cells=new Set(targetRows.map(r=>r.at.join())),{camera}=stockCamera(v.seat,v.target,aspect),d=v.target.map((n,i)=>n-camera.eye[i]),hit=raycast(world,camera.eye,d,Math.hypot(...d)+1,{includeNaturalPack2Water:true}),fixture=world.pack5Layer?.raycast(camera.eye,d,hit?.distance??Math.hypot(...d)+1),first=fixture?.cell??hit?.hit;
+ const cells=scan?.cells??new Set(targetRows.map(r=>r.at.join())),{camera}=stockCamera(v.seat,v.target,aspect),d=v.target.map((n,i)=>n-camera.eye[i]),hit=raycast(world,camera.eye,d,Math.hypot(...d)+1,{includeNaturalPack2Water:true}),fixture=world.pack5Layer?.raycast(camera.eye,d,hit?.distance??Math.hypot(...d)+1),first=fixture?.cell??hit?.hit;
  if(!first||!cells.has(first.join()))return null;
- const sight=screenSourceSight(world,targetRows,v,aspect);if(!strictTargetedSight(sight))return null;
- const p=predictStockView(world,rows,{seat:v.seat,target:v.target,aspect}),countable=p.visible.filter(k=>!p.ineligible.includes(k)),targetOwners=countable.filter(k=>initialMissing.includes(k));if(!targetOwners.length)return null;
+ const sight=scan?scan.sight(world,v,aspect):screenSourceSight(world,targetRows,v,aspect);if(!strictTargetedSight(sight))return null;
+ const p=scan?scan.predict(world,{seat:v.seat,target:v.target,aspect}):predictStockView(world,rows,{seat:v.seat,target:v.target,aspect}),countable=p.visible.filter(k=>!p.ineligible.includes(k)),targetOwners=countable.filter(k=>initialMissing.includes(k));if(!targetOwners.length)return null;
  return {...v,kind:'targeted-owner',visible:p.visible,ineligible:p.ineligible,countable,targetOwners,sight};
 }
 function targetedCandidates(world,rows,box,missing,aspect,expired=()=>false){
  const targetRows=rows.filter(r=>missing.includes(physicalRegionAt(...r.at).key)),{lo,hi}=extent(targetRows),target=lo.map((v,i)=>(v+hi[i])/2),radius=Math.hypot(hi[0]-lo[0],hi[2]-lo[2])/2,options=[],seen=new Set();
- for(let a=0;a<32;a++)for(const gap of [4,7,10,14,20,26,34]){if(expired())return options;const angle=a*2*Math.PI/32,x=Math.floor(target[0]+Math.cos(angle)*(radius+gap)),z=Math.floor(target[2]+Math.sin(angle)*(radius+gap));if(!outside(box,[x,0,z]))continue;let floors=0;for(let y=box.lo[1]+22;y>=box.lo[1]-10&&floors<2;y--){const seat=[x,y,z];if(!grounded(world,seat))continue;floors++;if(seen.has(seat.join()))continue;seen.add(seat.join());const v=checkTargeted(world,rows,box,targetRows,{label:'foreground-targeted@'+seat.join(),seat,target,angle,gap},aspect,missing);if(v)options.push(v);}}
+ const scan=prepareScan(rows,targetRows);
+ for(let a=0;a<32;a++)for(const gap of [4,7,10,14,20,26,34]){if(expired())return options;const angle=a*2*Math.PI/32,x=Math.floor(target[0]+Math.cos(angle)*(radius+gap)),z=Math.floor(target[2]+Math.sin(angle)*(radius+gap));if(!outside(box,[x,0,z]))continue;let floors=0;for(let y=box.lo[1]+22;y>=box.lo[1]-10&&floors<2;y--){const seat=[x,y,z];if(!grounded(world,seat))continue;floors++;if(seen.has(seat.join()))continue;seen.add(seat.join());const v=checkTargeted(world,rows,box,targetRows,{label:'foreground-targeted@'+seat.join(),seat,target,angle,gap},aspect,missing,scan);if(v)options.push(v);}}
  // A grouped missing-owner centroid can lie in authored air or a doorway. Only
  // if the original stock search found no direct source hit, retry bounded
  // actual-cell-centre aim points. The same checkTargeted still enforces the
@@ -83,7 +93,7 @@ function targetedCandidates(world,rows,box,missing,aspect,expired=()=>false){
  if(!options.length){
   const aims=[];
   for(const owner of missing){const rs=targetRows.filter(v=>physicalRegionAt(...v.at).key===owner);if(!rs.length)continue;const {lo:a,hi:b}=extent(rs),mid=a.map((n,i)=>(n+b[i])/2);const anchors=[mid,[mid[0],a[1]+2,b[2]-.5],[a[0]+.5,a[1]+2,mid[2]],[b[0]-.5,a[1]+2,mid[2]],[mid[0],b[1]-.5,mid[2]]];for(const t of anchors){let best=null,d=Infinity;for(const row of rs){const v=row.at.map(n=>n+.5),q=v.reduce((z,n,i)=>z+(n-t[i])**2,0);if(q<d){d=q;best=v;}}if(best&&!aims.some(x=>x.join()===best.join()))aims.push(best);}}
-  const tried=new Set();for(const aim of aims.slice(0,15))for(let a=0;a<24;a++)for(const gap of [7,14,26]){if(expired())return options;const angle=a*2*Math.PI/24,x=Math.floor(aim[0]+Math.cos(angle)*(radius+gap)),z=Math.floor(aim[2]+Math.sin(angle)*(radius+gap));if(!outside(box,[x,0,z]))continue;let floors=0;for(let y=box.lo[1]+22;y>=box.lo[1]-10&&floors<2;y--){const seat=[x,y,z],key=seat.join()+'@'+aim.join();if(!grounded(world,seat))continue;floors++;if(tried.has(key))continue;tried.add(key);const v=checkTargeted(world,rows,box,targetRows,{label:'foreground-targeted-cell@'+seat.join(),seat,target:aim,angle,gap},aspect,missing);if(v)options.push(v);}}
+  const tried=new Set();for(const aim of aims.slice(0,15))for(let a=0;a<24;a++)for(const gap of [7,14,26]){if(expired())return options;const angle=a*2*Math.PI/24,x=Math.floor(aim[0]+Math.cos(angle)*(radius+gap)),z=Math.floor(aim[2]+Math.sin(angle)*(radius+gap));if(!outside(box,[x,0,z]))continue;let floors=0;for(let y=box.lo[1]+22;y>=box.lo[1]-10&&floors<2;y--){const seat=[x,y,z],key=seat.join()+'@'+aim.join();if(!grounded(world,seat))continue;floors++;if(tried.has(key))continue;tried.add(key);const v=checkTargeted(world,rows,box,targetRows,{label:'foreground-targeted-cell@'+seat.join(),seat,target:aim,angle,gap},aspect,missing,scan);if(v)options.push(v);}}
  }
  return options;
 }
@@ -114,8 +124,8 @@ export function strictWholeSourceOwnerView(view,owners){if(!view||view.kind||!Ar
 export function requireStrictWholeSourceOwnerPlan(plan){assert(plan?.ready&&Array.isArray(plan.views)&&plan.views.length===2&&plan.uncovered?.length===0&&plan.views.every(v=>strictWholeSourceOwnerView(v,plan.owners)),'Strict whole-source camera plan requires every broad view to independently count all authored owners; no union-only capture');return true;}
 export function planForegroundClearExterior(world,rows,{viewport,plot,manifestSha256,pairSha256,nativeSha256,bearings=44,gaps=[4,7,11,15,20,25,32,40,48],band=[-9,19],targets=[.41,.50,.58],seatFilter=()=>true,viewFilter=()=>true,requireSourceAim=false,includeCandidateDiagnostics=false,strictWholeSourcePerView=false}={}){
  const aspect=aspectOf(viewport);assert(plot&&pin.test(plot.sourceVersion)&&vec(plot.origin,true)&&pin.test(manifestSha256)&&pin.test(pairSha256)&&pin.test(nativeSha256),'Exact source/native/runtime pins required');assert(typeof seatFilter==='function'&&typeof viewFilter==='function'&&typeof requireSourceAim==='boolean'&&typeof includeCandidateDiagnostics==='boolean'&&typeof strictWholeSourcePerView==='boolean','Camera seat/view filters and diagnostic option must be valid');assert(Number.isSafeInteger(bearings)&&bearings>=8&&bearings<=64&&Array.isArray(gaps)&&gaps.length<=12&&gaps.every(g=>Number.isFinite(g)&&g>=3&&g<=64)&&Array.isArray(band)&&band.length===2&&band.every(Number.isSafeInteger)&&band[0]>=-16&&band[1]<=32&&Array.isArray(targets)&&targets.length<=3&&targets.every(t=>Number.isFinite(t)&&t>=.35&&t<=.65));
- const box=extent(rows),{lo,hi}=box,target=[(lo[0]+hi[0])/2,lo[1]+(hi[1]-lo[1])*.41,(lo[2]+hi[2])/2],owners=sourceOwnerKeys(rows),candidates=[],seen=new Set(),sourceCells=new Set(rows.map(r=>r.at.join())),validAim=(v,a)=>viewFilter(v,a)&&(!requireSourceAim||foregroundStockAimTouchesSource(world,sourceCells,v,a));
- for(let a=0;a<bearings;a++)for(const gap of gaps){const angle=a*2*Math.PI/bearings,u=Math.sin(angle),v=Math.cos(angle),radius=Math.min((hi[0]-lo[0])/2/Math.abs(u),(hi[2]-lo[2])/2/Math.abs(v))+gap,x=Math.floor(target[0]+radius*u),z=Math.floor(target[2]+radius*v);if(!outside(box,[x,0,z])||!seatFilter([x,0,z]))continue;let floors=0;for(let y=lo[1]+band[1];y>=lo[1]+band[0]&&floors<3;y--){const seat=[x,y,z];if(!grounded(world,seat))continue;floors++;if(seen.has(seat.join()))continue;seen.add(seat.join());if(!foregroundFacadeClear(screenForegroundFacade(world,rows,{seat,target},aspect)))continue;for(const h of targets){const aim=[target[0],lo[1]+(hi[1]-lo[1])*h,target[2]],candidate=validAim({seat,target:aim},aspect)?checkBroad(world,rows,box,{label:'foreground-clear@'+seat.join()+'/'+h,seat,target:aim,angle,gap},aspect):null;if(candidate&&(!strictWholeSourcePerView||strictWholeSourceOwnerView(candidate,owners)))candidates.push(candidate);}}}
+ const scan=prepareScan(rows),box=extent(rows),{lo,hi}=box,target=[(lo[0]+hi[0])/2,lo[1]+(hi[1]-lo[1])*.41,(lo[2]+hi[2])/2],owners=sourceOwnerKeys(rows),candidates=[],seen=new Set(),sourceCells=scan.cells,validAim=(v,a)=>viewFilter(v,a)&&(!requireSourceAim||foregroundStockAimTouchesSource(world,sourceCells,v,a));
+ for(let a=0;a<bearings;a++)for(const gap of gaps){const angle=a*2*Math.PI/bearings,u=Math.sin(angle),v=Math.cos(angle),radius=Math.min((hi[0]-lo[0])/2/Math.abs(u),(hi[2]-lo[2])/2/Math.abs(v))+gap,x=Math.floor(target[0]+radius*u),z=Math.floor(target[2]+radius*v);if(!outside(box,[x,0,z])||!seatFilter([x,0,z]))continue;let floors=0;for(let y=lo[1]+band[1];y>=lo[1]+band[0]&&floors<3;y--){const seat=[x,y,z];if(!grounded(world,seat))continue;floors++;if(seen.has(seat.join()))continue;seen.add(seat.join());if(!foregroundFacadeClear(screenFacadeInBox(world,box,{seat,target},aspect)))continue;for(const h of targets){const aim=[target[0],lo[1]+(hi[1]-lo[1])*h,target[2]],candidate=validAim({seat,target:aim},aspect)?checkBroad(world,rows,box,{label:'foreground-clear@'+seat.join()+'/'+h,seat,target:aim,angle,gap},aspect,scan):null;if(candidate&&(!strictWholeSourcePerView||strictWholeSourceOwnerView(candidate,owners)))candidates.push(candidate);}}}
  const rank=v=>v.sight.ratio*100-Math.abs(v.sight.occupancy-.48)*25+v.sight.hits*.1;
  candidates.sort((a,b)=>b.countable.length-a.countable.length||rank(b)-rank(a));const denseScan=denseWholeSilhouetteShortlist(world,rows,candidates,aspect,{ray:raycast,stockCamera,maxCandidates:40,maxPasses:12});const denseCandidates=denseScan.ready,groupsByCoverage=new Map();
  for(const [i,a]of denseCandidates.entries())for(const b of denseCandidates.slice(i+1)){if(angularDifference(a.angle,b.angle)<Math.PI/3||Math.hypot(a.seat[0]-b.seat[0],a.seat[2]-b.seat[2])<12)continue;const covered=new Set([...a.countable,...b.countable]),score=covered.size*1000+rank(a)+rank(b);const key=owners.filter(k=>!covered.has(k)).join("|"),old=groupsByCoverage.get(key);if(!old||score>old.score)groupsByCoverage.set(key,{views:[a,b],covered,score});}

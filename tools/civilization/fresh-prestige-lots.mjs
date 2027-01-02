@@ -18,11 +18,33 @@ const size=(c,t)=>t%2?[c.dimensions[2],c.dimensions[0]]:[c.dimensions[0],c.dimen
 const key=(x,z)=>x+','+z;
 const fitsBiome=(contract,biome)=>contract.canonicalId.split(':')[2]===biome&&
   contract.surfaceKinds.some(b=>(b==='enchanted'?'enchanted-forest':b)===biome);
-export function bufferedBiome(seed,biome,x,z,w,d){
+function checkBiomeBuffer(matches,x,z,w,d){
   const a=Math.ceil(w/5),b=Math.ceil(d/5);
   for(let u=x-a;u<x+w+a;u++)for(let v=z-b;v<z+d+b;v++)
-    if(settlementBiomeAt(u,v,seed)!==biome)return false;
+    if(!matches(u,v))return false;
   return true;
+}
+
+// A new native result always gets an independent, complete reread.
+export function bufferedBiome(seed,biome,x,z,w,d){
+  return checkBiomeBuffer((u,v)=>settlementBiomeAt(u,v,seed)===biome,x,z,w,d);
+}
+
+// Only the deterministic biome query is shared by adjacent footprints and
+// turns. No claims, live terrain or placement decisions are cached here.
+// Keep the map local to this one nomination, including forest generator runs.
+function surveyBiome(seed,biome) {
+  const columns=new Map();
+  return (x,z)=>{
+    let column=columns.get(x);
+    if(!column){column=new Map();columns.set(x,column);}
+    let match=column.get(z);
+    if(match===undefined){
+      match=settlementBiomeAt(x,z,seed)===biome;
+      column.set(z,match);
+    }
+    return match;
+  };
 }
 
 // Keep the queue observation, reviewed Git sites and tentative local proposals
@@ -106,6 +128,7 @@ export function* forestShopTerrain(world,site,contract,{
     }
     return columns.get(k);
   };
+  const matches=surveyBiome(seed,site.biome);
   const windows=forestWindows(site,contract,seed,reach,deadline);
   try{
     check();
@@ -132,7 +155,8 @@ export function* forestShopTerrain(world,site,contract,{
         if(skip[b*n+a]){stats.skipped++;continue;}
         const center=[u+Math.floor(w/2),v+Math.floor(d/2)];
         const mid=column(...center);
-        if(!mid||mid.water||!bufferedBiome(seed,site.biome,u,v,w,d))continue;
+        if(!mid||mid.water||!checkBiomeBuffer(matches,u,v,w,d))continue;
+        check();
         const search=scanHearthPlot(world,site,contract,planBuildingPlacement,'village',{
           centers:[[center[0],site.center[1],center[1]]],radius:1,stride:1,tradeApproach:true,
           clearance,isReserved:reserved,bearingColumnAt:column,
@@ -176,12 +200,13 @@ export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,de
     }
     return null;
   }
+  const matches=surveyBiome(seed,site.biome);
   const n=Math.floor(reach/step),grid=new Map();
   const column=(x,z)=>{
     const k=key(x,z);
     if(!grid.has(k)){
       let y=null;
-      if(settlementRegionContains(...region,x,z)&&!owners.occupied(x,z)&&settlementBiomeAt(x,z,seed)===site.biome){
+      if(settlementRegionContains(...region,x,z)&&!owners.occupied(x,z)&&matches(x,z)){
         const bearing=readSettlementPlotBearing(world,x,z,site.biome);
         y=bearing?.water?null:bearing?.topY;
       }
@@ -218,7 +243,7 @@ export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,de
       // The receiver can shift a short distance. Prefer room to do so, then
       // enforce the full 20% buffer again at the actual staged origin.
       const nearEdge=[x-Math.ceil(w/5)-10,x+w+Math.ceil(w/5)+9].some(a=>
-        [z-Math.ceil(d/5)-10,z+d+Math.ceil(d/5)+9].some(b=>settlementBiomeAt(a,b,seed)!==site.biome));
+        [z-Math.ceil(d/5)-10,z+d+Math.ceil(d/5)+9].some(b=>!matches(a,b)));
       const score=squares/count-mean*mean+missing*35/count+(high-low)*.25+Math.hypot(i,j)*.002+(nearEdge?10:0);
       choices.push({x,z,w,d,turns,margin,doors,score,mean,low,high,missing});
     }
@@ -229,9 +254,12 @@ export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,de
     if(performance.now()>=deadline)break;
     if(best&&c.score>=best.score)break;
     const {x,z,w,d,turns,doors,mean,margin,low,high,missing}=c;
-    if(!bufferedBiome(seed,site.biome,x,z,w,d))continue;
-    for(let u=x-margin;u<x+w+margin;u++)for(let v=z-margin;v<z+d+margin;v++)
-      if(!settlementRegionContains(...region,u,v)||owners.occupied(u,v))continue next;
+    if(!checkBiomeBuffer(matches,x,z,w,d))continue;
+    for(let u=x-margin;u<x+w+margin;u++){
+      if(performance.now()>=deadline)return null;
+      for(let v=z-margin;v<z+d+margin;v++)
+        if(!settlementRegionContains(...region,u,v)||owners.occupied(u,v))continue next;
+    }
     // A natural merchant lot needs a complete dry rectangle. Stop on the first
     // hole and reuse cached columns across overlapping windows and turns.
     if(!hill){
@@ -260,12 +288,15 @@ export function nominateFreshLot(world,site,contract,owners,{reach=120,step=5,de
       }
     }
     // An unresolved turn can block a parcel even when it has no exact mask.
+    if(performance.now()>=deadline)return null;
     if(!owners.review({owner:contract.canonicalId,version:contract.sourceVersion,seed,site:site.id,
       origin:[x,Math.round(mean)+1,z],turns,dimensions:contract.dimensions,road}).clear)continue;
     if(!best||score<best.score)best={center:[x+Math.floor(w/2),z+Math.floor(d/2)],turns,
       score,low,high,missing,samples:grid.size,eligibleWindows:choices.length};
   }
-  return best??null;
+  // An expensive final ownership check or a partially scanned second choice
+  // must not leak a stale nomination into a new native attempt.
+  return performance.now()<deadline ? best??null : null;
 }
 
 export function verifySource(row){

@@ -13,7 +13,8 @@ test('every scoped installed CIV launcher uses common exact dependency resolutio
  assert(rows.length>=35);
  const custodyAnchor='civ-prestige-initial-road-browser.mjs';
  const anchor=rows.find(([n])=>n===custodyAnchor);assert(anchor);assert.equal(createHash('sha256').update(anchor[1]).digest('hex'),'b1488dc86d889d328a1656ae4f789f70792198848f23ba5a065d5a5ab28093b8','Preserve genuine historical cold-custody launcher identity; current execution must use global dispatcher');
- const wrapper=readFileSync(join(root,'../tools/civilization/prestige-installed-dispatch.mjs'),'utf8');assert(wrapper.includes('runInstalledDispatch(config,args=[]){ const p=preflightInstalledDispatch(config)'));
+ const wrapper=readFileSync(join(root,'../tools/civilization/prestige-installed-dispatch.mjs'),'utf8');const dispatch=wrapper.slice(wrapper.indexOf('export function runInstalledDispatch('));
+ assert.match(dispatch,/assertCatalogSecondSiteTicket\(historicalTicket,config\)[\s\S]*?const p=preflightInstalledDispatch\(config\)[\s\S]*?recheckDispatchFiles\(p\)[\s\S]*?spawnSync\(process.execPath/);
  const bad=rows.filter(([n])=>n!==custodyAnchor).filter(([,s])=>direct.test(s)||!/(installedBrowserDependency|ordinaryTheaterBrowserDependency)\(\s*\{[\s\S]*?requireFromLauncher/.test(s)).map(([n])=>n);
  assert.deepEqual(bad,[]);
 });

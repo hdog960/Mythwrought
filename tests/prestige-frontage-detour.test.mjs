@@ -141,7 +141,9 @@ test('a real Mountain Village accepts a bent natural lane as an ordinary detache
   const storage=draftVillagePlacementStorage(seed,before),{world}=openM2World(storage,planM2WorldChoice(String(seed)));
   mountSettlementConstruction(world,storage,{includePack3:true,allowCompactPack1:true});
   const result=await planInitialPrestigeFrontage({world,storage,site,siteSha256:hash(site),source,catalog,beforeSha256:hash(before),
-    bounds:{radius:48,maxColumns:12000,targetScores:50,maxChecks:50},
+    // The unrestricted q1960 survey can accept a straight road first. Pin the
+    // native mountain pose whose outlet actually requires this detour.
+    bounds:{radius:48,maxColumns:12000,targetScores:50,maxChecks:50,exactOrigin:[-314,16,377]},
     buildHearthsDoorSuccessor:b=>buildReviewedHearthOverlay(b,source.sourceVersion,{fixtureOverlays},buildHearthsDoorSuccessor)});
   assert(result.ok,result.state);
   const {proposal,placement,paving,scope}=result.pair,lane=[...proposal.approach,...proposal.road.route.slice(1)];

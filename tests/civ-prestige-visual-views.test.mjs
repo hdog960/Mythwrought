@@ -64,3 +64,30 @@ test('explicit stitched coverage accepts only a complete union of genuinely draw
  assert.equal(qualifyVisualViews(rows,[missing,eastView()],{coverageMode:'complete-union'}).ok,false);
  assert.equal(qualifyVisualViews(rows,[wide,eastView({review:{accepted:false}})],{coverageMode:'complete-union'}).ok,false);
 });
+
+test('a half-grid floor requires the actual grounded stock pose and all existing capture evidence',()=>{
+ const half=()=>view('slab',[1,5.5,-6],[2,7,2],{select:[west],pose:{x:1.5,feet:5.505,z:-5.5}});
+ for(const mode of ['strict','complete-union']){
+  const judge=v=>qualifyVisualViews(rows,[v,eastView()],{coverageMode:mode});
+  assert.equal(judge(half()).ok,true);
+  assert.deepEqual(qualifyVisualViews(rows,[half()]).uncovered,[east]);
+  for(const mutate of [
+   v=>v.seat[1]+=.25,v=>v.seat[0]+=.5,v=>v.seat[2]+=.5,v=>v.seat[1]='5.5',
+   v=>v.frame=null,v=>delete v.frame.pose,v=>v.frame.pose.onGround=false,v=>v.frame.pose.creative=true,
+   v=>v.frame.pose.feet+=.04,v=>v.frame.pose.x+=.04,v=>v.frame.pose.z+=.04,v=>v.frame.pose.feet=NaN,
+   v=>delete v.frame.pose.x,v=>delete v.seat[0]
+  ]){
+   const v=half();mutate(v);
+   assert.equal(judge(v).reason,'view-pose',String(mutate));
+  }
+  for(const [reason,mutate] of [
+   ['graphics',v=>v.frame.graphics={...graphics,faults:['upload']}],
+   ['frame',v=>v.priorFrame=v.frame.frame],
+   ['residency',v=>v.frame.resident=[]],['not-drawn',v=>v.frame.drawn=[]],
+   ['actual-image-not-accepted',v=>v.review.accepted=false],
+   ['actual-image-not-accepted',v=>v.imageSha256='invalid']
+  ]){
+   const v=half();mutate(v);assert.equal(judge(v).reason,reason);
+  }
+ }
+});

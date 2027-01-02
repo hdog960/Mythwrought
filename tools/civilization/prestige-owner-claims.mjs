@@ -197,6 +197,85 @@ function archivedClaim(snapshot,pairs,candidate,contract,pairSha256,claimSha256)
   return {claimSha256,receiptSha256,pairSha256,nativeReportSha256,footprintSha256,pairRoadSha256,roadSha256};
 }
 
+// One immutable, sparse spatial index per observed seed. Bucket membership only
+// narrows the search. The exact half-open plot and paved column predicates still
+// decide every result. Unknown turns and legacy envelopes can cause review holds
+// but are never treated as occupied terrain.
+function spatialOwnerIndex(rows) {
+  const bins=new Map(), broad=[], roads=new Map(), envelopes=new Map();
+  const tile=n=>Math.floor(n/32);
+  // Compact exact occupancy for the hot per-column rankers. A 32 x 32 tile
+  // needs 128 bytes of bits, independent of the number of overlapping plots.
+  const occupancy=new Map();
+  const bits=(lo,hi)=>(-1<<(lo&31))&(-1>>>(31-(hi&31)));
+  function mark(x,z,right,bottom){
+    for(let v=tile(z);v<=tile(bottom-1);v++){
+      let band=occupancy.get(v);
+      if(!band)occupancy.set(v,band=new Map());
+      for(let u=tile(x);u<=tile(right-1);u++){
+        let words=band.get(u);
+        if(!words)band.set(u,words=new Uint32Array(32));
+        const mask=bits(Math.max(x,u*32),Math.min(right-1,u*32+31));
+        const end=Math.min(bottom-1,v*32+31)&31;
+        for(let i=Math.max(z,v*32)&31;i<=end;i++)words[i]|=mask;
+      }
+    }
+  }
+  function visit([x,z,right,bottom],fn) {
+    const left=tile(x),top=tile(z),last=tile(right-1),end=tile(bottom-1);
+    if((last-left+1)*(end-top+1)>2048)return false;
+    for(let v=top;v<=end;v++)for(let u=left;u<=last;u++)fn(key(u,v));
+    return true;
+  }
+  for(const [i,r] of rows.entries()){
+    const add=k=>{
+      let bucket=bins.get(k);
+      if(!bucket)bins.set(k,bucket=new Set());
+      bucket.add(i);
+    };
+    const box=area(r);
+    visit(box,add); // Validated plot edges are <= 1024 blocks.
+    if(r.turns===null)visit(area({...r,turns:1}),add);
+    else mark(...box);
+    const road=new Set(), envelope=[...box];
+    for(const [x,,z] of r.road){
+      road.add(key(x,z));
+      mark(x,z,x+1,z+1);
+      add(key(tile(x),tile(z)));
+      envelope[0]=Math.min(envelope[0],x); envelope[1]=Math.min(envelope[1],z);
+      envelope[2]=Math.max(envelope[2],x+1); envelope[3]=Math.max(envelope[3],z+1);
+    }
+    roads.set(r,road);
+    if(r.turns!==null&&r.roadCoverage==='sealed-paved-cells-only'&&
+        pin(r.legacyReviewSha256)&&pin(r.legacySiteReceiptSha256)){
+      envelopes.set(r,envelope);
+      // A disconnected historical course may span an arbitrary distance.
+      if(!visit(envelope,add))broad.push(i);
+    }
+  }
+  function nearby(box,course=[]){
+    const ids=new Set(broad);
+    const add=k=>{const bucket=bins.get(k); if(bucket)for(const i of bucket)ids.add(i);};
+    if(!visit(box,add))return rows;
+    for(const [x,,z] of course)add(key(tile(x),tile(z)));
+    // Preserve the previous observation order for stable diagnostics and pins.
+    return [...ids].sort((a,b)=>a-b).map(i=>rows[i]);
+  }
+  function occupied(x,z){
+    if(!integer(x)||!integer(z))return false;
+    const words=occupancy.get(tile(z))?.get(tile(x));
+    return words!==undefined&&(words[z&31]&(1<<(x&31)))!==0;
+  }
+  function intersects(x,z,right,bottom){
+    const box=[x,z,right,bottom];
+    const matches=r=>(r.turns!==null&&overlap(box,area(r)))||
+        r.road.some(([a,,b])=>contains(box,a,b));
+    if(!box.every(integer)||right<=x||bottom<=z)return rows.some(matches);
+    return nearby(box).some(matches);
+  }
+  return {nearby,roads,envelopes,occupied,intersects};
+}
+
 // Private copies make a running search independent of mutations to the export.
 // A missing turn has no inferred orientation. It can require owner review at
 // intake but is never a precise exclusion mask.
@@ -217,7 +296,11 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
       const k=key(at[0],at[2]);
       if(!seen.has(k)){previous.road.push(at);seen.add(k);}
     }
-    if(row.stage==='admitted')previous.stage='admitted';
+    // An active wrapper cannot supersede an admitted plot when evidence
+    // coalesces at the same identity, even if it was listed last.
+    if(row.stage==='admitted'||row.kind==='admitted'||previous.kind==='admitted')previous.stage='admitted';
+    if(row.pairSha256&&previous.pairSha256&&row.pairSha256!==previous.pairSha256)
+      previous.ambiguousPair=true;
     if(row.pairSha256)Object.assign(previous,{pairSha256:row.pairSha256,placementSha256:row.placementSha256,
       pavingSha256:row.pavingSha256,kind:row.kind,roadCoverage:row.roadCoverage,legacyReviewSha256:row.legacyReviewSha256,legacySiteReceiptSha256:row.legacySiteReceiptSha256});
   };
@@ -234,12 +317,12 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
     if(!positiveOwnerClaim(raw)||raw.origin==null){hint(raw);continue;}
     if(rows===ownerSnapshot.reservations&&!pin(raw.version)){hint(raw);continue;}
     const {owner,version,seed,origin,turns=null,dimensions,stage,road=[]}=raw;
-    const row=structuredClone({owner,version,seed,origin,turns,dimensions,stage,road});
+    const row={owner,version,seed,origin,turns,dimensions,stage,road:[...road]};
     validate(row,true);
     remember(row);
   }
   for(const raw of ownerPairs){
-    const row=structuredClone(raw);
+    const row={...raw,road:[...raw.road]};
     validate(row);
     assert(pin(row.pairSha256)&&pin(row.placementSha256)&&pin(row.pavingSha256)&&row.road.length,
       'Unpinned owner pair');
@@ -254,26 +337,13 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
     if(!bySeed.has(r.seed))bySeed.set(r.seed,[]);
     bySeed.get(r.seed).push(r);
   }
+  const compiled=new Map(), cachedMasks=new Map();
   function forSeed(seed,self){
     assert(integer(seed));
-    const rows=bySeed.get(seed)??[], columns=new Map();
-    function insert(x,z){
-      if(!columns.has(z))columns.set(z,new Set());
-      columns.get(z).add(x);
-    }
-    for(const r of rows){
-      if(r.turns!==null){
-        const [x,z,right,bottom]=area(r);
-        for(let v=z;v<bottom;v++)for(let u=x;u<right;u++)insert(u,v);
-      }
-      for(const [x,,z] of r.road)insert(x,z);
-    }
-    const occupied=(x,z)=>columns.get(z)?.has(x)??false;
-    const intersects=(x,z,right,bottom)=>{
-      const box=[x,z,right,bottom];
-      return rows.some(r=>(r.turns!==null&&overlap(box,area(r)))||
-        r.road.some(([a,,b])=>contains(box,a,b)));
-    };
+    if(!self&&cachedMasks.has(seed))return cachedMasks.get(seed);
+    const rows=bySeed.get(seed)??[];
+    if(!compiled.has(seed))compiled.set(seed,spatialOwnerIndex(rows));
+    const {nearby,roads,envelopes,occupied,intersects}=compiled.get(seed);
     function review(candidate,prior){
       if(prior?.self)assert.deepEqual(self,prior.self,'Archived claim identity changed');
       validate(candidate);
@@ -288,12 +358,12 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
           prior.archiveSha256===stamp.archiveSha256,'Owner snapshot changed without a revision');
       }
       const footprint=area(candidate), conflicts=[],unresolved=[],existing=[];
-      for(const r of rows){
+      for(const r of nearby(footprint,candidate.road)){
         const reference={owner:r.owner,version:r.version,origin:[...r.origin],turns:r.turns,pairSha256:r.pairSha256};
         const beforeConflicts=conflicts.length;
         // Re-reservation may recognize only the same active evidence, never
         // another turn, an admission, or a different placement by that owner.
-        if((self||prior)&&r.kind==='active'&&r.stage!=='admitted'&&identity(r)===identity(candidate)&&
+        if((self||prior)&&!r.ambiguousPair&&r.kind==='active'&&r.stage!=='admitted'&&identity(r)===identity(candidate)&&
           (!prior?.pairSha256||prior.pairSha256===r.pairSha256)&&
           r.turns===candidate.turns&&hash(r.dimensions)===hash(candidate.dimensions)&&
           pin(candidate.placementSha256)&&pin(candidate.pavingSha256)&&
@@ -302,7 +372,7 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
           existing.push(reference);continue;
         }
         const roadHit=r.road.find(([x,,z])=>contains(footprint,x,z));
-        const crossed=candidate.road.find(([x,,z])=>r.road.some(([a,,b])=>a===x&&b===z));
+        const crossed=roadHit?undefined:candidate.road.find(([x,,z])=>roads.get(r).has(key(x,z)));
         if(roadHit||crossed)conflicts.push({...reference,reason:roadHit?'plot-road':'road-road',at:[...(roadHit??crossed)]});
         const hits=box=>overlap(footprint,box)?'plot-plot':
           candidate.road.some(([x,,z])=>contains(box,x,z))?'road-plot':null;
@@ -314,8 +384,8 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
           // Old signed pairs may retain only paved cells, not their full natural
           // access. Refuse ambiguous proximity conservatively, never mark that
           // unknown rectangle as an actual road or erase its real owner.
-          if(conflicts.length===beforeConflicts&&r.roadCoverage==='sealed-paved-cells-only'&&pin(r.legacyReviewSha256)&&pin(r.legacySiteReceiptSha256)){
-            const [x,z,right,bottom]=area(r), envelope=[Math.min(x,...r.road.map(p=>p[0])),Math.min(z,...r.road.map(p=>p[2])),Math.max(right,...r.road.map(p=>p[0]+1)),Math.max(bottom,...r.road.map(p=>p[2]+1))];
+          if(conflicts.length===beforeConflicts&&envelopes.has(r)){
+            const envelope=envelopes.get(r);
             if(overlap(footprint,envelope)||candidate.road.some(([a,,b])=>contains(envelope,a,b)))
               unresolved.push({...reference,reason:'historical-road-access-envelope'});
           }
@@ -330,6 +400,7 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
     }
     const mask=Object.freeze({seed,stamp,occupied,intersects,review});
     masks.add(mask);
+    if(!self)cachedMasks.set(seed,mask);
     return mask;
   }
   function recheck(bytes,contract,claimSha256,prior){
@@ -340,7 +411,59 @@ export function createPrestigeOwnerIndex({ownerSnapshot,queueRevision,ownerPairs
     assert.equal(result.existing.length,1,'Unresolved archived owner');
     return {...result,self,candidate};
   }
-  return Object.freeze({stamp,forSeed:seed=>forSeed(seed),recheck,size:snapshots.size});
+  // Batch candidates cover the complete verified edit/approach set as well as
+  // the paved road. Keep these separate from actual pavers and the identity
+  // in a prior owner check. Never use them as inferred placement authority.
+  const extraBySeed=new Map();
+  function checkColumns(candidate,columns,observation,pairSha256){
+    const {seed}=candidate;
+    assert.equal(observation.queueRevision,queueRevision);
+    assert.equal(observation.snapshotSha256,stamp.snapshotSha256);
+    assert.equal(observation.archiveSha256,stamp.archiveSha256);
+    assert(pin(pairSha256)&&Array.isArray(columns)&&columns.length);
+    const full=new Set(columns);
+    assert(full.size===columns.length,'Duplicate ownership column');
+    const course=columns.map(k=>{
+      const [x,z]=k.split(',').map(Number);
+      assert(integer(x)&&integer(z)&&k===key(x,z),'Invalid ownership column');
+      return [x,0,z];
+    });
+    if(!extraBySeed.has(seed)){
+      const lists=[];
+      for(const r of [ownerSnapshot.claims,ownerSnapshot.reservations,ownerPairs].flat()){
+        if(r.seed!==seed||r.orderedXzList==null)continue;
+        assert(Array.isArray(r.orderedXzList)&&hash(r.orderedXzList)===r.columnSha256,
+          'Stale ordered ownership columns');
+        lists.push(r);
+      }
+      extraBySeed.set(seed,lists);
+    }
+    const self=r=>observation.existing.length===1&&identity(r)===identity(candidate)&&
+      r.turns===candidate.turns&&r.pairSha256===pairSha256&&
+      r.placementSha256===candidate.placementSha256&&r.pavingSha256===candidate.pavingSha256;
+    const hits=[];
+    for(const r of extraBySeed.get(seed)){
+      if(self(r))continue;
+      const k=r.orderedXzList.find(k=>full.has(k));
+      if(k)hits.push({owner:r.owner,reason:'reserved-column',column:k});
+    }
+    forSeed(seed);
+    const {nearby,roads,envelopes}=compiled.get(seed);
+    for(const r of nearby(area(candidate),course)){
+      if(self(r))continue;
+      const boxes=r.turns===null?[area(r),area({...r,turns:1})]:[area(r)];
+      const envelope=envelopes.get(r);
+      for(const [x,,z] of course){
+        const k=key(x,z);
+        const reason=roads.get(r).has(k)?'column-road':boxes.some(b=>contains(b,x,z))?
+          (r.turns===null?'unknown-turn-column':'column-plot'):
+          envelope&&contains(envelope,x,z)?'historical-road-access-envelope':null;
+        if(reason){hits.push({owner:r.owner,reason,column:k});break;}
+      }
+    }
+    return hits;
+  }
+  return Object.freeze({stamp,forSeed:seed=>forSeed(seed),recheck,checkColumns,size:snapshots.size});
 }
 
 // Both rankers may use a precompiled per-seed mask or a caller's explicit
@@ -402,7 +525,12 @@ export function ownerFileOptions(args){
     return {ownerSnapshot:snapshot,ownerPairs:archive.rows,queueRevision,snapshotSha256,archiveSha256};
   };
   const index=createPrestigeOwnerIndex(read());
-  return {queueRevision,forSeed:index.forSeed,recheck:index.recheck,stamp:index.stamp,checkCurrent:()=>{read();},exactDescriptorReservation:query=>{const current=read();return exactOrdinaryDescriptorReservation(current.ownerSnapshot,current.ownerPairs,query);}};
+  // Both files were decoded and validated on open. At delivery, fence their
+  // complete byte streams again without reparsing an unchanged archive.
+  const checkCurrent=()=>{
+    readPinnedOwnerBytes(values['owner-snapshot'],snapshotSha256);
+    readPinnedOwnerBytes(values['owner-pairs'],archiveSha256);
+  };
+  return {queueRevision,forSeed:index.forSeed,recheck:index.recheck,stamp:index.stamp,
+    checkColumns:index.checkColumns,checkCurrent,exactDescriptorReservation:query=>{const current=read();return exactOrdinaryDescriptorReservation(current.ownerSnapshot,current.ownerPairs,query);}};
 }
-
-

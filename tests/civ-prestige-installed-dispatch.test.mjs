@@ -1,10 +1,28 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import{createHash}from'node:crypto';
 import vm from 'node:vm';import {spawnSync} from 'node:child_process';import{fileURLToPath}from'node:url';
-import { planInstalledDispatch,installedDispatchEnvironment,d3d11InstalledFlags } from '../tools/civilization/prestige-installed-dispatch.mjs';
+import { recheckDispatchFiles,planInstalledDispatch,installedDispatchEnvironment,d3d11InstalledFlags } from '../tools/civilization/prestige-installed-dispatch.mjs';
 import {pinStageShellIndex,readStageShellDeclarations} from '../scripts/ci/build-stage-cache-manifest.mjs';
 const sha=v=>createHash('sha256').update(v).digest('hex');
 function fixture(t){const stage=fs.mkdtempSync(path.join(os.tmpdir(),'prestige-dispatch-'));t.after(()=>fs.rmSync(stage,{recursive:true,force:true}));fs.mkdirSync(path.join(stage,'tests')); const runner='tests/runner.mjs',source="import './helper.mjs'; import {createRequire} from 'node:module'; const r=createRequire(import.meta.url); r('playwright');";fs.writeFileSync(path.join(stage,runner),source);fs.writeFileSync(path.join(stage,'tests/helper.mjs'),"import {createRequire} from 'node:module'; createRequire(import.meta.url)('pngjs');");const release='20261227-test',worker="const ASSET_RELEASE='"+release+"';\nconst CACHE_NAME=CACHE_PREFIX+'"+release+"';\nconst SOURCE_ASSETS=[\n"+['./','./index.html','./sw-m5.js','./src/main.mjs','./src/app-update.mjs','./src/added.mjs','./styles.css'].map(x=>JSON.stringify(x)+',').join('\n')+'\n];';const stageWorker="const STAGE_VERSION='20261227-v1';\nconst SITE_RELEASE='"+release+"';";const {paths,version}=readStageShellDeclarations(worker,stageWorker),blank='<meta name="mythwrought-release" data-mw-release="old" content="old"><link rel="stylesheet" href="./styles.css?mw-release=old"><script type="module" src="./src/main.mjs?mw-release=old"><script type="importmap" id="releaseModulePins">{}</script>',index=pinStageShellIndex(blank,paths,release,{updatePins:true});const shell={'./':index,'./index.html':index,'./sw-m5.js':worker,'./sw-nonblock-stage.js':stageWorker,'./src/app-update.mjs':"export const GAME_RELEASE='"+release+"';",'./src/main.mjs':"import './added.mjs';",'./src/added.mjs':'export const x=1;','./src/nonblock/stage-offline.mjs':'','./styles.css':''};for(const [key,bytes] of Object.entries(shell)){const file=path.join(stage,key==='./'?'index.html':key.slice(2));fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes);}const manifest=JSON.stringify({version,assets:Object.fromEntries(paths.map(x=>[x,sha(shell[x])]))});fs.writeFileSync(path.join(stage,'nonblock-stage-assets.json'),manifest);return{stage,runner,runnerSha256:sha(source),manifestSha256:sha(manifest)};}
 if(!vm.SourceTextModule){test('run required VM module preflight regression in a fresh Node',()=>{const r=spawnSync(process.execPath,['--experimental-vm-modules','--test',fileURLToPath(import.meta.url)],{encoding:'utf8'});assert.equal(r.status,0,r.stdout+r.stderr);});}else{
+test('reuse parses only, and recheck exact stage bytes after a long probe',t=>{
+ const a=fixture(t),b=fixture(t);
+ const first=planInstalledDispatch(a),second=planInstalledDispatch(b);
+ recheckDispatchFiles(first);recheckDispatchFiles(second);
+ const helper=path.join(a.stage,'tests/helper.mjs');
+ fs.appendFileSync(helper,'\n// changed during package check');
+ assert.throws(()=>recheckDispatchFiles(first),/Changed runner input/);
+ assert.notEqual(planInstalledDispatch(a).pins['tests/helper.mjs'],first.pins['tests/helper.mjs']);
+ recheckDispatchFiles(second);
+});
+test('spaced dynamic imports are opened and remain pinned',t=>{
+ const f=fixture(t),file=path.join(f.stage,f.runner);
+ fs.appendFileSync(file,`\nimport  ( './extra.mjs' );`);
+ f.runnerSha256=sha(fs.readFileSync(file));
+ assert.throws(()=>planInstalledDispatch(f),/extra.mjs/);
+ fs.writeFileSync(path.join(f.stage,'tests/extra.mjs'),'export const n=1');
+ assert.equal(planInstalledDispatch(f).pins['tests/extra.mjs'],sha('export const n=1'));
+});
 test('plan resolves exact runner and all package consumers before launch',t=>{const f=fixture(t),p=planInstalledDispatch(f);assert.deepEqual(p.consumers,{playwright:['tests/runner.mjs'],pngjs:['tests/helper.mjs']});assert.equal(p.runnerSha256,f.runnerSha256);});
 test('missing or altered dependency rejects before launch',t=>{const f=fixture(t);fs.unlinkSync(path.join(f.stage,'tests/helper.mjs'));assert.throws(()=>planInstalledDispatch(f),/helper\.mjs/);});
 test('a valid new manifest hash cannot hide a stale generated module pin map before actual dispatch',t=>{const f=fixture(t),indexPath=path.join(f.stage,'index.html'),manifestPath=path.join(f.stage,'nonblock-stage-assets.json'),h=fs.readFileSync(indexPath,'utf8').replace(/^\s*"\.\/src\/added\.mjs":.*\n/m,'');fs.writeFileSync(indexPath,h);const m=JSON.parse(fs.readFileSync(manifestPath));m.assets['./']=m.assets['./index.html']=sha(h);const raw=JSON.stringify(m);fs.writeFileSync(manifestPath,raw);assert.throws(()=>planInstalledDispatch({...f,manifestSha256:sha(raw)}),/Stale HTML module pin map/);});

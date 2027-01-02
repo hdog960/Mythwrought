@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, truncateSync } from 'node:fs';
 
 // Bounded dry-run queue for Prestige candidates. Orchestration only: the caller supplies the stages (existing candidate,
 // preflight and writer-boundary tools). The queue orders the work, runs cheap proven blockers for every candidate before
@@ -50,16 +50,46 @@ export function createMemoryJournal({ failAfter = Infinity } = {}) {
   };
 }
 
-/** Append-only JSON-lines journal on disk. A torn last line (a crash mid-write) is ignored and that unit runs again. */
+/** Single-writer log. Parse once, truncate only an incomplete crash tail. Never
+ * concatenate the whole prior history to append a record or hide bad middle rows. */
 export function createFileJournal(path) {
+  let initialized = false, separator = '';
   return {
     read() {
-      if (!existsSync(path)) return [];
-      return readFileSync(path, 'utf8').split('\n').flatMap(line => { try { return line ? [JSON.parse(line)] : []; } catch { return []; } });
+      initialized = false;
+      separator = '';
+      const raw = existsSync(path) ? readFileSync(path) : Buffer.alloc(0);
+      const rows = [];
+      let start = 0;
+      while (start < raw.length) {
+        const newline = raw.indexOf(10, start);
+        const last = newline < 0;
+        const line = raw.toString('utf8', start, last ? raw.length : newline);
+        if (line.trim()) {
+          let row;
+          try { row = JSON.parse(line); }
+          catch {
+            if (!last) throw Error('Corrupt Prestige journal at byte ' + start);
+            truncateSync(path, start);
+            break;
+          }
+          if (row.digest !== undefined) {
+            const { digest, ...entry } = row;
+            if (sha(entry) !== digest) throw Error('Changed Prestige journal at byte ' + start);
+          }
+          rows.push(row);
+        }
+        if (last) { separator = '\n'; break; }
+        start = newline + 1;
+      }
+      initialized = true;
+      return rows;
     },
     append(entry) {
-      const text = readFileSync(path, { flag: 'a+' }).toString();
-      appendFileSync(path, (text && !text.endsWith('\n') ? '\n' : '') + JSON.stringify(entry) + '\n');
+      if (!initialized) this.read();
+      const line = JSON.stringify({ ...entry, digest: sha(entry) });
+      appendFileSync(path, separator + line + '\n');
+      separator = '';
     },
   };
 }
@@ -76,29 +106,47 @@ export async function runBatchDryRun({ candidates, stages, limits, journal, prio
   if (!Array.isArray(stages?.cheap) || typeof stages.site?.run !== 'function' || typeof stages.handoff?.run !== 'function')
     throw Error('Expected cheap, site and handoff stages');
   const done = new Map();
-  for (const entry of journal.read()) if (typeof entry?.key === 'string' && !done.has(entry.key)) done.set(entry.key, entry);
+  for (const entry of journal.read()) {
+    if (typeof entry?.key !== 'string' || !Number.isFinite(entry.ms) || entry.ms < 0 ||
+        !entry.result || typeof entry.result !== 'object') throw Error('Invalid Prestige journal entry');
+    if (!done.has(entry.key)) done.set(entry.key, entry);
+  }
   const byId = new Map(candidates.map(c => [c.canonicalId, c]));
   const work = { executed: 0, reused: 0 };
   const units = new Map(plan.order.map(id => [id, { ms: 0, executed: 0, reused: 0 }]));
   const records = new Map();
   let stale = false;
-  const identity = c => { const { priority: _p, ...inputs } = c; return sha(inputs); };
+  // Hash large pose lists once. A downstream unit also depends on its actual
+  // upstream results, even if a caller forgets to change the handoff version.
+  const identities = new Map(candidates.map(({ priority, ...inputs }) => [inputs.canonicalId, sha(inputs)]));
+  const history = new Map();
+  const scopeHash = sha(['prestige-journal-v2', priorScope, screenOnly]);
+  const note = (id, key, result) => history.set(id, sha([history.get(id), key, result]));
   async function unit(stage, c, pose, call) {
     if (stale || !isCurrent()) { stale = true; return null; }
-    const key = sha([screenOnly ? [priorScope, "advisory-screen-only"] : priorScope, stage.name, String(stage.version ?? ''), c.canonicalId, c.sourceVersion, identity(c), pose ?? null]);
+    const id = c.canonicalId;
+    const key = sha([scopeHash, stage.name, String(stage.version ?? ''), identities.get(id),
+      history.get(id), pose ?? null]);
     const tally = units.get(c.canonicalId);
     const prior = done.get(key);
     if (prior) {
       work.reused++; tally.reused++; tally.ms += prior.ms;
-      return prior.result;
+      note(id, key, prior.result);
+      return structuredClone(prior.result);
     }
     const started = clock();
     const result = structuredClone(await call());
+    if (!isCurrent()) { stale = true; return null; }
+    if (!result || typeof result !== 'object' || Array.isArray(result) ||
+        (stage === stages.site && !['pass', 'refused'].includes(result.verdict)) ||
+        (stage !== stages.site && stage !== stages.handoff && !verdicts.has(result.verdict)))
+      throw Error('Unknown verdict from ' + stage.name);
     const ms = Math.round((clock() - started) * 100) / 100;
     work.executed++; tally.executed++; tally.ms += ms;
     const entry = { key, stage: stage.name, canonicalId: c.canonicalId, ...(pose && { pose }), ms, result };
     journal.append(entry);
     done.set(key, entry);
+    note(id, key, result);
     return result;
   }
   const finish = (id, record) => records.set(id, { canonicalId: id, sourceVersion: byId.get(id).sourceVersion, ...record });
@@ -157,6 +205,14 @@ export async function runBatchDryRun({ candidates, stages, limits, journal, prio
     else if (attempts.length < Math.min(poses.length, limits.attemptsPerCandidate) && tally.ms >= limits.msPerCandidate)
       finish(id, { state: 'deferred', reason: 'building-time-budget', ...base });
     else finish(id, { state: screenOnly ? 'advisory-screened' : 'site-refused', ...base });
+  }
+  // A change during the last asynchronous stage invalidates even earlier
+  // nominations. Keep diagnostics, but never hand back a stale pending claim.
+  stale ||= !isCurrent();
+  if (stale) for (const [id, row] of records) {
+    if (!row.claim) continue;
+    const { claim, boundary, ...facts } = row;
+    records.set(id, { ...facts, state: 'deferred', reason: 'stale-input' });
   }
   // Records carry only deterministic work facts; how much came from the journal is reported separately.
   const sorted = plan.order.filter(id => records.has(id)).map(id => {

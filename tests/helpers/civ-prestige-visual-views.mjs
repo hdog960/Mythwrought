@@ -12,8 +12,20 @@ import {visualProgressWindow} from './civ-prestige-visual-progress.mjs';
 
 export const MAX_VIEWS=6;
 const EYE=1.55,TAN=Math.tan(72*Math.PI/360);
-const int=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isSafeInteger);
-const vec=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
+const int=v=>Array.isArray(v)&&v.length===3&&[v[0],v[1],v[2]].every(Number.isSafeInteger);
+const vec=v=>Array.isArray(v)&&v.length===3&&[v[0],v[1],v[2]].every(Number.isFinite);
+
+// The installed floor may be a slab. Only credit an exact half-height
+// nomination when its *raw observed* stock pose confirms that same seat.
+// Integer plans predate coordinate witnesses and keep their original checks.
+function observedSeat(seat,frame){
+ if(int(seat))return true;
+ if(!vec(seat))return false;
+ const [x,y,z]=seat,p=frame?.pose;
+ return Number.isSafeInteger(x)&&Number.isSafeInteger(z)&&Number.isSafeInteger(y*2)&&!Number.isInteger(y)&&
+  p?.onGround===true&&p.creative===false&&[p.x,p.feet,p.z].every(Number.isFinite)&&
+  Math.abs(p.x-x-.5)<.025&&Math.abs(p.feet-y)<.025&&Math.abs(p.z-z-.5)<.025;
+}
 
 /** Every physical owner of the exact source. Coverage is always judged against all of them. */
 export function sourceOwnerKeys(rows){
@@ -35,7 +47,7 @@ export function qualifyVisualViews(rows,views,{maxViews=MAX_VIEWS,coverageMode="
  for(const v of views){
   if(typeof v?.label!=='string'||!v.label||labels.has(v.label)){failure??='view-label';judged.push({label:v?.label??null,reason:'view-label'});continue;}
   labels.add(v.label);
-  if(!int(v.seat)||!vec(v.target)){failure??='view-pose';judged.push({label:v.label,reason:'view-pose'});continue;}
+  if(!observedSeat(v.seat,v.frame)||!vec(v.target)){failure??='view-pose';judged.push({label:v.label,reason:'view-pose'});continue;}
   const witness=visualFrameHandoff(rows,v.frame,{target:v.target,priorFrame:v.priorFrame});
   const reviewed=v.review?.accepted===true&&typeof v.imageSha256==='string'&&/^[0-9a-f]{64}$/.test(v.imageSha256);
   const valid=witness.ready||(coverageMode==='complete-union'&&witness.reason==='camera-selection'&&witness.legal&&witness.aimed&&witness.fresh&&witness.healthy&&witness.expected.length>0&&!witness.missing.length&&!witness.pending.length&&!witness.notDrawn.length);const reason=!valid?witness.reason:!reviewed?'actual-image-not-accepted':'view-ready';
@@ -64,12 +76,37 @@ export function predictStockView(world,rows,{seat,target,aspect=16/9}){
  const {camera}=stockCamera(seat,target,aspect),planes=veilreachSideFrustum(veilreachProductionVP(camera));
  const visible=new Set();
  for(const {at:[x,y,z]} of rows)if(!veilreachOutsideSideFrustum(planes,[x,y,z,x+1,y+1,z+1]))visible.add(physicalRegionAt(x,y,z).key);
+ return stockSelection(world,seat,target,planes,[...visible].sort());
+}
+
+/** Local to one planning operation. Snapshot the exact cell bounds by owner
+ * once. An owner is visible iff at least one of its *actual* cells is in
+ * the frustum. No bounding-box approximation and no cross-site cache.
+ * Rebuild the stock selection for every seat, aim and world state. */
+export function prepareStockViewPredictor(rows){
+ if(!Array.isArray(rows)||!rows.length)throw Error('Exact source rows required');
+ const groups=new Map();
+ for(const {at} of rows){
+  const key=int(at)&&physicalRegionAt(...at)?.key;
+  if(!key)throw Error('Physical source outside stock world');
+  const [x,y,z]=at;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push([x,y,z,x+1,y+1,z+1]);
+ }
+ const owners=[...groups.keys()].sort();
+ return (world,{seat,target,aspect=16/9})=>{
+  const {camera}=stockCamera(seat,target,aspect),planes=veilreachSideFrustum(veilreachProductionVP(camera));
+  const seen=owners.filter(key=>groups.get(key).some(box=>!veilreachOutsideSideFrustum(planes,box)));
+  return stockSelection(world,seat,target,planes,seen);
+ };
+}
+
+function stockSelection(world,seat,target,planes,seen){
  const player={x:seat[0]+.5,feet:seat[1]+.01,z:seat[2]+.5,onGround:true,vX:0,vZ:0};
  const sections=sectionWindow(player.feet,false);
  const legacy=sections.flatMap(section=>chunkWindow(player.x,player.z,sectionChunkRadius(section,sections[0])).map(c=>({...c,section})));
  // Stock passes frustum planes to the upper planner only in worlds with an upper source profile.
  const wanted=new Set(planHeightStream(world,player,legacy,[],world.base?.upperSourceProfile?planes:null,[]).map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
- const seen=[...visible].sort();
  return {seat,target,visible:seen,ineligible:seen.filter(k=>!wanted.has(k))};
 }
 
@@ -87,14 +124,15 @@ function groundedSeat(world,x,z,yMin,yMax){
 export function planSourceRelativeViews(world,rows,{maxViews=MAX_VIEWS,aspect=16/9,distances=[4,8,12,18,26],bearings=16,band=[-10,14],coverageMode="strict",seatFilter=()=>true,maxCountablePerView=Infinity,requireSourceSight=true}={}){
  const sourceCells=new Set(rows.map(r=>r.at.join())),owners=sourceOwnerKeys(rows),lo=[0,1,2].map(i=>Math.min(...rows.map(r=>r.at[i]))),hi=[0,1,2].map(i=>Math.max(...rows.map(r=>r.at[i]))+1);
  const centroid=list=>[0,1,2].map(i=>list.reduce((n,r)=>n+r.at[i]+.5,0)/list.length);
- const columns=new Map();for(const r of rows){const k=Math.floor(r.at[0]/16)+','+Math.floor(r.at[2]/16);columns.set(k,[...(columns.get(k)??[]),r]);}
+ const predict=prepareStockViewPredictor(rows);
+ const columns=new Map();for(const r of rows){const k=Math.floor(r.at[0]/16)+','+Math.floor(r.at[2]/16);if(!columns.has(k))columns.set(k,[]);columns.get(k).push(r);}
  const targets=[['source',centroid(rows)],...[...columns].sort().map(([k,list])=>['column:'+k,centroid(list)])];
  const center=[(lo[0]+hi[0])/2,(lo[2]+hi[2])/2],radius=Math.hypot(hi[0]-lo[0],hi[2]-lo[2])/2,candidates=[],seen=new Set();
  for(let b=0;b<bearings;b++)for(const d of distances){
   const a=2*Math.PI*b/bearings,x=Math.floor(center[0]+Math.sin(a)*(radius+d)),z=Math.floor(center[1]+Math.cos(a)*(radius+d));
   const seat=groundedSeat(world,x,z,lo[1]+band[0],lo[1]+band[1]);
   if(!seat||!seatFilter(seat)||seen.has(seat.join()))continue;seen.add(seat.join());
-  for(const [name,target] of targets){if(requireSourceSight){const {camera}=stockCamera(seat,target,aspect),direction=target.map((v,i)=>v-camera.eye[i]),hit=raycast(world,camera.eye,direction,Math.hypot(...direction));if(!hit||!sourceCells.has(hit.hit.join()))continue;}const p=predictStockView(world,rows,{seat,target,aspect});
+  for(const [name,target] of targets){if(requireSourceSight){const {camera}=stockCamera(seat,target,aspect),direction=target.map((v,i)=>v-camera.eye[i]),hit=raycast(world,camera.eye,direction,Math.hypot(...direction));if(!hit||!sourceCells.has(hit.hit.join()))continue;}const p=predict(world,{seat,target,aspect});
    const countable=p.visible.filter(k=>!p.ineligible.includes(k));if(countable.length&&countable.length<=maxCountablePerView&&(coverageMode==='complete-union'||!p.ineligible.length))candidates.push({label:name+'@'+seat.join(','),...p,countable});}
  }
  const views=[],covered=new Set();
@@ -134,9 +172,3 @@ export async function capturePrestigeVisualViews(page,{rows,views,reviewImage,sc
  }
  return {occupancy,captured,...qualifyVisualViews(rows,captured,{maxViews})};
 }
-
-
-
-
-
-

@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { readFile, writeFile, rename, rm } from 'node:fs/promises';
 import { isAbsolute, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
@@ -18,24 +18,45 @@ const intrinsicScope = 'Original Hearths source and runtime compatibility on bou
 
 export async function openBatchStages({ root, siteHarness }) {
   const at = path => isAbsolute(path) ? path : resolve(root, path);
-  const approvals = JSON.parse(gunzipSync(await readFile(resolve(root, 'assets/civilization/ordinary-desert-production/production-approvals.json.gz'))));
+  const approvalFile = resolve(root, 'assets/civilization/ordinary-desert-production/production-approvals.json.gz');
+  const approvalBytes = await readFile(approvalFile);
+  const approvals = JSON.parse(gunzipSync(approvalBytes));
   const admitted = new Map(approvals.admissions.map(row => [row.canonicalId, row]));
   const pinned = async (path, expected) => {
     const bytes = await readFile(at(path)).catch(() => null);
     return bytes && sha(bytes) === expected ? bytes : null;
   };
+  // One compressed report commonly describes a whole family. Index it once
+  // per invocation, keyed on both the pinned bytes and the path. Retain only
+  // the fields actually consumed by these gates.
+  const reports = new Map();
   const rows = new Map();
+  const rowKey = (id, version) => JSON.stringify([id, version]);
+  async function readReport(ref) {
+    const bytes = await pinned(ref.report, ref.sha256);
+    if (!bytes) return null;
+    const report = JSON.parse(bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes);
+    const index = new Map();
+    if (report?.evidenceScope !== intrinsicScope) return index;
+    for (const r of report.results) {
+      const key = rowKey(r.canonicalId, r.sourceVersion);
+      if (index.has(key)) { index.set(key, { state:'ambiguous' }); continue; }
+      const { state, failedCheck, reason, roofAlignment, placement } = r;
+      index.set(key, { state, failedCheck, reason, roofAlignment, placement });
+    }
+    return index;
+  }
   async function intrinsicRow(c) {
-    if (rows.has(c.canonicalId)) return rows.get(c.canonicalId);
+    const candidateKey = JSON.stringify([c.canonicalId,c.sourceVersion,c.intrinsic]);
+    if (rows.has(candidateKey)) return rows.get(candidateKey);
     let row = null;
     if (c.intrinsic) {
-      const bytes = await pinned(c.intrinsic.report, c.intrinsic.sha256);
-      const report = bytes && JSON.parse(bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes);
-      if (report?.evidenceScope === intrinsicScope)
-        row = report.results.find(r => r.canonicalId === c.canonicalId && r.sourceVersion === c.sourceVersion) ?? null;
-      if (!bytes) row = { state: 'unpinned' };
+      const key = JSON.stringify([at(c.intrinsic.report),c.intrinsic.sha256]);
+      if (!reports.has(key)) reports.set(key,readReport(c.intrinsic));
+      const index = await reports.get(key);
+      row = index ? index.get(rowKey(c.canonicalId,c.sourceVersion)) : { state:'unpinned' };
     }
-    rows.set(c.canonicalId, row);
+    rows.set(candidateKey, row);
     return row;
   }
   const cheap = [
@@ -50,6 +71,7 @@ export async function openBatchStages({ root, siteHarness }) {
     { name: 'intrinsic-evidence', version: '2', run: async c => {
       const row = await intrinsicRow(c);
       if (!row) return { verdict: 'defer', reason: 'needs-intrinsic-run' };
+      if (row.state === 'ambiguous') return { verdict: 'defer', reason: 'duplicate-intrinsic-record' };
       if (row.state === 'unpinned') return { verdict: 'defer', reason: 'unpinned-intrinsic-report' };
       if (row.failedCheck === 'native-roof-alignment' && c.stockRoofAdvisory) {
         const pin = c.stockRoofAdvisory;
@@ -103,7 +125,10 @@ export async function openBatchStages({ root, siteHarness }) {
       existing: existing?.sourceVersion === c.sourceVersion ? existing : undefined, prefab: null, sites: [] });
     return { state: result.state, wrote: false };
   } };
-  return { stages: { cheap, site, handoff }, approvalsSha256: sha(JSON.stringify(approvals)) };
+  return { stages: { cheap, site, handoff }, approvalsSha256: sha(JSON.stringify(approvals)),
+    coverage: () => ({ uniqueReports:reports.size, candidates:rows.size }),
+    approvalsCurrent: async () => sha(await readFile(approvalFile)) === sha(approvalBytes) };
+
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
@@ -112,7 +137,10 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   if (!candidatesPath || !journalPath || !outPath)
     throw Error('Usage: node tools/civilization/prestige-batch-dry-run.mjs CANDIDATES.json JOURNAL.jsonl OUT.json [--site-harness=MODULE] ' +
       '[--site-input=FILE ...] [--poses=3] [--attempts=3] [--ms=60000] [--screen-only] [--no-cheap]');
-  const { candidates } = JSON.parse(await readFile(candidatesPath));
+  if (new Set([candidatesPath,journalPath,outPath].map(p=>resolve(p))).size!==3)
+    throw Error('Candidate file, journal and report must be distinct');
+  const request = await readFile(candidatesPath);
+  const { candidates } = JSON.parse(request);
   const root = process.cwd(), siteHarness = option('site-harness');
   const screenOnly = rest.includes('--screen-only');
   if (screenOnly && (!siteHarness || rest.includes('--no-cheap')))
@@ -120,10 +148,14 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const relativeHarness = siteHarness && relative(root, resolve(root, siteHarness));
   if (screenOnly && (isAbsolute(relativeHarness) || relativeHarness.split(/[\\/]/)[0] === '..'))
     throw Error('Advisory harness must be inside the checkout so its module closure can be fingerprinted');
-  const { stages, approvalsSha256 } = await openBatchStages({ root, siteHarness });
+  const { stages, approvalsSha256, approvalsCurrent, coverage } = await openBatchStages({ root, siteHarness });
   const gitTree = execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { cwd: root, encoding: 'utf8' }).trim();
-  const dependencies = await harnessClosure(root, 'tools/civilization/prestige-batch-dry-run.mjs');
-  if (siteHarness) dependencies.push(...await harnessClosure(root, siteHarness));
+  const closure = async () => {
+    const deps = await harnessClosure(root, 'tools/civilization/prestige-batch-dry-run.mjs');
+    if (siteHarness) deps.push(...await harnessClosure(root, siteHarness));
+    return deps;
+  };
+  const dependencies = await closure();
   const paths = new Set(rest.filter(arg => arg.startsWith('--site-input=')).map(arg => arg.slice('--site-input='.length)));
   if (siteHarness) paths.add(siteHarness);
   for (const c of candidates) {
@@ -138,18 +170,43 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
       }
     }
   }
-  const inputs = await Promise.all([...paths].sort().map(async path => {
-    const bytes = await readFile(resolve(root, path)).catch(() => null);
-    return [path, bytes && sha(bytes)];
-  }));
+  const readInputs = async () => {
+    const names = [...paths].sort(), result=[];
+    // Do not open hundreds of large native archives concurrently on Windows.
+    for (let i=0; i<names.length; i+=4) result.push(...await Promise.all(names.slice(i,i+4).map(async path => {
+      const bytes = await readFile(resolve(root, path)).catch(() => null);
+      return [path, bytes && sha(bytes)];
+    })));
+    return result;
+  };
+  const inputs = await readInputs();
+  const reserved = new Set([...inputs,...dependencies].map(([name])=>resolve(root,name)));
+  reserved.add(resolve(root,'assets/civilization/ordinary-desert-production/production-approvals.json.gz'));
+  if ([journalPath,outPath].some(p=>reserved.has(resolve(p)))) throw Error('Outputs must be separate from stage inputs');
   const priorScope = sha(JSON.stringify([gitTree, approvalsSha256, runtimeIdentity(), dependencies, inputs]));
   if (rest.includes('--no-cheap')) stages.cheap = []; // comparison only: every building goes straight to site work
   const limits = { posesPerCandidate: Number(option('poses') ?? 3), attemptsPerCandidate: Number(option('attempts') ?? 3),
     msPerCandidate: Number(option('ms') ?? 60000) };
   const started = performance.now();
   const result = await runBatchDryRun({ candidates, stages, limits, priorScope, screenOnly, journal: createFileJournal(journalPath) });
+  result.intrinsic = coverage();
+  // No dry-run can hold a live queue lease. Reopen all declared inputs before
+  // returning nominations, including after a fully journalled restart.
+  const current = (await approvalsCurrent()) && sha(await readFile(candidatesPath)) === sha(request) &&
+    JSON.stringify(await readInputs()) === JSON.stringify(inputs) &&
+    JSON.stringify(await closure()) === JSON.stringify(dependencies) &&
+    gitTree === execFileSync('git', ['rev-parse', 'HEAD^{tree}'], {cwd:root,encoding:'utf8'}).trim();
+  if (!current) {
+    result.state='stale-input';
+    result.records=[]; result.order=[]; result.counts={};
+    process.exitCode=2;
+  }
   result.wallMs = Math.round(performance.now() - started);
-  await writeFile(outPath, JSON.stringify(result, null, 1) + '\n');
+  const temp=outPath+'.'+randomUUID()+'.tmp';
+  try {
+    await writeFile(temp, JSON.stringify(result, null, 1) + '\n', {flag:'wx'});
+    await rename(temp,outPath);
+  } finally { await rm(temp,{force:true}); }
   console.log(JSON.stringify({ state: result.state, counts: result.counts, work: { executed: result.work.executed, reused: result.work.reused },
     wallMs: result.wallMs }));
 }

@@ -121,6 +121,10 @@ function prepareColumns(world,site,contract,terrain,owners,isReserved,current) {
   const {size,stride,startX,startZ,top,missing}=terrain;
   const table=()=>new Uint32Array(stride*stride);
   const held=owners&&table(), blocked=table(),trees=table(),heights=table(),squares=table();
+  // Road probes revisit these cells on every shift, entrance and turn. Pack
+  // exact singleton prefix facts once per immutable survey (+setback class).
+  // 0 is known dry, 1 is unknown, 2 is a hard exclusion even when unknown.
+  const availability=new Uint8Array(size*size);
   const add=(t,i,n)=>{t[i]=t[i-1]+t[i-stride]-t[i-stride-1]+n;};
   const unknown=(u,v)=>sum(missing,u,v,u+1,v+1);
   for (let v=0;v<size;v++) {
@@ -128,7 +132,8 @@ function prepareColumns(world,site,contract,terrain,owners,isReserved,current) {
     for (let u=0;u<size;u++) {
       const x=startX+u,z=startZ+v,i=(v+1)*stride+u+1;
       const absent=unknown(u,v);
-      if(held)add(held,i,Number(owners.occupied(x,z)));
+      const occupied=held&&owners.occupied(x,z);
+      if(held)add(held,i,Number(occupied));
       let closed=isReserved(x,z);
       // A missing column can be a removable crown. Distinguish it from
       // known wet ground and out-of-biome samples before ranking.
@@ -140,6 +145,7 @@ function prepareColumns(world,site,contract,terrain,owners,isReserved,current) {
           if (id) break;
         }
       }
+      availability[v*size+u]=occupied||closed||sum(marks,u,v,u+1,v+1)?2:absent?1:0;
       const height=absent?0:top[v*size+u];
       add(blocked,i,Number(closed));
       add(trees,i,Number(landmarkOwners.get(x+','+z)==='district-tree'));
@@ -148,10 +154,49 @@ function prepareColumns(world,site,contract,terrain,owners,isReserved,current) {
     }
   }
   const ground=(u,v)=>{
-    if (!inside(u,v)||(held&&sum(held,u,v,u+1,v+1))||sum(blocked,u,v,u+1,v+1)||sum(marks,u,v,u+1,v+1)) return null;
-    return unknown(u,v)?undefined:top[v*size+u];
+    const i=v*size+u;
+    if (!inside(u,v)||availability[i]===2) return null;
+    return availability[i]===1?undefined:top[i];
   };
   return {margin,sum,marks,held,blocked,trees,heights,squares,unknown,ground};
+}
+
+// A 385 x 385 survey with four turns can produce over half a million
+// proposals. Keep their scores and scan ordinals, not half a million pose
+// objects. Heapify once, then pop only as far as the exact checks require.
+// Equal scores use the original turn/row/column scan order. An exhausted
+// first pass leaves every ordinal in reverse order for tighter spacing.
+function orderedSurvey(capacity) {
+  const scores=new Float64Array(capacity), heap=new Uint32Array(capacity);
+  let length=0;
+  const earlier=(a,b)=>scores[a]<scores[b]||(scores[a]===scores[b]&&a<b);
+  function sift(at,value,end) {
+    for(let child=2*at+1;child<end;child=2*at+1) {
+      if(child+1<end&&earlier(heap[child+1],heap[child]))child++;
+      if(!earlier(heap[child],value))break;
+      heap[at]=heap[child]; at=child;
+    }
+    heap[at]=value;
+  }
+  return {
+    add(id,score){ scores[id]=score; heap[length++]=id; },
+    get length(){return length;},
+    *ordered(){
+      for(let i=Math.floor(length/2)-1;i>=0;i--){
+        sift(i,heap[i],length);
+      }
+      for(let i=length-1;i>=0;i--){
+        const id=heap[0];
+        if(i)sift(0,heap[i],i);
+        heap[i]=id;
+        yield id;
+      }
+    },
+    *replay(){
+      for(let i=length-1;i>=0;i--)if(!Number.isNaN(scores[heap[i]]))yield heap[i];
+    },
+    reject(id){scores[id]=NaN;},
+  };
 }
 
 function rankParcels(world,site,contract,terrain,options,tables) {
@@ -168,10 +213,13 @@ function rankParcels(world,site,contract,terrain,options,tables) {
   const [w,,d]=contract.dimensions;
   const refusals={landmark:0,reservedOrWet:0,bearing:0,road:0};
   if(owners)refusals.owned=0;
-  const candidates=[];
+  const cells=size*size, rotations=[];
+  const candidates=orderedSurvey(cells*contract.orientations.length);
   for (const turns of contract.orientations) {
     const [width,depth]=turns%2?[d,w]:[w,d];
     const doors=turnDoors(contract,turns);
+    const offset=rotations.length*cells;
+    rotations.push({turns,width,depth,doors});
     for (let v=margin;v+depth+margin<=size;v++) {
       if (!current()) return null;
       for (let u=margin;u+width+margin<=size;u++) {
@@ -192,44 +240,50 @@ function rankParcels(world,site,contract,terrain,options,tables) {
         // this estimate to set the actual pad height or the cut depth.
         const variance=Math.max(0,core(squares)/n-mean*mean);
         const score=variance+(absent+count(trees))*40/area+road;
-        candidates.push({u,v,cx,cz,turns,width,depth,score,doors});
+        candidates.add(offset+v*size+u,score);
       }
     }
   }
-  candidates.sort((a,b)=>a.score-b.score);
+  if(!current())return null;
   const poses=[];
   // Spread first attempts across the survey. Still keep legitimate one-cell
   // shifts and other certified rotations if only a narrow pocket is available.
   for (const spacing of [12,4,1]) {
-    for (const p of candidates) {
+    if(poses.length>=limit)break;
+    let scanned=0;
+    for (const id of spacing===12?candidates.ordered():candidates.replay()) {
       if (poses.length>=limit) break;
-      const {u,v,cx,cz,width,depth,turns,doors}=p;
+      if(++scanned%4096===0&&!current())return null;
+      const {width,depth,turns,doors}=rotations[Math.floor(id/cells)];
+      const u=id%size,v=Math.floor((id%cells)/size);
+      const cx=u+Math.floor(width/2),cz=v+Math.floor(depth/2);
       const center=[startX+cx,top[cz*size+cx]+1,startZ+cz];
-      if (p.rejected || poses.some(q=>q.turns===turns&&
+      if (poses.some(q=>q.turns===turns&&
         Math.max(Math.abs(q.center[0]-center[0]),Math.abs(q.center[2]-center[2]))<spacing)) continue;
       if (!current()) return null;
       const selection=chooseInstitutionHillBase(terrain,{x:startX+u,z:startZ+v,width,depth,
         preferredBaseY:center[1],permitSparse:true});
-      if (!selection) {p.rejected=true;refusals.bearing++;continue;}
+      if (!selection) {candidates.reject(id);refusals.bearing++;continue;}
       const road=roadCost(doors,u,v,width,depth,selection.baseY,ground);
       const pose={center,turns,road,work:selection.terrainEditsEstimate};
       // This advisory may reject the exact authored pose before expensive
       // hill preparation; it never authorizes placement, collision or residency.
       if(screenPose){
         const origin=[startX+u,selection.baseY,startZ+v];
-        if(screenPose({origin,turns})){p.rejected=true;refusals.sourceRoute=(refusals.sourceRoute??0)+1;continue;}
+        if(screenPose({origin,turns})){candidates.reject(id);refusals.sourceRoute=(refusals.sourceRoute??0)+1;continue;}
       }
       if(tables){
         const x=startX+u,z=startZ+v,origin=[x,selection.baseY,z];
         const owner=owners.review({owner:contract.canonicalId,version:contract.sourceVersion,
           seed:world.seed,site:site.id,dimensions:contract.dimensions,origin,turns,road:[]});
-        if(owner.state!=='pending-root-reservation'){p.rejected=true;refusals.owned++;continue;}
+        if(owner.state!=='pending-root-reservation'){candidates.reject(id);refusals.owned++;continue;}
         pose.origin=origin;
         pose.offset=[((x%16)+16)%16,((z%16)+16)%16];
       }
       poses.push(pose);
     }
   }
+  if(!current())return null;
   // A skewed ridge can shift the legal pad by several blocks from the
   // estimated mean. Dispatch by the stock base and actual doorstep grade.
   poses.sort((a,b)=>a.road-b.road||a.work-b.work);

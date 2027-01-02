@@ -52,6 +52,22 @@ const inRange = (n, max) => Number.isSafeInteger(n) && n > 0 && n <= max;
 const key = (x,z) => x + ',' + z;
 const landmarks = ['court','rotunda','rotundaApproach','twinwood','canopyGate','archwood','fallenGiant'];
 
+// Group transformed foundation contacts once by the world sampling lattice.
+// The order in each group is source order. Never drop off-grid contacts from
+// the complete pass. Using a sparse map avoids pitch-squared allocations.
+export function sparseFrontageContacts(foundations,pitch) {
+  assert(Number.isSafeInteger(pitch)&&pitch>0);
+  const phases=new Map();
+  const phase=(x,z)=>((x%pitch+pitch)%pitch)+','+((z%pitch+pitch)%pitch);
+  for(const at of foundations){
+    const k=phase(at[0],at[1]);
+    let contacts=phases.get(k);
+    if(!contacts){contacts=[];phases.set(k,contacts);}
+    contacts.push(at);
+  }
+  return (x,z)=>phases.get(phase(-x,-z))??[];
+}
+
 // A legacy Desert grove can be absent in the live v120 profile. Remove only
 // its coarse XZ mask, never a voxel. Require the entire original seeded tree
 // and a positive live provenance decision for every cell, including its roots.
@@ -532,6 +548,9 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
     const ranked = [];
     const limit = Math.min(Math.floor(maxColumns/3),maxColumns-contract.foundations.length-(8+extraLaneColumns));
     const pitch = Math.max(3,Math.ceil(Math.sqrt((2*radius+w)*(2*radius+d)/Math.max(1,limit))));
+    // Each authored column can be cut only through its own contiguous
+    // occupied levels, even when the global cut allowance is higher.
+    const samplesAt=sparseFrontageContacts(foundations.map(([a,b],i)=>[a,b,cutDepth[i]]),pitch);
     let scanned=0;
     sparse: for (const option of order) {
       if(trancheBudget.sparseExpired())break;
@@ -539,13 +558,14 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       const {x,z,dist} = option;
       const samples = [];
       let edgeDistance = Infinity, edgeFeet;
-      for (const [a,b] of foundations) {
-        if ((x+a)%pitch || (z+b)%pitch) continue;
+      let requiredBase=0;
+      for (const [a,b,depth] of samplesAt(x,z)) {
         if(trancheBudget.sparseExpired()){scanned--;break sparse;}
         if (columns.size>=limit && !columns.has(key(x+a,z+b))) break;
         const feet = bearing(x+a,z+b);
         if (feet===null) { const k=key(x+a,z+b); const failed=metrics.sampleRefusals??=[]; if(failed.length<12&&!failed.some(r=>r.at.join(",")===k)){let top;for(let y=PHYSICAL_MAX_Y;y>=0;y--){const id=world.get(x+a,y,z+b);if(id!==BLOCK.AIR){top={y,id,below:world.get(x+a,y-1,z+b),protected:settlementCellProtected(world,x+a,y,z+b)};break;}}failed.push({at:[x+a,z+b],reason:!inside(x+a,z+b)?"outside-biome-or-region":claimed.has(k)?"district-claim":columns.get(k)?.water?"water":"no-bearing",top});} if(brushHints.has(k)&&deep.length<12)deep.push(option);samples.push(null);break; }
         samples.push(feet);
+        requiredBase=Math.max(requiredBase,feet-depth);
         if (deepEntry) {
           const distance=(a-edge[0])**2 + (b-edge[1])**2;
           if(distance<edgeDistance){edgeDistance=distance;edgeFeet=feet;}
@@ -558,6 +578,10 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         if(max-min<=10 && deep.length<12)deep.push(option);
         continue;
       }
+      // The highest feasible shallow base is capped by the lowest
+      // sampled contact. If even the sampled authored cuts cannot fit,
+      // avoid spending full-footprint work on an impossible shallow plan.
+      const needsHill=requiredBase>min+contract.maxFoundationDepth && max-min<=10;
       const nearest = samples.length ? max-min : 0;
       // Reuse actual samples, with no new terrain reads. A low entrance on a
       // large parcel can require far more cuts than a slightly steeper site.
@@ -567,14 +591,21 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
         const earth=samples.reduce((sum,v)=>sum+(v>edgeFeet?6*(v-edgeFeet):edgeFeet-v),0);
         priority=Math.sqrt(dist)/4 + nearest*3 + earth*20/samples.length;
       }
-      ranked.push({...option,priority});
+      ranked.push({...option,priority,needsHill});
     }
+    // Earlier brush-only nominations keep their places. Never drop an
+    // option on overflow: use the full original path when the queue fills.
+    const shallow=ranked.filter(option=>{
+      if(!option.needsHill||deep.length>=12)return true;
+      deep.push(option);
+      return false;
+    });
     metrics.sampledColumns = columns.size;
-    metrics.sampleSurvivors = ranked.length;
+    metrics.sampleSurvivors = shallow.length;
     // A partial sparse survey is only a sort hint. All untouched poses retain
     // their original order and can still reach the complete stock checks.
     metrics.sparseRankedPoses=scanned;metrics.sparseUnvisitedPoses=order.length-scanned;
-    order = ranked.sort((a,b)=>a.priority-b.priority).concat(order.slice(scanned));
+    order = shallow.sort((a,b)=>a.priority-b.priority).concat(order.slice(scanned));
   }
   let emitted=0, rankClock=startRanking, rankElapsed=0;
   function* rankedTranches(){
@@ -602,7 +633,10 @@ export async function planInitialPrestigeFrontage({ world, storage, site, catalo
       if (needed>room || foundations.some(([a,b])=>
         !columns.has(key(x+a,z+b)) && ++needed>room)) continue;
     }
-    if (!clear(x,z,(i,j)=>claimed.has(key(i,j))) || laneClaimed(x,z)) continue;
+    // parcelMask already covers the full rotated footprint and setbacks on
+    // this immutable claim set. The independent live reservedAt check below
+    // still inspects every cell at its actual elevation before staging.
+    if (parcelMask.refuses(x,z,turns) || laneClaimed(x,z)) continue;
     metrics.poses++;
     const straight=outlet(x,z), bent=straight.length<5, lane=bent ? bend(x,z) : straight;
     const tread=step=>{const [a,b]=column(step);return bearing(x+a,z+b);};
@@ -1185,4 +1219,3 @@ async function planInitialTheater({handle,source,site,world,storage,before,grove
   return lotBudget.overallExpired()?{ok:false,state:'search-timed-out',metrics}:lotBudget.timedOut.size?{ok:false,state:'lot-timed-out',metrics}:
     firstFailure??{ok:false,state:'no-paired-theater-frontage',metrics};
 }
-

@@ -293,6 +293,15 @@ export async function runQualificationFlow({root,work,validateOnly=false,now=()=
   for(const id of order){
     const c=candidates.get(id), existing=admitted.get(id);
     let row=catalog.get(id), derived;
+    // A later admission in another class does not invalidate a reviewed source
+    // transport. Compare *both* exact contracts before inspecting that geometry.
+    // This view never replaces stock or enters the native scout or writer.
+    const otherClass=existing&&!c.control&&!retainedIds.has(id)&&
+      c.source==='reviewed-eastern-desert-source-only'&&
+      !existing.settlements.includes(road.site.classification)&&
+      existing.sourceVersion===c.sourceVersion&&jsha(existing.placement)===c.contractSha256&&
+      row?.sourceVersion===c.sourceVersion&&jsha(row.placement)===c.contractSha256;
+    if(otherClass)row=fallback.get(id);
     const record={canonicalId:id,sourceVersion:c.sourceVersion,site:{state:'not-tested'},prefab:{state:'missing',reason:'no-pinned-intrinsic-report'},
       typedHandoff:{state:'not-supplied',provesSite:false},intake:{state:'not-assessed'}};
     result.records.push(record);
@@ -353,18 +362,28 @@ export async function runQualificationFlow({root,work,validateOnly=false,now=()=
     }
     const entry={canonicalId:id,sourceVersion:c.sourceVersion,classes:[road.site.classification],biome:row.biome,placement:row.placement};
     if(existing&&existing.sourceVersion!==c.sourceVersion){record.site={state:'refused',reason:'another-version-already-admitted'};continue;}
-    record.intake=assessOriginalProductionIntake({entry,existing,prefab:null,sites:[]});
-    if((existing&&!c.control)||(!existing&&c.control)){
+    if(otherClass){
+      record.productionScope={existingClasses:[...existing.settlements],
+        requestedClass:road.site.classification,scopeExpansionRequiresOwnerDecision:true,
+        grantsPlacementAuthority:false};
+      if(!validateOnly){
+        record.site={state:'refused',reason:'scope-expansion-requires-owner-decision'};continue;
+      }
+      // Report prerequisites for the requested class only. The production
+      // admission and its narrower scope remain intact in productionScope.
+      record.intake=assessOriginalProductionIntake({entry,prefab:null,sites:[]});
+    }else record.intake=assessOriginalProductionIntake({entry,existing,prefab:null,sites:[]});
+    if((existing&&!c.control&&!otherClass)||(!existing&&c.control)){
       record.site={state:'refused',reason:existing?'already-admitted':'control-must-be-existing'};continue;
     }
     // Source-exact lot search is allowed before intrinsic qualification, not
     // installation. Unverified prefab or reference can never cross intake.
     if(work.pack5SourcePrecheck===true||work.prefabLayerSummary===true){
-      const blueprint=await Promise.resolve().then(()=>catalog.loadBlueprint(id,{settlement:road.site.classification,version:c.sourceVersion})).catch(()=>null);
+      const blueprint=await Promise.resolve().then(()=>(otherClass?fallback:catalog).loadBlueprint(id,{settlement:road.site.classification,version:c.sourceVersion})).catch(()=>null);
       let mountedOverlay=derived?.mounted;
       // Pending overlays above were independently derived from Builder. Other source-only lanes do not use this
       // stock Hearth receiving closure. Never claim their geometry is final.
-      if(existing&&ownerFor(id)===stock&&blueprint?.id===id&&jsha(blueprint)===c.sourceVersion&&
+      if(existing&&!otherClass&&ownerFor(id)===stock&&blueprint?.id===id&&jsha(blueprint)===c.sourceVersion&&
           Array.isArray(blueprint.placements)&&Array.isArray(blueprint.walkable)&&!isOriginalInstitutionBlueprint(blueprint)&&
           !isOriginalModuleBlueprint(blueprint)&&blueprint.type!=='city-wall'&&!isOriginalMountainMarket(id)){
         try {mountedOverlay=buildInstalledHearth(blueprint);}catch {}
@@ -381,6 +400,7 @@ export async function runQualificationFlow({root,work,validateOnly=false,now=()=
         }
       }
     }
+    if(otherClass)continue;
     if(record.pendingRetainedStage?.state==='native-stage-ready-for-review'){
       record.screenSkipped='owner-pinned-native-stage-awaits-review';
       continue;

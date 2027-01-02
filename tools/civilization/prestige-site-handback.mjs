@@ -441,47 +441,49 @@ export function assessPrestigeHandback({sites,prefab,approvals,siteReviews,verif
     const checking=side=>field=>{step=side+'.'+field};
     try {
       const input=siteReviews?.get(site.sha256);
-      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-ochreshade-captured-v1'){
-        const body=JSON.parse(checked(input.bytes,input.expectedSha256,'Ochreshade owner pin'));
+      // Authenticate and decode once per site. Never persist this across the writer boundary.
+      const review=input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin'));
+      if(review?.schema==='prestige-owner-ochreshade-captured-v1'){
+        const body=review;
         inspectReviewedOchreshadeHandback({body,input,site,prefab,approvals,current,
           ops:{head,git,checked,same,need,snapshot,hash,sha,area,active,manifest}});
         return {...d,from:body.from.base,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged',capturedChain:true};
       }
-      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-stock-stable-candidate-v1'){
-        const body=JSON.parse(checked(input.bytes,input.expectedSha256,'stock stable owner pin'));
+      if(review?.schema==='prestige-owner-stock-stable-candidate-v1'){
+        const body=review;
         inspectStockStableCandidateSnapshot({body,input,site,prefab,approvals,current,
           ops:{head,git,checked,same,need,snapshot,hash,sha,area,active,manifest}});
         return {...d,from:body.from.base,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged',capturedChain:true};
       }
-      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-brambleclasp-candidate-site-review-v1'){
-        const body=JSON.parse(checked(input.bytes,input.expectedSha256,'Brambleclasp owner pin'));
+      if(review?.schema==='prestige-owner-brambleclasp-candidate-site-review-v1'){
+        const body=review;
         inspectBrambleclaspCandidateHandback({body,input,site,prefab,approvals,current,
           ops:{head,git,checked,same,need,snapshot,hash,sha,area,active,manifest}});
         return {...d,from:body.from.base,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged',capturedChain:true};
       }
-      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-highpass-site-review-v1'){
-        const body=JSON.parse(checked(input.bytes,input.expectedSha256,'Highpass owner pin'));
+      if(review?.schema==='prestige-owner-highpass-site-review-v1'){
+        const body=review;
         inspectHighpassHandback({body,input,site,prefab,approvals,current,
           ops:{head,git,checked,same,need,snapshot,hash,sha,active,manifest}});
         return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};
       }
-      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-forest003-optical-site-review-v1'){
-        const body=JSON.parse(checked(input.bytes,input.expectedSha256,'Forest003 optical owner pin'));
+      if(review?.schema==='prestige-owner-forest003-optical-site-review-v1'){
+        const body=review;
         inspectForest003OpticalHandback({body,input,site,prefab,approvals,current,
           ops:{head,git,checked,same,need,snapshot,hash,sha,changed,area,active,manifest,gunzip:gunzipSync}});
         return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};
       }
-      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-functional-lighthouse-site-review-v1'){
-        const body=JSON.parse(checked(input.bytes,input.expectedSha256,'functional lighthouse owner pin'));
+      if(review?.schema==='prestige-owner-functional-lighthouse-site-review-v1'){
+        const body=review;
         inspectFunctionalLighthouseHandback({body,input,site,prefab,approvals,current,
           ops:{head,git,checked,same,need,snapshot,hash,sha,changed,area,active,manifest,gunzip:gunzipSync}});
         return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};
       }
-      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-candidate-site-review-v1'){
+      if(review?.schema==='prestige-owner-candidate-site-review-v1'){
         const {body}=candidateReview(input,site,prefab,approvals,current,verifySite);
         return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged'};
       }
-      if(input&&JSON.parse(checked(input.bytes,input.expectedSha256,'owner pin')).schema==='prestige-owner-captured-site-review-v1'){
+      if(review?.schema==='prestige-owner-captured-site-review-v1'){
         const {body,chain}=capturedReview(input,site,prefab,approvals,current,verifySite);
         return {...d,from:body.from.commit,owner:body.owner,review:input.expectedSha256,state:'verified-unchanged',...(chain&&{capturedChain:true})};
       }
