@@ -1,0 +1,39 @@
+{
+  "authority": false,
+  "admitted": false,
+  "source": "r2:bank:enchanted-forest:large:02",
+  "version": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+  "site": "civ:surface-v1:167826651:33:-23",
+  "actualRoleAlreadyVerified": true,
+  "originalActualReportSha256": "2acf0748fd555eaccfb1b51a54713b3bbe958b213b895508c02797abdbc5e594",
+  "originalSettingsSavedWorkdaySha256": "a56803b50ef729a8dc22c58d45fd320fbd439fa105f3b1c0a2c9c87565ce6c1c",
+  "originalColdExactSavedWorkdaySha256": "a56803b50ef729a8dc22c58d45fd320fbd439fa105f3b1c0a2c9c87565ce6c1c",
+  "reportedLaterInitialSha256": "5ed3ebb831246876de38adafe3dcdca91136eb794b0096e5e33421ea702d217b",
+  "originalClosedLog": "D:/MW-EC1951/mw-kRXsXV/p/Default/Local Storage/leveldb/000008.log",
+  "originalClosedLogSha256": "ce0f5bd43f02b9acd6948fb9b665e1d82f4e532f4ad1e26e551527c620d269d4",
+  "originalClosedLogByteRange": [
+    879,
+    1193
+  ],
+  "priorCloneCopyManifestSha256": "89d5372ed39dc381690ebd79db8d4fb3b5535e01505e50002170219c8d7626cf",
+  "originalClosedHistorySha256": "ec6ab0c1f64332ba858ae0c65abdfc93fcde5f31634d833f333c12b60c68abe7",
+  "originalSavedWorkday": {
+    "payload": "{\"version\":1,\"id\":\"civ:surface-v1:167826651:33:-23:bank:clerk\",\"placement\":\"f8c5026768473258c8c393d3b66da0d0c58d2fb743bbae2f47e3d3e1537938ac\",\"movement\":{\"shift\":1,\"waypoint\":44,\"wait\":0.19999999999999998,\"position\":[25812.500914226643,9,-17308.58740386917]}}",
+    "checksum": "b2e90528"
+  },
+  "originalClosedLaterWorkday": {
+    "payload": "{\"version\":1,\"id\":\"civ:surface-v1:167826651:33:-23:bank:clerk\",\"placement\":\"f8c5026768473258c8c393d3b66da0d0c58d2fb743bbae2f47e3d3e1537938ac\",\"movement\":{\"shift\":1,\"waypoint\":44,\"wait\":2.4000000000000012,\"position\":[25812.500914226643,9,-17308.58740386917]}}",
+    "checksum": "55e77e67"
+  },
+  "bothStockChecksumValid": true,
+  "bothStockRoutePositionValid": true,
+  "soleSemanticDifference": "movement.wait",
+  "originalWait": 0.19999999999999998,
+  "laterWait": 2.4000000000000012,
+  "exactOriginalClosedLogMatchesFailedInit": true,
+  "actualStoppedOriginOfflineTransportPassed": true,
+  "actualNavigatorFalse": true,
+  "actualColdFullVisualPending": true,
+  "priorSupplementFailureSha256": "149df3e3f242fe1938cb3ba90ec92f00c0d7645d0ee19b310cc0b05133381fa6",
+  "diagnosis": "Original successful cold reopened exact Settings Save workday. Before original cold browser closed, ordinary grounded idle wait persisted later same authenticated clerk/placement/shift/waypoint/position; retained clone naturally reopened that exact original closed-log value. No reset, overwrite, role replay, or speculative source corruption. Preserve and park pending Root."
+}

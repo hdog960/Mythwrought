@@ -1,0 +1,34 @@
+{
+  "stage": "D:\\MW-CIV-Business-Lane12-Eldercoin-q1950-Private\\stage-q1958-eldercoin-B",
+  "runner": "tests/lane12-runner-sealed-offline-split.mjs",
+  "runnerSha256": "2f2e21f3e0c73124acf2e392b3101eb0440d4a764cd1aae7d2f38ce7d01a3a96",
+  "manifestSha256": "5d81b6066ae0cce699aa2c3dc08ba85742775a70dbe114cca5ef32c089d8f213",
+  "modules": "D:/Mythwrought-Local-Workforce-DOT/shared-playwright-deps/node_modules",
+  "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "playwright": "1.64.1",
+  "catalogPlanRequired": true,
+  "catalogSeedPlan": {
+    "path": "D:\\MW-CIV-Business-Lane12-Eldercoin-q1950-Private\\actual-B-q1958-eldercoin-current818/seed-plan.json",
+    "sha256": "ea4f68eb0b137ffc11c8347d2390261c6c17cb54f8392d2bef4afa879487f1ee",
+    "target": {
+      "id": "r2:bank:enchanted-forest:large:02",
+      "version": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+      "contractSha256": "3ee9058d30276dc32ce3c68ab53cc933ea075fc381bb2fd53f7ac464ed2302ed",
+      "seed": 167826652,
+      "region": [
+        26,
+        18
+      ],
+      "site": "civ:surface-v1:167826652:26:18"
+    },
+    "nativePath": "D:\\MW-CIV-Business-Lane12-Eldercoin-q1950-Private\\actual-B-q1958-eldercoin-current818/native-report.json",
+    "nativeSha256": "e9a724017b743f5bf36f7cf0066d9dd3807fbecc82bb8f8b85f8815152026eab"
+  },
+  "requireCanonicalHealthPreflight": true,
+  "playerHealthPreflight": {
+    "planPath": "D:\\MW-CIV-Business-Lane12-Eldercoin-q1950-Private\\actual-B-q1958-eldercoin-current818/health-plan.json",
+    "planSha256": "563b6fc89b4ba4a4e4b5d5859dff5868c7148868c6bc2d971c9e9571de9b6447",
+    "helperSha256": "4821db26b022cc0b8fd12b2b5a5888e07b925ecb0d3daac2d48481088b04d40b"
+  },
+  "rendererProfile": "windows-d3d11"
+}

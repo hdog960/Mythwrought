@@ -1,0 +1,114 @@
+{
+  "authority": false,
+  "admitted": false,
+  "compiled": false,
+  "source": "r2:bank:enchanted-forest:large:02",
+  "version": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+  "contract": "3ee9058d30276dc32ce3c68ab53cc933ea075fc381bb2fd53f7ac464ed2302ed",
+  "headline": "Current 818-preserving candidate-only B compile plan; untouched A retained profile stage",
+  "head": "bde237426e2b33c07098d71d7c45757a639fcc49",
+  "revision": 1958,
+  "pins": [
+    "7511b7f33b2fe9de49a948249933d9038790f008bcfd161bf288eb798f40aadb",
+    "59f62ec972a3bd54cdd1e1cd461e57ff27c1ad526c87e830e93f87324537d5dc",
+    "ea737189cfb72af7f355442516c4fa1adbf130bfcb9990ce63997c7a06b60091",
+    "f603d063b7c18572ac329d339a734f3955ab19fecf8457346afa910df755ee11",
+    "732dee92693118c5855a19d9dea0296a079dc4af47663b5167e0fae4cd3d185f",
+    "4366891a5ee4d480fbe0d79739bf56f6305f78e50067264af5d4e40b828775cc"
+  ],
+  "currentStockManifestSha256": "d6e27059519d0aca834fe1b8c86340084b592909098172d86ff5d035f5953227",
+  "currentStockAssets": 2446,
+  "priorOfficial": 818,
+  "exactStockSourceSelectors": {
+    "tools/civilization/pending-prestige-source.mjs": "598596bcc568144d55a7a3694d2de4651e230e58028330cda76e493b9ba4eadf",
+    "tools/civilization/exact-bank.mjs": "89978197c6c4f5c169cb509a685c8140bafa2595276dc23834bcb30bd2af0bf5",
+    "tools/civilization/prepare-ledger-candidate.mjs": "ea314e477d6edc5b7bbcea659295da47e5db52be8b77390130cf397ec034a149",
+    "tools/civilization/prestige-qualification-flow.mjs": "4df2adf57530ca81f1340d04c57618bf952be7f21224cc214da6aeec147551aa",
+    "tools/civilization/write-original-service-production.mjs": "338e57ef8c5cf91915b64b301660149ad007e6f85cc2bdb9c620045a98ad2f48",
+    "src/civilization/exact-bank-lineage.mjs": "dda51befb395fdf7fd207046798c815f0a39c1b939c1b81171bbeaa8538490af",
+    "src/civilization/exact-greenhouse-potion-lineage.mjs": "3c46d15fa870649efdba6ee50ded9c6ce79d4c0b976dbc2338e04b2edbc8bdcd",
+    "src/civilization/bank-source.mjs": "a35ebef0bd4debc75632d0e49ccb04925306e9c9957505bb62ab72047c9a845f",
+    "src/civilization/ordinary-ledger-clerk.mjs": "78dcf94dfa6ab3cd4c9ebaa29fe84935e04b87f211c5a3a4fe1cba5739f8ff5e"
+  },
+  "sourcePayload": "D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/history/original.json",
+  "sourcePayloadSha256": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+  "retainedNativeB": {
+    "tag": "B",
+    "site": "civ:surface-v1:167826652:26:18",
+    "seed": 167826652,
+    "pairSha256": "3f526db3f4aa3e181be9b164511b7af4148585bce277eacf16aeafaac78701b1",
+    "nativeSha256": "e9a724017b743f5bf36f7cf0066d9dd3807fbecc82bb8f8b85f8815152026eab",
+    "cameraSha256": "b193ae4cd0142055761d754d3cecd804e14b3205534fb874c7b471d2be93025c",
+    "geometry": {
+      "owner": "r2:bank:enchanted-forest:large:02",
+      "version": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+      "seed": 167826652,
+      "site": "civ:surface-v1:167826652:26:18",
+      "origin": [
+        20353,
+        9,
+        14074
+      ],
+      "turns": 0,
+      "dimensions": [
+        80,
+        10,
+        72
+      ],
+      "road": [
+        [
+          20377,
+          8,
+          14150
+        ],
+        [
+          20377,
+          8,
+          14151
+        ],
+        [
+          20377,
+          9,
+          14152
+        ]
+      ],
+      "placementSha256": "fee093e71f9381975f0cada4fd9878450e6eac12fd345e9b23f950b98b9f6e19",
+      "pavingSha256": "e71857dd79eaa216c03a5e97ca911db984700f7b6446f32f1797c5bf36d7b98c"
+    },
+    "self": null,
+    "ownerPath": "D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/stock-owner-B-q1951.json",
+    "ownerSha256": "c0aad05566bd16e5921504abef745e2e0a494016a1f735f3e43a6c9eb3a23161",
+    "probePath": "D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/probe-B-q1951-v2/probe.json",
+    "probeSha256": "a5a644015dbdcfab3003e0038b74641128c4de62f8a286d3dbddf9b122715995",
+    "healthPath": "D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/probe-B-q1951-v2/health-plan.json",
+    "healthSha256": "ac766a3f693e445a94d2ce5ee9539de0178646e0a18645a4abcb508e2eeb64e8",
+    "dispatchPath": "D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/probe-B-q1951-v2/dispatch.json",
+    "dispatchSha256": "6474371022f8b3cd3adb6e36c15214b939694b7077209a5ae62880cbaf6e70b2",
+    "dependencies": {
+      "modules": "D:\\Mythwrought-Local-Workforce-DOT\\shared-playwright-deps\\node_modules",
+      "chromium": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "playwright": "1.64.1",
+      "chromiumVersion": "159.0.8154.113",
+      "node": "v26.15.0"
+    },
+    "dependencyCount": 63,
+    "actualOwnerClear": true,
+    "actualHealth": false
+  },
+  "sourceCompiler": "tools/civilization/prepare-ledger-candidate.mjs",
+  "builder": "D:/Mythwrought-Builder-Pinned-Theater-DotReview",
+  "privateCandidateMustAppendOneOnly": true,
+  "guardedStageRequiresFullRehash": true,
+  "actualColdAOriginalManifest": "079893f188692ad7c68664125c5d1d2375dc12b10c4d2aa33422dc75702a2d8e",
+  "actualColdAStageMustRemainUntouched": "D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/stage-q1951-eldercoin/",
+  "BNewStage": "D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/stage-q1958-eldercoin-B/",
+  "BNewOutput": "D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/candidate-only-q1958-eldercoin-B/",
+  "BNewPacket": "D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/packet-q1958-eldercoin-B/",
+  "newStockProbeRequiredAfterCompile": true,
+  "actualNoCredit": true,
+  "hardware": {
+    "parentFreeGiB": 7.5,
+    "childFreeGiB": 6.5,
+    "maxGpuTempExclusive": 82
+  }
+}

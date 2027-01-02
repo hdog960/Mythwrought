@@ -1,0 +1,90 @@
+{
+  "schema": "mythwrought.eldercoin-A-retained-cold-visual-v1",
+  "authority": false,
+  "admitted": false,
+  "verified": false,
+  "actualColdVisual": false,
+  "priorActualReportSha256": "2acf0748fd555eaccfb1b51a54713b3bbe958b213b895508c02797abdbc5e594",
+  "priorRoleReplayed": false,
+  "priorSaveReplayed": false,
+  "saveInvoked": false,
+  "origin": "http://127.0.0.1:63866",
+  "scope": {
+    "site": "civ:surface-v1:167826651:33:-23",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "plot": {
+    "canonicalId": "r2:bank:enchanted-forest:large:02",
+    "sourceVersion": "9a72413639728b5491b1a42e30f0bf1b9ecc668907da4b0cf74b59c4b4ed6d65",
+    "origin": [
+      25796,
+      7,
+      -17363
+    ],
+    "turns": 0
+  },
+  "manifestSha256": "079893f188692ad7c68664125c5d1d2375dc12b10c4d2aa33422dc75702a2d8e",
+  "pairSha256": "b922421ca1d0517058afb8df3626b85d950ad079d454ec0d17107e869d73e16d",
+  "nativeSha256": "6ae3843ca519c424fa676240c14ad17c88ea77af258515ca36a66c0db14a4f38",
+  "errors": [],
+  "originalProfilePin": "73db32d7e5d0f5e5143408b83e5c04c938ca0e92c13628b8c0456da67ed72f38",
+  "priorSupplementFailureSha256": "5780ef2e093c51208c14848c0c4870b6f667728fc80e9b222572768e28487af3",
+  "prebootDirectTransport": {
+    "temporaryServiceWorkerBypassForPrebootOnly": true,
+    "status": 200,
+    "fromServiceWorker": false,
+    "bodySha256": "01b12425a47310e7ffa87f342bf32804a1d0619ead1fb8d4e9c15bba7af2437b",
+    "gameMounted": false,
+    "serviceWorkerBypassRestoredBeforeCold": true
+  },
+  "originClosed": "ECONNREFUSED",
+  "preboot": {
+    "cached": true,
+    "bytes": 378316,
+    "name": "mythwrought-prestige-private-preview-079893f188692ad7c68664125c5d1d2375dc12b10c4d2aa33422dc75702a2d8e-b922421ca1d0517058afb8df3626b85d950ad079d454ec0d17107e869d73e16d",
+    "key": "http://127.0.0.1:63866/__mw-private-preview-manifest/079893f188692ad7c68664125c5d1d2375dc12b10c4d2aa33422dc75702a2d8e/b922421ca1d0517058afb8df3626b85d950ad079d454ec0d17107e869d73e16d/civ%3Asurface-v1%3A167826651%3A33%3A-23/mythwrought-world-ascension-v120",
+    "pair": "b922421ca1d0517058afb8df3626b85d950ad079d454ec0d17107e869d73e16d",
+    "manifestSha256": "079893f188692ad7c68664125c5d1d2375dc12b10c4d2aa33422dc75702a2d8e",
+    "site": "civ:surface-v1:167826651:33:-23",
+    "generator": "mythwrought-world-ascension-v120",
+    "network": {
+      "reads": 1,
+      "serviceWorkerChecks": [],
+      "rejected": [],
+      "manifestSha256": "079893f188692ad7c68664125c5d1d2375dc12b10c4d2aa33422dc75702a2d8e"
+    },
+    "preboot": true,
+    "offlineQualificationNotStarted": true
+  },
+  "network": [
+    {
+      "online": false,
+      "blocked": true
+    }
+  ],
+  "offlineTransport": [
+    {
+      "offlineTransport": true,
+      "serviceWorker": true,
+      "htmlSha256": "a8ca6853ef80605beec63463e6ddf3ea9320caa6986a22d8823adee93bf8e3aa",
+      "navigatorOnline": false,
+      "documentURL": "http://127.0.0.1:63866/?alpha-preview"
+    }
+  ],
+  "navigation": [
+    {
+      "url": "http://127.0.0.1:63866/?alpha-preview",
+      "utc": "2027-01-02T01:24:59.255Z"
+    }
+  ],
+  "documentResponses": [
+    {
+      "url": "http://127.0.0.1:63866/?alpha-preview",
+      "status": 200,
+      "fromServiceWorker": true
+    }
+  ],
+  "navigatorOnline": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '5ed3ebb831246876de38adafe3dcdca91136eb794b0096e5e33421ea702d217b'\n- 'a56803b50ef729a8dc22c58d45fd320fbd439fa105f3b1c0a2c9c87565ce6c1c'\n\n    at file:///D:/MW-CIV-Business-Lane12-Eldercoin-q1950-Private/stage-q1951-eldercoin/tests/lane12-retained-A-cold-supplement-retry2.mjs:540:107"
+}
